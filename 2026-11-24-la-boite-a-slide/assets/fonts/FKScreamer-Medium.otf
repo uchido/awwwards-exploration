@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	
+			<title>Error | Florian Karsten Typefaces</title>
+		<meta name="description" content="">
+		
+	<meta property="og:url" content="https://fonts.floriankarsten.com/error" />
+	<meta property="og:type" content="website" />
+	
+			<meta property="og:title" content="Error | Florian Karsten Typefaces" />
+		<meta property="og:description" content="" />
+	
+			<meta property="og:image" content="https://fonts.floriankarsten.com/content/opengraph.jpg" />
+	
+	<link rel="stylesheet" href="https://fonts.floriankarsten.com/assets/css/main-16-02-2022-001.css">
+	<script async defer data-domain="fonts.floriankarsten.com" src="https://plausible.io/js/plausible.js"></script>
+
+</head>
+<body class="page-error"><header>
+	<h1><a href="https://fonts.floriankarsten.com">Florian Karsten Typefaces</a></h1>
+	<nav>
+		<ul>
+			<li><a href="/catalogue">Catalogue</a></li>
+			<li><a href="/eula">Licensing</a></li>
+			<li><a href="/faq">Information</a></li>
+		</ul>
+	</nav>
+	<div>
+		<a href="/trials" class="trial-btn">Free Trials</a>
+	</div>
+</header>
+<div class="page-container full-screen">
+	<img src="https://fonts.floriankarsten.com/assets/images/error-404.svg">
+</div>
+
+<script src="https://fonts.floriankarsten.com/assets/js/jquery.js"></script><script src="https://fonts.floriankarsten.com/assets/js/lodash.js"></script><script src="https://fonts.floriankarsten.com/assets/js/webfontloader.js"></script><script src="https://fonts.floriankarsten.com/assets/js/textfit.js"></script><script src="https://fonts.floriankarsten.com/assets/js/tweenmax.gsap.js"></script><script src="https://fonts.floriankarsten.com/assets/js/scrollmagic.js"></script><script src="https://fonts.floriankarsten.com/assets/js/animation.gsap.js"></script><script src="https://fonts.floriankarsten.com/assets/js/imagesloaded.js"></script><script src="https://fonts.floriankarsten.com/assets/js/slick.js"></script><script src="https://fonts.floriankarsten.com/assets/js/anime.js"></script><script src="https://fonts.floriankarsten.com/assets/js/rangeslider.js"></script><script src="https://fonts.floriankarsten.com/assets/js/smooth-scroll.js"></script><script src="https://fonts.floriankarsten.com/assets/js/main-06-05-2021-001.js"></script></body>
+</html>
