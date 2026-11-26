@@ -1,0 +1,47 @@
+/* Motion primitives for the static Polpharma Biologics clone */
+
+@keyframes loader-fill {
+  0% { transform: scaleY(0); }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  56% { transform: scaleY(1); transform-origin: top; }
+  100% { transform: scaleY(0); transform-origin: top; }
+}
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; }
+  25% { opacity: .6; }
+  50% { opacity: .35; }
+  75% { opacity: .2; }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(0,-1.5rem,0) scale(1.04); }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: .65; }
+  50% { opacity: 1; }
+}
+@keyframes ringDraw {
+  from { stroke-dashoffset: 1922.65; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes marqueeFade {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: none; }
+}
+
+.home-hero_bg-glow { animation: floatSlow 14s ease-in-out infinite; }
+.home-hero_bg-glow.is-two { animation-delay: -7s; animation-duration: 18s; }
+.home-hero_arrow-glow { animation: glowPulse 2.8s ease-in-out infinite; }
+.home-key-pillars_ring-progress.is-complete { animation: ringDraw 1s cubic-bezier(.22,1,.36,1) forwards; }
+
+/* Reveal fallback: content stays visible if GSAP/CDN is unavailable */
+.js-ready [data-split] .word { opacity: 1; }
+.no-gsap [data-split] .word { opacity: 1 !important; transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
