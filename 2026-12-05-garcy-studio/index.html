@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      document.documentElement.classList.add('experience-booting');
+      setTimeout(() => document.documentElement.classList.remove('experience-booting'), 8000);
+    </script>
+    <meta charset="UTF-8" />
+    <base href="/">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141414" />
+    <title>Design that makes you unmistakable — garcy.studio</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="./assets/icons/icon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="./assets/icons/icon-180.png" sizes="180x180" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="preload" as="font" href="./assets/fonts/RestartSoft-Regular.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="./assets/loader/opening.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="./assets/portraits/notification-grid-16.webp" fetchpriority="high" />
+
+    <link rel="stylesheet" href="./css/00-tokens.css" />
+    <link rel="stylesheet" href="./css/01-base.css" />
+    <link rel="stylesheet" href="./css/02-header-moment.css" />
+    <link rel="stylesheet" href="./css/03-story.css" />
+    <link rel="stylesheet" href="./css/04-projects.css" />
+    <link rel="stylesheet" href="./css/05-revisions.css" />
+    <link rel="stylesheet" href="./css/06-case.css" />
+    <link rel="stylesheet" href="./css/07-header-glass.css" />
+    <link rel="stylesheet" href="./css/08-menu.css" />
+    <link rel="stylesheet" href="./css/09-contact-floppy.css" />
+
+    <!-- GSAP + ScrollTrigger from CDN -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"
+      onerror="(function(){var s=document.createElement('script');s.src='./js/vendor/gsap.min.js';document.head.appendChild(s);})()"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"
+      onerror="(function(){var s=document.createElement('script');s.src='./js/vendor/ScrollTrigger.min.js';document.head.appendChild(s);})()"
+    ></script>
+  </head>
+  <body>
+    <main class="stage" data-phase="loading">
+      <a class="awwwards-ribbon" href="https://www.awwwards.com/sites/garcy-studio" target="_blank" rel="noopener noreferrer" aria-label="garcy.studio — Awwwards Site of the Day (opens in a new tab)"><img src="./assets/awwwards/sotd.svg" alt="Awwwards Site of the Day" width="53.08" height="171.358" /></a>
+
+      <!-- 00 · Entry / loading -->
+      <section class="entry" aria-label="Welcome to garcy.studio">
+        <img class="entry-image" src="./assets/loader/opening.webp" alt="" fetchpriority="high" width="1920" height="1362" />
+        <p class="entry-intro">A brand that feels like you.<br />Something that stops people mid-scroll, mid-street, mid-conversation.<br />That's what you're after.</p>
+        <p class="entry-since"><img src="./assets/asterisk.svg" alt="" />Joy through design since 2008</p>
+        <canvas class="entry-dither" aria-hidden="true"></canvas>
+        <canvas class="entry-spotlight" aria-hidden="true"></canvas>
+        <div class="entry-center">
+          <div class="entry-logo" role="img" aria-label="garcy.studio"><img src="./assets/loader/logo.svg" alt="" /></div>
+          <p class="entry-status" role="status">Getting things ready</p>
+          <div class="entry-actions" hidden>
+            <button class="enter-sound" type="button" aria-label="Enter studio with analytics cookies and sound">
+              <span>Enter studio</span>
+              <span class="entry-choice-note"><span>cookies on</span><span>sound on</span></span>
+              <img class="entry-sound-art" src="./assets/loader/entry-sound-equalizer.svg" alt="" />
+            </button>
+            <button class="enter-silent" type="button">Enter without cookies</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · Moment / tornado -->
+      <section class="next-scene" aria-label="We design for that moment" aria-describedby="tornado-help" aria-hidden="true" tabindex="0" inert>
+        <p id="tornado-help" class="sr-only">Drag to rotate and move the gallery. Use arrow keys to explore and Home to reset the view.</p>
+        <p class="tornado-hint" aria-hidden="true">Drag to explore · Scroll to continue</p>
+        <button class="moment-continue" type="button" aria-label="Continue to portfolio" disabled>↓</button>
+        <div class="tornado" aria-hidden="true"><div class="tornado-cards"></div></div>
+        <h2 class="moment-title" aria-label="We design for that moment.">
+          <span class="moment-words" aria-hidden="true"><span>We design</span><span class="moment-line"><em>for</em><span>that moment.</span></span></span>
+          <canvas class="headline-pixels" aria-hidden="true"></canvas>
+        </h2>
+      </section>
+
+      <!-- 03–05 · Story runway -->
+      <section class="story" aria-label="Our approach and client stories" tabindex="0" aria-hidden="true" inert>
+        <div class="story-runway">
+          <div class="story-viewport">
+            <div class="story-copy">
+              <p>You already know the <em>difference.</em><br />Between a brand that fits and one that defines.</p>
+              <p>AI now introduces your brand before you've said a word. Someone asks who to trust, who to hire, who's worth it. You want to be on that list. But the click is only the beginning. If the brand doesn't deliver, you're out.</p>
+              <p>The brands that win get cited, clicked, chosen – because when someone lands, they find exactly what was promised. And then some.</p>
+              <p>That's what you're after. Something that stops people mid-scroll, mid-street, mid-conversation. A brand that feels like you – on your best day, no apologies. Something that gets that text.</p>
+              <p>You can't play it safe now.<br />The average is already covered.</p>
+            </div>
+            <h2 class="story-title" aria-label="For those who don't want to play it safe."><span aria-hidden="true">For those</span><span class="story-middle" aria-hidden="true"><span>who</span><em class="story-insert">don't</em><span class="story-want">want</span></span><span aria-hidden="true">to play it safe.</span></h2>
+            <div class="logo-wall" role="group" aria-label="Selected clients"></div>
+            <button class="story-continue section-continue" type="button" aria-label="Continue to final screen">↓</button>
+            <div class="testimonials" tabindex="0" role="region" aria-label="Client testimonials. Drag or use left and right arrows.">
+              <div class="testimonial-track">
+                <article class="testimonial text-testimonial supplied-testimonial" data-quote="andy-night-night"><div class="testimonial-copy"><h3>From where we started to where we are now, the difference is night and day.</h3><blockquote>garcy.studio is next level in terms of taking a mock up or an idea and turning into something better than you even conceptualized.</blockquote></div><div class="person"><img src="./assets/testimonials/andy.webp" alt="" width="45" height="45" loading="lazy" /><p>Andy Karuza<span>Head of Marketing</span><span>NachoNacho</span></p></div><p class="testimonial-tags">Branding<br />Website Design<br />Strategy</p></article>
+                <article class="testimonial video-testimonial"><video data-person="lukas" muted loop playsinline preload="none" poster="./assets/testimonials/lukas-poster.webp" aria-hidden="true"><source src="./assets/testimonials/lukas-loop.mp4" type="video/mp4" /></video><div class="reel-dither" aria-hidden="true"></div><button class="person video-play" type="button" data-testimonial="lukas" data-person="Lukáš Kovařík" aria-label="Play Lukáš Kovařík's testimonial"><span class="play-square"><img src="./assets/testimonials/play.svg" alt="" width="45" height="45" /><canvas class="play-pixels" width="90" height="90" aria-hidden="true"></canvas></span><span class="person-label">Lukáš Kovařík<span>CEO</span><span>Bohemian Research</span></span></button></article>
+                <article class="testimonial text-testimonial supplied-testimonial" data-quote="magdalena-brand"><div class="testimonial-copy"><h3>Our new brand has elevated us to a whole new level.</h3><blockquote>It has helped us confirm our credibility and relevance as the number one in driving systemic changes in education in Czechia. Moreover, it has also given us the opportunity to build sustainable funding for our long-term activities with international impact.</blockquote></div><div class="person"><img src="./assets/testimonials/magdalena.webp" alt="" width="45" height="45" loading="lazy" /><p>Magdalena Olšanová<span>Project Lead</span><span>SOFA</span></p></div><p class="testimonial-tags">Branding<br />Website Design</p></article>
+                <article class="testimonial video-testimonial"><video data-person="andy" muted loop playsinline preload="none" poster="./assets/testimonials/andy-poster.webp" aria-hidden="true"><source src="./assets/testimonials/andy-loop.mp4" type="video/mp4" /></video><div class="reel-dither" aria-hidden="true"></div><button class="person video-play" type="button" data-testimonial="andy" data-person="Andy Karuza" aria-label="Play Andy Karuza's testimonial"><span class="play-square"><img src="./assets/testimonials/play.svg" alt="" width="45" height="45" /><canvas class="play-pixels" width="90" height="90" aria-hidden="true"></canvas></span><span class="person-label">Andy Karuza<span>Head of Marketing</span><span>NachoNacho</span></button></article>
+                <article class="testimonial text-testimonial supplied-testimonial" data-quote="martin-extra"><div class="testimonial-copy"><h3>We're always impressed by garcy.studio's ability to consistently deliver something extra.</h3><blockquote>The collaboration is smooth and the work is always completed efficiently and professionally.</blockquote></div><div class="person"><img src="./assets/testimonials/martin.webp" alt="" width="45" height="45" loading="lazy" /><p>Martin Šetek<span>CEO</span><span>Resimo</span></p></div><p class="testimonial-tags">Website Design<br />User Experience</p></article>
+                <article class="testimonial text-testimonial supplied-testimonial" data-quote="michal-package"><div class="testimonial-copy"><h3>garcy.studio offers a full package of services and that's a really big benefit.</h3><blockquote>It's not only that we get some Figma file with ready screens. But we can really get into complex discussions about user needs and branding.</blockquote></div><div class="person"><img src="./assets/testimonials/michal.webp" alt="" width="45" height="45" loading="lazy" /><p>Michal Beran<span>Product Owner</span><span>Creative Dock</span></p></div><p class="testimonial-tags">User Experience<br />App Design</p></article>
+                <article class="testimonial text-testimonial supplied-testimonial" data-quote="pavel-rebrand"><div class="testimonial-copy"><h3>My first collaboration with garcy.studio was one of the best rebrandings that I've seen.</h3><blockquote>Plus we always had pleasant, smooth discussions where we could challenge one another and the project.</blockquote></div><div class="person"><img src="./assets/testimonials/pavel.webp" alt="" width="45" height="45" loading="lazy" /><p>Pavel Urban<span>Head Of Shopping Centers Marketing CZ/SK</span><span>CPI</span></p></div><p class="testimonial-tags">Branding<br />Strategy</p></article>
+                <article class="testimonial text-testimonial supplied-testimonial" data-quote="lukas-growth"><div class="testimonial-copy"><h3>Garcy.studio revitalized our website, skyrocketing our growth and customer engagement beyond expectations.</h3><blockquote>We need very quick back and forth, very quick feedback, and it has definitely moved us to the upper tier.</blockquote></div><div class="person"><img src="./assets/testimonials/lukas.webp" alt="" width="45" height="45" loading="lazy" /><p>Lukáš Kovařík<span>CEO</span><span>Bohemian Research</span></p></div><p class="testimonial-tags">Branding<br />Website Design<br />User Experience</p></article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 · Projects dome -->
+      <section class="projects" aria-label="Selected projects" aria-describedby="dome-help" tabindex="0" aria-hidden="true" inert>
+        <h2 class="sr-only">Selected projects</h2>
+        <p id="dome-help" class="sr-only">Drag or scroll in any direction to explore the infinite project gallery. Arrow keys move the gallery. Home resets the view. Use Back to return to the tornado.</p>
+        <div class="project-source sr-only" aria-hidden="true">
+          <a class="project-card" data-project="society-for-all" href="#projects/society-for-all"><img data-defer-src="./assets/projects/society-for-all.webp" alt="SOFA, Society for All" loading="lazy" decoding="async" width="458" height="498" /><div class="project-caption"><h3>SOFA, Society for All</h3><p class="project-services">Naming<br />Brand identity<br />Illustration</p></div></a>
+          <a class="project-card" data-project="koscom-30" href="#projects/koscom-30"><img data-defer-src="./assets/projects/koscom-30.webp" alt="Koscom" loading="lazy" decoding="async" width="458" height="498" /><div class="project-caption"><h3>Koscom</h3><p class="project-services">Art direction<br />Editorial design</p></div></a>
+          <a class="project-card" data-project="unit-architects" href="#projects/unit-architects"><img data-defer-src="./assets/projects/unit-architects.webp" alt="UNIT architekti" loading="lazy" decoding="async" width="458" height="498" /><div class="project-caption"><h3>UNIT architekti</h3><p class="project-services">Brand identity<br />Visual system<br />Brand guidelines</p></div></a>
+          <a class="project-card" data-project="oslo" href="#projects/otk"><img data-defer-src="./assets/project-content/otk-cover-1.webp" alt="Oslo Tennisklubb" loading="lazy" decoding="async" width="458" height="498" /><div class="project-caption"><h3>Oslo Tennisklubb</h3><p class="project-services">Branding<br />Website design<br />Strategy</p></div></a>
+          <a class="project-card" data-project="goodveri" href="#projects/goodveri"><img data-defer-src="./assets/goodveri/thumb.webp" alt="Goodveri" loading="lazy" decoding="async" width="458" height="498" /><div class="project-caption"><h3>Goodveri</h3><p class="project-services">Branding<br />Website design</p></div></a>
+          <a class="project-card" data-project="magu" href="#projects/magu"><img data-defer-src="./assets/projects/magu.webp" alt="Magu" loading="lazy" decoding="async" width="458" height="498" /><div class="project-caption"><h3>Magu</h3><p class="project-services">Branding<br />Packaging<br />Strategy</p></div></a>
+          <a class="project-card" data-project="aomu" href="#projects/aomu"><img data-defer-src="./assets/projects/aomu.webp" alt="AOMU" loading="lazy" decoding="async" width="458" height="498" /><div class="project-caption"><h3>AOMU</h3><p class="project-services">Brand identity<br />Logo design<br />Packaging design</p></div></a>
+          <a class="project-card" data-project="oslo-02" href="#projects/arkady"><img data-defer-src="./assets/projects/oslo-02.webp" alt="Arkády" loading="lazy" decoding="async" width="458" height="498" /><div class="project-caption"><h3>Arkády</h3><p class="project-services">Brand identity<br />Typography<br />Visual system</p></div></a>
+          <a class="project-card" data-project="magu-02" href="#projects/luxury-travel-digest"><img data-defer-src="./assets/projects/luxury-travel-digest.webp" alt="Luxury Travel Digest" loading="lazy" decoding="async" width="458" height="498" /><div class="project-caption"><h3>Luxury Travel Digest</h3><p class="project-services">Editorial identity<br />Art direction<br />Magazine design</p></div></a>
+          <a class="project-card" data-project="aomu-02" href="#projects/sunnysoft"><img data-defer-src="./assets/projects/sunnysoft-cover.webp" alt="Sunnysoft" loading="lazy" decoding="async" width="458" height="498" /><div class="project-caption"><h3>Sunnysoft</h3><p class="project-services">Brand identity<br />E-commerce UX<br />Website design</p></div></a>
+          <a class="project-card" data-project="liberalni-institut" href="#projects/liberalni-institut"><img data-defer-src="./assets/project-content/libinst2.webp" alt="Liberální institut" loading="lazy" decoding="async" width="458" height="498" /><div class="project-caption"><h3>Liberální institut</h3><p class="project-services">Brand identity<br />Logo design<br />Typography</p></div></a>
+          <a class="project-card" data-project="nachonacho" href="#projects/nachonacho"><img data-defer-src="./assets/project-content/nachonacho1.webp" alt="NachoNacho" loading="lazy" decoding="async" width="458" height="498" /><div class="project-caption"><h3>NachoNacho</h3><p class="project-services">Brand strategy<br />Brand identity<br />Product design</p></div></a>
+          <a class="project-card" data-project="walletii" href="#projects/walletii"><img data-defer-src="./assets/case-studies/walletii/cover.webp" alt="Walletii" loading="lazy" decoding="async" width="458" height="498" /><div class="project-caption"><h3>Walletii</h3><p class="project-services">Product design<br />User experience<br />Brand digital system</p></div></a>
+        </div>
+        <div class="dome-surface"></div>
+        <nav class="project-controls" aria-label="Project gallery navigation">
+          <button class="projects-back" type="button"><img src="./assets/projects/arrow-back.svg" alt="" width="10" height="10" />Back</button>
+          <button class="projects-next" type="button">Continue<img src="./assets/projects/arrow-forward.svg" alt="" width="10" height="10" /></button>
+        </nav>
+      </section>
+
+      <!-- 07 · Final scene -->
+      <section class="final-scene" aria-label="Let's make it" tabindex="0" aria-hidden="true" inert>
+        <div class="final-copy"><p>You've seen what bold looks like. You know the difference between a brand that fits and one that defines. We build for people who refuse to be forgettable — who want something they're proud of before it even launches, something that rises above the AI average and stays there.</p><p>If that's you, let's make it.</p></div>
+        <h2 class="final-title">The safest thing<br />you can do now<br />is be <em>unmistakable.</em></h2>
+        <img class="final-joy" data-defer-src="./assets/final/joy.svg" alt="Joy through design" />
+        <address class="final-address"><strong>garcy.studio</strong><br />Na Usedlosti 1837/10<br />147 00, Prague 4<br />VAT: CZ07826800</address>
+        <p class="final-copyright">© 2026 garcy.studio</p>
+        <div class="team-strip" tabindex="0" aria-label="Meet the studio. Swipe or use arrow keys.">
+          <div class="team-track">
+            <article class="team-card"><img data-defer-src="./assets/final/loren.webp" alt="Loren Goodknight" loading="lazy" width="282" height="361" /><p class="team-label">Studio Manager<span>Loren Goodknight</span><a href="mailto:hello@garcy.studio">hello@garcy.studio</a></p></article>
+            <article class="team-card"><img data-defer-src="./assets/final/interior.webp" alt="Inside garcy.studio" loading="lazy" width="282" height="361" /></article>
+            <article class="team-card"><img data-defer-src="./assets/final/tom.webp" alt="Tom Garcy" loading="lazy" width="282" height="361" /><p class="team-label">Managing Director<a class="tom-profile-link" href="#studio/tom-garcy" draggable="false">Tom Garcy</a><a href="mailto:hello@garcy.studio">hello@garcy.studio</a></p></article>
+            <article class="team-card"><img data-defer-src="./assets/final/venca.webp" alt="Venca Šrámek" loading="lazy" width="282" height="361" /><p class="team-label">Lead Designer<span>Venca Šrámek</span><a href="mailto:hello@garcy.studio">hello@garcy.studio</a></p></article>
+            <article class="team-card"><img data-defer-src="./assets/final/terrace.webp" alt="Inside garcy.studio" loading="lazy" width="282" height="361" /></article>
+          </div>
+        </div>
+      </section>
+
+      <p class="joy-label">Joy through design since 2008</p>
+
+      <!-- 01 · Opening reel -->
+      <section class="opening" aria-label="Brands that get that text" tabindex="-1" inert>
+        <h1 class="sr-only">Brands that get that text.</h1>
+        <button class="opening-continue section-continue" type="button" aria-label="Continue to our work" disabled>↓</button>
+        <video class="reel" muted loop playsinline preload="none" poster="./assets/loader/opening.webp" aria-hidden="true">
+          <source src="./reel-02.mp4" type="video/mp4" />
+        </video>
+        <div class="reel-shade" aria-hidden="true"></div>
+        <div class="reel-dither" aria-hidden="true"></div>
+        <div class="video-reveal" aria-hidden="true"></div>
+        <div class="notifications" role="button" tabindex="0" aria-label="Notifications arriving" aria-expanded="false" aria-controls="notification-list" aria-disabled="true">
+          <ol id="notification-list" class="notification-list" aria-label="Messages"></ol>
+        </div>
+        <p class="sr-only announcements" role="status" aria-live="polite" aria-atomic="true"></p>
+      </section>
+
+      <div class="spotlight" aria-hidden="true"></div>
+
+      <header class="site-header" inert>
+        <a class="logo" href="./" aria-label="garcy.studio — replay intro"><img src="./assets/logo.svg" alt="garcy.studio" width="89" height="15" /></a>
+        <div class="header-actions">
+          <button class="profile-button" type="button" disabled aria-label="Studio navigation — coming later"><img src="./assets/controls/profile-square.svg" alt="" width="44" height="45" /></button>
+          <button class="search-shortcut" type="button" disabled aria-label="Open studio search"><span class="shortcut-label"><img class="shortcut-command" src="./assets/controls/command.svg" alt="" width="11" height="11" /><span class="shortcut-control" hidden>ctrl</span><span>K</span></span></button>
+          <button class="contact" type="button" disabled aria-label="Contact form — coming later"><img src="./assets/controls/contact.svg" alt="" width="46" height="46" /></button>
+        </div>
+      </header>
+
+      <div class="audio-controls" role="group" aria-label="Audio controls">
+        <div class="audio-channel"><img class="channel-icon" src="./assets/controls/speaker.svg" alt="" width="15" height="11" /><button class="music-toggle" type="button" aria-label="Play Starfall by Ryan Taubert" aria-pressed="false"><img src="./assets/controls/play.svg" alt="" width="11" height="12" /></button></div>
+        <div class="audio-channel"><img class="channel-icon waveform" src="./assets/controls/waveform.svg" alt="" width="12" height="14" /><button class="podcast-toggle" type="button" aria-pressed="false" aria-label="AI Makes Safe Branding Your Riskiest Move"><img src="./assets/controls/play.svg" alt="" width="11" height="12" /></button></div>
+      </div>
+      <audio class="podcast-track" src="./assets/audio/garcy-podcast.mp3" preload="none"></audio>
+      <audio class="music-track" src="./assets/audio/starfall-master.mp3" preload="none" loop></audio>
+      <button class="sound-button motion-toggle" type="button" aria-label="Pause motion" aria-pressed="false" title="Pause motion"><img src="./assets/asterisk.svg" alt="" width="11" height="12" /></button>
+    </main>
+
+    <dialog class="video-dialog" aria-label="Client testimonial video">
+      <button class="video-close" type="button" aria-label="Close video"><span aria-hidden="true">×</span> <span>Close</span></button>
+      <video class="testimonial-player" controls playsinline preload="none" aria-label="Client testimonial"></video>
+    </dialog>
+
+    <section class="plain-overview" aria-label="Studio overview">
+      <h1>Branding, websites and digital product design.</h1>
+      <p>A brand people ask about. A website that makes things click. We design brands, websites and digital products that make your business unmistakable.</p>
+      <h2>Selected work</h2>
+      <ul>
+        <li><a href="#projects/society-for-all">SOFA, Society for All</a></li>
+        <li><a href="#projects/koscom-30">Koscom</a></li>
+        <li><a href="#projects/unit-architects">UNIT architekti</a></li>
+        <li><a href="#projects/otk">Oslo Tennisklubb</a></li>
+        <li><a href="#projects/goodveri">Goodveri</a></li>
+        <li><a href="#projects/magu">Magu</a></li>
+        <li><a href="#projects/aomu">AOMU</a></li>
+        <li><a href="#projects/arkady">Arkády</a></li>
+        <li><a href="#projects/luxury-travel-digest">Luxury Travel Digest</a></li>
+        <li><a href="#projects/sunnysoft">Sunnysoft</a></li>
+        <li><a href="#projects/liberalni-institut">Liberální institut</a></li>
+        <li><a href="#projects/nachonacho">NachoNacho</a></li>
+        <li><a href="#projects/walletii">Walletii</a></li>
+      </ul>
+      <p><a href="mailto:hello@garcy.studio">Discuss a project</a></p>
+    </section>
+
+    <script src="./assets/vendor/lottie-svg-5.13.0.min.js"></script>
+    <script src="./js/effects.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/moment.js"></script>
+    <script src="./js/story.js"></script>
+    <script src="./js/dome.js"></script>
+    <script src="./js/final.js"></script>
+  </body>
+</html>

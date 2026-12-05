@@ -1,0 +1,32 @@
+/* garcy.studio clone — styles extracted from the original site; asset paths made relative. */
+@font-face {
+  font-family: "Restart Soft";
+  src: url("../assets/fonts/RestartSoft-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC Diatype Mono";
+  src: url("../assets/fonts/ABCDiatypeMono-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face { font-family: "Restart Soft"; src: url("../assets/fonts/RestartSoft-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Restart Soft"; src: url("../assets/fonts/RestartSoft-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Restart Soft"; src: url("../assets/fonts/RestartSoft-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  font-family: "Restart Soft", Arial, sans-serif;
+  font-synthesis: none;
+  --paper: #fafafa;
+  --mono: "ABC Diatype Mono", "SFMono-Regular", Consolas, monospace;
+  --card-width: 414px;
+  --card-height: 103.142px;
+  --card-gap: 12px;
+  --opening-position: 50%;
+}

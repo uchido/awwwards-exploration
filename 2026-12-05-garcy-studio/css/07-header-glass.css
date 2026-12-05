@@ -1,0 +1,47 @@
+/* garcy.studio clone — styles extracted from the original site; asset paths made relative. */
+/* Shared Figma header: logo, platform search shortcut, contact. */
+.search-shortcut { display:grid; place-items:center; padding:0; width:45.925px; height:45.702px; border-radius:8px; background:#000; color:#b8b8b8; }
+.shortcut-label { display:flex; align-items:center; gap:2px; padding:3px; border-radius:4.5px; font-size:14px; font-weight:400; letter-spacing:-.04em; line-height:1; }
+.shortcut-command { display:block; width:11.068px; height:11.045px; }
+.shortcut-command[hidden],.shortcut-control[hidden] { display:none; }
+.shortcut-control { font-size:14px; letter-spacing:-.04em; }
+.search-shortcut:disabled { cursor:default; opacity:1; }
+
+.case-footer .case-meta {color:#626262;}
+.case-credits { margin-top:40px; font:10px/normal 'ABC Diatype Mono',monospace; text-transform:uppercase; color:#626262; }
+.case-credits h2 { margin:0 0 16px; font:inherit; color:#333; }
+.case-credits dl { display:grid; grid-template-columns:minmax(100px,auto) 1fr; gap:0 24px; margin:0; }
+.case-credits dt,.case-credits dd { margin:0; }
+@media(max-width:700px) { .case-credits { font-size:10px; } .case-credits dl { grid-template-columns:110px 1fr; column-gap:16px; } }
+
+.case-panel-light {color:#626262;background:transparent;justify-content:center;}
+
+@media (hover:hover) and (pointer:fine) { .stage[data-phase="projects"]>.spotlight {opacity:1;} }
+
+/* Figma 1138:1423. Native backdrop frost; refractive edge approximated in CSS.
+   Main glass: frost 53.7367, splay 1, refraction .63, depth 44.7806.
+   Secondary glass: frost 30, splay 1, refraction .63, depth 25. */
+.entry-intro { width:280px; font-size:16px; line-height:1; letter-spacing:-.64px; }
+.entry-actions { top:calc(50% - 49px); width:auto; max-width:calc(100% - 32px); gap:12px; }
+.entry-actions .enter-sound { width:300.66px; max-width:100%; min-height:74.154px; padding:25.077px 28.66px; gap:17.912px; border-radius:30.792px; font-size:19.703px; line-height:24px; background:rgba(243,243,243,.2); -webkit-backdrop-filter:blur(53.737px); backdrop-filter:blur(53.737px); box-shadow:inset 0 1px 0 #ffffff12,inset 0 -1px 0 #0000000a; }
+.entry-choice-note { display:flex; flex-direction:column; flex-shrink:0; color:#d0d0d0; font:8px/1 var(--mono); text-align:left; text-transform:uppercase; }
+.entry-actions .enter-sound .entry-sound-art { width:auto; height:auto; flex-shrink:0; }
+.entry-actions .enter-silent { width:140px; min-height:41px; padding:14px 16px; border-radius:17.19px; font-size:11px; line-height:13px; background:rgba(64,64,64,.2); -webkit-backdrop-filter:blur(30px); backdrop-filter:blur(30px); box-shadow:inset 0 1px 0 #ffffff0d,inset 0 -1px 0 #0000000a; }
+.entry-actions .button-yellow .entry-choice-note { color:#111; }
+@media(max-width:700px) { .entry-intro { top:24px; left:24px; width:min(280px,calc(100% - 48px)); } }
+
+/* Decoded portraits paint with their message, rather than lazy CSS backgrounds. */
+.portrait{background-image:none;overflow:hidden;}
+.portrait>img{width:100%;height:100%;object-fit:cover;display:block;}
+
+/* The portrait and name share one link; the email remains independently actionable. */
+.team-card:has(.tom-profile-link) .team-label{pointer-events:none}
+.team-card:has(.tom-profile-link) .team-label a{pointer-events:auto}
+.team-card:has(.tom-profile-link){cursor:pointer}
+
+/* Official award ribbon across the public website. */
+.awwwards-ribbon{position:fixed;z-index:9;right:4px;top:50%;transform:translateY(-50%);display:block;width:53.08px;line-height:0;}
+.awwwards-ribbon img{display:block;width:100%;height:auto;}
+.stage[data-phase="loading"] .awwwards-ribbon{visibility:hidden;}
+.awwwards-ribbon:focus-visible{outline:2px solid #ffff40;outline-offset:3px;}
+@media(max-width:700px){.awwwards-ribbon{width:40px;top:27%;}}
