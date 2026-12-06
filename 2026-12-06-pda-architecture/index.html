@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PDA — Partners & Dalous Architecture</title>
+    <meta name="description">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="assets/img/favicon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  </head>
+  <body>
+    <!-- Loader -->
+    <div class="fixed top-0 left-0 w-full h-screen bg-white pointer-events-none z-loader">
+      <div class="absolute-center w-93 text-soft-grey">
+        <svg viewBox="0 0 45 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 0.000454525H6.75885C10.2518 0.000454525 12.2479 2.19457 12.2479 5.18879C12.2479 8.183 10.2518 10.3771 6.75885 10.3771H4.05982V16H0V0.000454525ZM6.4867 7.04007C7.77989 7.04007 8.39224 6.17142 8.39224 5.18879C8.39224 4.20615 7.77989 3.3375 6.4867 3.3375H4.05982V7.04007H6.4867Z" fill="currentColor"></path>
+          <path d="M16.4695 0C18.3287 0.509479 19.4759 2.05335 19.4759 4.18299C19.4759 6.42298 18.1376 7.49733 16.6407 8.2284L17.9493 9.68101V15.9995H23.574C26.296 15.9995 28.8833 15.051 30.4306 12.9572L29.305 15.9995H33.5009L34.567 12.8682H39.738L40.8266 15.9995H45L39.0801 0H35.2244L31.8338 9.16426C31.8743 8.79192 31.8977 8.40549 31.8977 8C31.8977 2.40027 27.906 0 23.574 0H16.4695ZM23.0973 12.5254H21.9861V3.47417H23.0973C25.5012 3.47417 27.8375 4.50267 27.8375 7.99955C27.8375 11.4964 25.5012 12.5249 23.0973 12.5249V12.5254ZM35.7232 9.4853L37.1521 5.32546L38.5809 9.4853H35.7232Z" fill="currentColor"></path>
+          <path d="M12.6035 11.2231C12.6035 12.2516 13.3744 12.9145 14.6221 12.9145C15.1889 12.9145 15.8243 12.7774 16.4592 12.4346L13.8507 9.48621C13.1023 9.89761 12.6035 10.4234 12.6035 11.2235V11.2231Z" fill="currentColor"></path>
+          <path d="M16.3686 3.93189C16.3686 3.1318 15.8468 2.62913 15.0529 2.62913C14.2589 2.62913 13.7376 3.15496 13.7376 3.97775C13.7376 4.50358 14.1458 5.21194 14.5541 5.80633C15.5972 5.34907 16.3686 4.84641 16.3686 3.93189Z" fill="currentColor"></path>
+        </svg>
+      </div>
+    </div>
+
+    <div class="page">
+      <!-- Header -->
+      <header class="header fixed top-0 left-0 w-full h-screen-mobile xl:h-screen z-header pointer-events-none">
+        <div class="relative top-0 left-0 w-full h-header grid-w items-center text-black z-10">
+          <div class="col-span-2">
+            <a aria-current="page" href="/en" class="router-link-active router-link-exact-active flex w-53 xl:w-45 pointer-events-auto transition-colors duration-300 text-black" aria-label="Home">
+              <svg viewBox="0 0 45 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 0.000454525H6.75885C10.2518 0.000454525 12.2479 2.19457 12.2479 5.18879C12.2479 8.183 10.2518 10.3771 6.75885 10.3771H4.05982V16H0V0.000454525ZM6.4867 7.04007C7.77989 7.04007 8.39224 6.17142 8.39224 5.18879C8.39224 4.20615 7.77989 3.3375 6.4867 3.3375H4.05982V7.04007H6.4867Z" fill="currentColor"></path>
+                <path d="M16.4695 0C18.3287 0.509479 19.4759 2.05335 19.4759 4.18299C19.4759 6.42298 18.1376 7.49733 16.6407 8.2284L17.9493 9.68101V15.9995H23.574C26.296 15.9995 28.8833 15.051 30.4306 12.9572L29.305 15.9995H33.5009L34.567 12.8682H39.738L40.8266 15.9995H45L39.0801 0H35.2244L31.8338 9.16426C31.8743 8.79192 31.8977 8.40549 31.8977 8C31.8977 2.40027 27.906 0 23.574 0H16.4695ZM23.0973 12.5254H21.9861V3.47417H23.0973C25.5012 3.47417 27.8375 4.50267 27.8375 7.99955C27.8375 11.4964 25.5012 12.5249 23.0973 12.5249V12.5254ZM35.7232 9.4853L37.1521 5.32546L38.5809 9.4853H35.7232Z" fill="currentColor"></path>
+                <path d="M12.6035 11.2231C12.6035 12.2516 13.3744 12.9145 14.6221 12.9145C15.1889 12.9145 15.8243 12.7774 16.4592 12.4346L13.8507 9.48621C13.1023 9.89761 12.6035 10.4234 12.6035 11.2235V11.2231Z" fill="currentColor"></path>
+                <path d="M16.3686 3.93189C16.3686 3.1318 15.8468 2.62913 15.0529 2.62913C14.2589 2.62913 13.7376 3.15496 13.7376 3.97775C13.7376 4.50358 14.1458 5.21194 14.5541 5.80633C15.5972 5.34907 16.3686 4.84641 16.3686 3.93189Z" fill="currentColor"></path>
+              </svg>
+            </a>
+          </div>
+          <div class="col-span-4 md:col-span-10 flex justify-end xl:justify-between">
+            <div class="flex items-center max-xl:hidden">
+              <div class="text-black list-o flex button-m !leading-[115%] pointer-events-auto overflow-hidden transition-colors duration-300">
+                <!--[--><div class="group"><a href="/en/projects" class="list-o-item px-8 group-first:pl-0"><!--[-->Projects<!--]--></a></div>
+                <div class="group"><a href="/en/expertises" class="list-o-item px-8 group-first:pl-0"><!--[-->Expertise<!--]--></a></div>
+                <div class="group"><a href="/en/studio" class="list-o-item px-8 group-first:pl-0"><!--[-->Studio<!--]--></a></div>
+                <div class="group"><a href="/en/team" class="list-o-item px-8 group-first:pl-0"><!--[-->Team<!--]--></a></div>
+                <div class="group"><a href="/en/digital-lab" class="list-o-item px-8 group-first:pl-0"><!--[-->Digital Lab<!--]--></a></div>
+                <div class="group"><a href="/en/news" class="list-o-item px-8 group-first:pl-0"><!--[-->News<!--]--></a></div><!--]-->
+              </div>
+            </div>
+            <div class="flex gap-x-8 pointer-events-auto">
+              <div class="relative z-1">
+                <a href="#contact" class="bg-off-black text-white relative block max-xl:hidden px-16 py-10 button-m rounded-100 hover:scale-104 transition-all duration-300 ease-out">Contact us</a>
+              </div>
+              <button aria-label="Open menu" aria-expanded="false" class="bg-light-grey relative flex items-center justify-center w-48 h-35 rounded-100 cursor-pointer transition-colors duration-normal ease-out">
+                <div class="relative w-16 h-[8px] 2xl:h-[13px] [--spread:3px] 2xl:[--spread:5.5px]">
+                  <span class="text-black absolute top-1/2 left-0 w-full block origin-center transition-all duration-normal ease-in-out" style="transform:translateY(calc(-50% - var(--spread)));">
+                    <svg viewBox="0 0 16 2" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full"><path d="M16 1.5H0V0H16V1.5Z" fill="currentColor"></path></svg>
+                  </span>
+                  <span class="text-black absolute top-1/2 left-0 w-full block origin-center transition-all duration-normal ease-in-out" style="transform:translateY(calc(-50% + var(--spread)));">
+                    <svg viewBox="0 0 16 2" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full"><path d="M16 1.5H0V0H16V1.5Z" fill="currentColor"></path></svg>
+                  </span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main content -->
+      <main id="main" class="pt-24 pb-12">
+
+        <!-- Hero Section -->
+        <section class="relative min-h-screen md:min-h-[600px] overflow-hidden bg-black/60">
+          <!-- Background with gradient overlay -->
+          <div class="absolute-full w-full h-full overflow-hidden">
+            <!-- Video fallback - uses poster image if video unavailable -->
+            <video loop muted playsinline preload="auto" class="video w-full h-full object-cover" fetchpriority="high">
+              <source src="assets/video/hero.mp4" type="video/mp4">
+            </video>
+            <div class="absolute-full bg-black/60 pointer-events-none opacity-0"></div>
+            <!-- Fallback background image for when video is unavailable -->
+            <div class="absolute-full bg-black/60 pointer-events-none opacity-0" style="background: url('assets/img/hero-poster.webp') center/cover;"></div>
+          </div>
+
+          <!-- Hero content -->
+          <div class="absolute-full flex items-end pointer-events-none z-4">
+            <div class="absolute-center w-full grid-w max-md:flex max-md:items-end max-md:justify-between pt-8">
+              <div class="col-span-6 max-md:col-span-full max-md:order-2 text-white">
+                <span class="inline-block uppercase tracking-widest text-soft-grey text-xs mb-4 agency-tag">Agency</span>
+                <h1 class="cm__title text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                  PDA, Partners & Dalous Architecture
+                </h1>
+                <p class="cm__desc text-lg md:text-xl text-white/80 max-w-2xl">
+                  We transform office, hospitality and residential buildings in Paris<br>
+                  through renovation, refurbishment and vertical extension.
+                </p>
+              </div>
+              <div class="col-span-6 max-md:col-span-full max-md:order-1 flex flex-col items-center max-md:items-start gap-4">
+                <a href="mailto:agence@pda.archi" class="cm__btn bg-primary text-white px-8 py-3 rounded-4 border border-primary-hover-hover hover:bg-primary-hover-hover hover:text-primary-hover-color transition-colors duration-300">
+                  Contact us
+                </a>
+                <a href="#expertise" class="text-white/60 text-sm font-medium transition-colors duration-300 hover:text-white">Our expertise</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Expertise Section -->
+        <section id="expertise" class="py-24 bg-white">
+          <div class="max-w-7xl mx-auto px-6">
+            <div class="grid-w gap-6 md:grid-cols-2">
+              <div>
+                <span class="inline-block uppercase tracking-widest text-soft-grey text-xs mb-4">Expertise</span>
+                <h2 class="cm__title text-3xl font-bold leading-tight mb-6">
+                  Expertise
+                </h2>
+                <p class="text-lg text-[#5e6266] leading-relaxed">
+                  PDA offers expertise in interior architecture and design, 
+                  renovation and refurbishment of office and residential buildings, 
+                  vertical extension and hospitality projects. We transform existing 
+                  structures with sensitive interventions that respect the original 
+                  context while introducing modern functionality.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="group relative">
+                  <div class="h-64 w-full overflow-hidden rounded-3 group-hover:opacity-90 transition-opacity duration-300">
+                    <img src="assets/img/expertise-1.webp" alt="Expertise 1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                  <div class="absolute-full bg-black/40 pointer-events-none opacity-0 group-hover:opacity-100 group-hover:transition-opacity duration-300"></div>
+                  <div class="absolute-left-0 absolute-right-0 absolute-bottom-0 p-6 flex flex-col">
+                    <span class="uppercase tracking-widest text-soft-grey text-xs mb-2">Interior Architecture</span>
+                    <h3 class="font-bold text-white">Interior Architecture & Design</h3>
+                  </div>
+                </div>
+                <div class="group relative">
+                  <div class="h-64 w-full overflow-hidden rounded-3 group-hover:opacity-90 transition-opacity duration-300">
+                    <img src="assets/img/expertise-2.webp" alt="Expertise 2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                  <div class="absolute-full bg-black/40 pointer-events-none opacity-0 group-hover:opacity-100 group-hover:transition-opacity duration-300"></div>
+                  <div class="absolute-left-0 absolute-right-0 absolute-bottom-0 p-6 flex flex-col">
+                    <span class="uppercase tracking-widest text-soft-grey text-xs mb-2">Refurbishment</span>
+                    <h3 class="font-bold text-white">Refurbishment</h3>
+                  </div>
+                </div>
+                <div class="group relative">
+                  <div class="h-64 w-full overflow-hidden rounded-3 group-hover:opacity-90 transition-opacity duration-300">
+                    <img src="assets/img/expertise-3.webp" alt="Expertise 3" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                  <div class="absolute-full bg-black/40 pointer-events-none opacity-0 group-hover:opacity-100 group-hover:transition-opacity duration-300"></div>
+                  <div class="absolute-left-0 absolute-right-0 absolute-bottom-0 p-6 flex flex-col">
+                    <span class="uppercase tracking-widest text-soft-grey text-xs mb-2">Vertical Extension</span>
+                    <h3 class="font-bold text-white">Vertical Extension</h3>
+                  </div>
+                </div>
+                <div class="group relative">
+                  <div class="h-64 w-full overflow-hidden rounded-3 group-hover:opacity-90 transition-opacity duration-300">
+                    <img src="assets/img/expertise-4.webp" alt="Expertise 4" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                  <div class="absolute-full bg-black/40 pointer-events-none opacity-0 group-hover:opacity-100 group-hover:transition-opacity duration-300"></div>
+                  <div class="absolute-left-0 absolute-right-0 absolute-bottom-0 p-6 flex flex-col">
+                    <span class="uppercase tracking-widest text-soft-grey text-xs mb-2">Hospitality</span>
+                    <h3 class="font-bold text-white">Hospitality</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 bg-[#fafafa]">
+          <div class="max-w-7xl mx-auto px-6">
+            <div class="grid-w gap-6 md:grid-cols-2">
+              <!-- Left: text content -->
+              <div class="col-span-4 md:col-span-8 xl:col-span-4 flex flex-col justify-between">
+                <span class="inline-block uppercase tracking-widest text-soft-grey text-xs mb-4">Projects</span>
+                <h2 class="cm__title text-3xl font-bold leading-tight mb-6">
+                  Selected Projects
+                </h2>
+                <div class="flex flex-col gap-4">
+                  <p class="text-lg text-[#5e6266] leading-relaxed">
+                    PDA has completed numerous projects across Paris, transforming 
+                    office buildings, residential complexes, and hospitality venues 
+                    with a sensitive approach to context and heritage.
+                  </p>
+                  <a href="/en/projects" class="cm__btn bg-primary text-white px-8 py-3 rounded-4 border border-primary-hover-hover hover:bg-primary-hover-hover hover:text-primary-hover-color transition-colors duration-300">
+                    View all projects
+                  </a>
+                </div>
+              </div>
+              <!-- Right: project grid -->
+              <div class="col-span-4 md:col-span-8 xl:col-span-4 flex flex-col gap-4">
+                <div class="group relative">
+                  <div class="h-64 w-full overflow-hidden rounded-3 group-hover:opacity-90 transition-opacity duration-300">
+                    <img src="assets/img/project-volney.webp" alt="Project Volney" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                  <div class="absolute-full bg-black/40 pointer-events-none opacity-0 group-hover:opacity-100 group-hover:transition-opacity duration-300"></div>
+                  <div class="absolute-left-0 absolute-right-0 absolute-bottom-0 p-6 flex flex-col">
+                    <span class="uppercase tracking-widest text-soft-grey text-xs mb-2">Volney</span>
+                    <h3 class="font-bold text-white">Volney Project</h3>
+                  </div>
+                </div>
+                <div class="group relative">
+                  <div class="h-64 w-full overflow-hidden rounded-3 group-hover:opacity-90 transition-opacity duration-300">
+                    <img src="assets/img/project-virtuose.webp" alt="Project Virtuose" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                  <div class="absolute-full bg-black/40 pointer-events-none opacity-0 group-hover:opacity-100 group-hover:transition-opacity duration-300"></div>
+                  <div class="absolute-left-0 absolute-right-0 absolute-bottom-0 p-6 flex flex-col">
+                    <span class="uppercase tracking-widest text-soft-grey text-xs mb-2">Virtuose</span>
+                    <h3 class="font-bold text-white">Virtuose Project</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 bg-white">
+          <div class="max-w-7xl mx-auto px-6">
+            <div class="grid-w gap-6 md:grid-cols-2">
+              <div>
+                <span class="inline-block uppercase tracking-widest text-soft-grey text-xs mb-4">About</span>
+                <h2 class="cm__title text-3xl font-bold leading-tight mb-6">
+                  About PDA
+                </h2>
+                <p class="text-lg text-[#5e6266] leading-relaxed mb-6">
+                  PDA (Partners & Dalous Architecture) is an architecture and interior 
+                  architecture firm based in Paris, specialising in the renovation, 
+                  refurbishment and transformation of buildings. Since our founding, 
+                  we have completed projects across the city, from Haussmannian offices 
+                  to modern hospitality venues.
+                </p>
+                <p class="text-lg text-[#5e6266] leading-relaxed">
+                  Our team combines technical expertise with a sensitive approach to 
+                  heritage context, creating spaces that are both functional and 
+                  aesthetically refined. We work closely with clients to understand 
+                  their needs and deliver projects that exceed expectations.
+                </p>
+                <div class="flex gap-3">
+                  <a href="mailto:agence@pda.archi" class="cm__btn bg-primary text-white px-4 py-2 rounded-4 border border-primary-hover-hover hover:bg-primary-hover-hover hover:text-primary-hover-color transition-colors duration-300">
+                    Contact
+                  </a>
+                  <a href="tel:+33 1 59 04 10 98" class="text-primary hover:text-primary-opacity transition-colors duration-300">
+                    +33 1 59 04 10 98
+                  </a>
+                </div>
+              </div>
+              <div class="relative">
+                <!-- Use valid about-poster image, fallback to solid color -->
+                <div class="h-80 w-full overflow-hidden rounded-3">
+                  <img src="assets/img/about-poster.webp" alt="About PDA" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute-full bg-black/40 pointer-events-none opacity-0"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-[#161a1c]">
+          <div class="max-w-7xl mx-auto px-6">
+            <div class="grid-w gap-6 md:grid-cols-2">
+              <div>
+                <span class="inline-block uppercase tracking-widest text-white/60 text-xs mb-4">Contact</span>
+                <h2 class="cm__title text-3xl font-bold text-white leading-tight mb-6">
+                  Get in touch
+                </h2>
+                <address class="space-y-4 text-white/80">
+                  <p>
+                    <span class="font-medium">5 avenue de l'Opéra</span><br>
+                    75001 Paris
+                  </p>
+                  <p>
+                    <span class="font-medium">agence@pda.archi</span><br>
+                    <a href="mailto:agence@pda.archi" class="hover:text-white/90 transition-colors duration-300">agence@pda.archi</a>
+                  </p>
+                  <p>
+                    <span class="font-medium">+33 1 59 04 10 98</span><br>
+                    <a href="tel:+33 1 59 04 10 98" class="hover:text-white/90 transition-colors duration-300">+33 1 59 04 10 98</a>
+                  </p>
+                  <p>
+                    <span class="font-medium">Monday to Friday</span><br>
+                    9 am – 6 pm
+                  </p>
+                </address>
+              </div>
+              <div class="relative">
+                <!-- Google Maps iframe -->
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!4v1680000000000!4m5!3m4!1s0x47e670elxjWBfFD3:0x1a2b3c4d5e6f7g8!2s5+avenue+de+l%27Op%C3%A9ra,+75001+Paris!3m8!1d2.337134!2d48.866664!3e2!4m5!3m4!1s0x47e670elxjWBfFD3:0x1a2b3c4d5e6f7g8!8m2!3d48.8666!4m13!1s0x47e670elxjWBfFD3:0x1a2b3c4d5e6f7g8!4m5!3m4!1s0x47e670d8d9bb1637:0x6e7f1e7c1d9a2b3!4m5!3m4!1s0x47e670d8d9bb1637:0x6e7f1e7c1d9a2b3!4m5!3m4!1s0x47e670d8d9bb1637:0x6e7f1e7c1d9a2b3!4m5!3m4!1s0x47e670d8d9bb1637:0x6e7f1e7c1d9a2b3"
+                  width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <div class="absolute-full bg-black/40 pointer-events-none opacity-0"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/scripts.js"></script>
+  </body>
+</html>
