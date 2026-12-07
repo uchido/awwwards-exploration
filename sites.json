@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-07",
+    "name": "Monet 100",
+    "dir": "2026-12-07-monet-100"
+  },
+  {
     "date": "2026-12-06",
     "name": "Pda Architecture",
     "dir": "2026-12-06-pda-architecture"
