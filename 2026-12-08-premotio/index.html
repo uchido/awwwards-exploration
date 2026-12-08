@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>premotio — finished design into polished motion</title>
+  <meta name="description" content="premotio — finished design into polished motion">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-loader" id="appLoader">
+    <div class="app-loader__ground" id="appLoaderGround"></div>
+    <div class="app-loader__mark" id="appLoaderMark">
+      <svg width="4rem" height="4rm" viewBox="0 0 50 50" class="app-loader__canvas"><circle cx="25" cy="25" r="20" stroke-width="2" fill="none" stroke-current></circle></svg>
+      <div class="app-loader__count" id="appLoaderCount"></div>
+    </div>
+  </div>
+
+  <main>
+    <nav class="app-nav" id="appNav">
+      <div class="container">
+        <div class="app-nav__brand" data-reveal="heading">
+          <span class="app-nav__logo" data-v-444af203></span>
+        </div>
+        <ul class="app-nav__links" data-reveal="heading">
+          <li><a href="#library" class="app-nav__link">Library</a></li>
+          <li><a href="#how-it-works" class="app-nav__link">How it works</a></li>
+          <li><a href="#mcp" class="app-nav__link">MCP</a></li>
+          <li><a href="#pricing" class="app-nav__link">Pricing</a></li>
+          <li><a href="#contact" class="app-nav__link">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section id="hero" class="hero" aria-labelledby="hero-title" data-v-444af203>
+      <div class="container">
+        <div class="hero__content" data-v-444af203>
+          <div class="hero__tagline" data-v-444af203>Motion ready before you are</div>
+          <h1 id="hero-title" class="hero__title" data-reveal="heading" data-v-444af203>
+            <span data-v-444af203>Put your work in.</span>
+            <span class="hero__marquee" data-v-444af203>
+              <span class="hero__marquee-size" data-word="moves" aria-hidden="true" data-v-444af203></span>
+              <span class="hero__marquee-track" data-v-444af203>
+                <span class="hero__marquee-word" data-word="moves" data-v-444af203>moves</span>
+                <span class="hero__marquee-word hero__marquee-copy" data-word="moves" aria-hidden="true" data-v-444af203></span>
+              </span>
+            </span>
+            <span aria-hidden="true" data-v-444af203>(it</span>
+            <span class="hero__bracket" data-v-444af203>
+              <span data-v-444af203>(</span>
+              <span aria-hidden="true" data-v-444af203>it</span>
+              <span data-v-444af203> </span>
+            </span>
+          </h1>
+          <p class="hero__text" data-reveal="text" data-v-444af203>No signup. No setup. Nothing to configure first.</p>
+          <div class="hero__actions" data-v-444af203>
+            <a href="https://app.premotio.com" rel="noopener noreferrer" target="_blank" class="app-button app-button--primary app-button--l" data-v-444af203 data-v-db62c44e>
+              <span class="app-button__skin" aria-hidden="true" data-v-db62c44e></span>
+              <span class="app-button__frame" data-v-db62c44e>
+                <span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e></span>
+                <span class="app-button__label" data-v-db62c44e>Start creating</span>
+                <span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e></span>
+              </span>
+            </a>
+            <a href="https://app.premotio.com" rel="noopener noreferrer" target="_blank" class="app-button app-button--secondary app-button--l" data-v-444af203 data-v-db62c44e>
+              <span class="app-button__skin" aria-hidden="true" data-v-db62c44e></span>
+              <span class="app-button__frame" data-v-db62c44e>
+                <span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e></span>
+                <span class="app-button__label" data-v-db62c44e>Explore presets</span>
+                <span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e></span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="hero__device" data-v-444af203>
+          <div class="device" data-v-444af203>
+            <div class="device__screen" data-v-444af203>
+              <svg class="device__screen-svg" width="360" height="640" viewBox="0 0 360 640" data-v-444af203>
+                <path class="device__screen-bg" d="M0 0h360v640H0V0Z" fill="var(--bg)"/>
+                <path class="device__screen-content" d="M0 0h360v640H0V0Z" fill="none"/>
+              </svg>
+            </div>
+            <div class="device__body" data-v-444af203></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="devices" class="devices" aria-labelledby="devices-title" data-v-444af203>
+      <div class="container">
+        <div class="devices__grid" data-v-444af203>
+          <div class="devices__phone" data-story="devices-phone" aria-hidden="true" data-v-444af203></div>
+          <div class="devices__words" data-v-444af203>
+            <h2 id="devices-title" class="devices__title" data-reveal="heading" data-v-444af203> On every<br><span aria-hidden="true" data-v-444af203>→</span> device </h2>
+            <div class="devices__copy" data-v-444af203>
+              <p class="devices__text" data-reveal="text" data-v-444af203>Start on desktop. Pick it up on tablet. Finish on your phone.</p>
+              <p class="devices__text" data-reveal="text" data-v-444af203>Create a free account and your projects follow you, with 1 GB of media storage in the cloud.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="export" class="export" aria-labelledby="export-title" data-v-444af203>
+      <div class="container">
+        <div class="export__frame" data-tall data-v-444af203>
+          <div class="export__formats" data-story="export-room" aria-hidden="true" data-v-444af203>
+            <div class="export__shapes" data-v-444af203>
+              <!-- Top band -->
+              <div class="export__band export__band--top" data-v-444af203>
+                <span class="export__shape export__shape--square" data-v-444af203></span>
+                <span class="export__shape export__shape--wide" data-v-444af203></span>
+              </div>
+              <!-- Bottom band -->
+              <div class="export__band export__band--bottom" data-v-444af203>
+                <span class="export__shape export__shape--square" data-v-444af203></span>
+                <span class="export__shape export__shape--wide" data-v-444af203></span>
+              </div>
+              <!-- Left band -->
+              <div class="export__band export__band--left" data-v-444af203>
+                <span class="export__shape export__shape--square" data-v-444af203></span>
+                <span class="export__shape export__shape--wide" data-v-444af203></span>
+              </div>
+              <!-- Right band -->
+              <div class="export__band export__band--right" data-v-444af203>
+                <span class="export__shape export__shape--square" data-v-444af203></span>
+                <span class="export__shape export__shape--wide" data-v-444af203></span>
+              </div>
+            </div>
+          </div>
+          <div class="export__words" data-v-444af203>
+            <h2 id="export-title" class="export__title" data-reveal="heading" data-v-444af203> Make it once.<br><span aria-hidden="true" data-v-444af203>→</span> Send it out </h2>
+            <div class="export__lower" data-v-444af203>
+              <div class="export__controls" aria-hidden="true" data-v-444af203 data-v-a8df1068>
+                <div class="app-switch" aria-hidden="true" data-v-a8df1068 data-v-a78e4a07>
+                  <span class="app-switch__pill" aria-hidden="true" data-v-a8df1068></span>
+                  <div class="app-switch__dark" data-v-a8df1068>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>3:4</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>4:5</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>9:16</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>1:1</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>16:9</span></span>
+                  </div>
+                  <div class="app-switch__light" data-v-a8df1068>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>3:4</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>4:5</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>9:16</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>1:1</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>16:9</span></span>
+                  </div>
+                </div>
+                <div class="app-switch" aria-hidden="true" data-v-a78e4a07 data-v-a8df1068>
+                  <span class="app-switch__pill" aria-hidden="true" data-v-a8df1068></span>
+                  <div class="app-switch__dark" data-v-a8df1068>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>720p</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>1080p</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>2K</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>4K</span></span>
+                  </div>
+                  <div class="app-switch__light" data-v-a78e4a07 data-v-a8df1068>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>720p</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>1080p</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>2K</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>4K</span></span>
+                  </div>
+                </div>
+                <div class="app-switch" aria-hidden="true" data-v-a78e4a07 data-v-a8df1068>
+                  <span class="app-switch__pill" aria-hidden="true" data-v-a8df1068></span>
+                  <div class="app-switch__dark" data-v-a8df1068>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>24</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>25</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>30</span></span>
+                  </div>
+                  <div class="app-switch__light" aria-hidden="true" data-v-a8df1068 data-v-a78e4a07>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>24</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>25</span></span>
+                    <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>30</span></span>
+                  </div>
+                </div>
+                <span class="export__kinds" data-v-444af203>MP4 or WebM</span>
+              </div>
+              <div class="export__copy" data-v-444af203>
+                <p class="export__text" data-reveal="text" data-v-444af203>Built for the places design gets seen — feeds, portfolios, case studies, launches.</p>
+                <p class="export__text" data-reveal="text" data-v-444af203>Export in social-ready formats, up to 4K at 60 FPS on Pro.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing" aria-labelledby="pricing-title" data-v-444af203 data-v-26c880b4>
+      <div class="container">
+        <div class="pricing__header" data-v-26c880b4>
+          <div class="pricing__heading" data-v-26c880b4>
+            <h2 id="pricing-title" class="pricing__title" data-v-26c880b4>Try the whole editor before we ask for your email</h2>
+            <p class="pricing__lead" data-v-26c880b4>No card required. Make something first. Decide what you need later.</p>
+          </div>
+          <div class="app-switch" role="radiogroup" aria-label="Billing period" data-v-26c880b4 data-v-a8df1068>
+            <span class="app-switch__pill" aria-hidden="true" data-v-a8df1068></span>
+            <div class="app-switch__dark" data-v-a8df1068>
+              <button type="button" role="radio" aria-checked="true" tabindex="0" class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>Monthly</span></button>
+              <button type="button" role="radio" aria-checked="false" tabindex="-1" class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>Yearly</span><span class="app-switch__badge" data-v-a8df1068>−33%</span></button>
+            </div>
+            <div class="app-switch__light" data-v-a8df1068>
+              <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>Monthly</span></span>
+              <span class="app-switch__option" data-v-a8df1068><span class="app-switch__label" data-v-a8df1068>Yearly</span><span class="app-switch__badge" data-v-a8df1068>−33%</span></span>
+            </div>
+          </div>
+        </div>
+        <ul class="pricing__plans" data-v-26c880b4>
+          <li class="pricing__plan" data-v-26c880b4>
+            <div class="pricing__body" data-v-26c880b4>
+              <div class="pricing__top" data-v-26c880b4>
+                <span class="pricing__name" data-v-26c880b4>Guest</span>
+                <h3 class="pricing__claim" data-v-26c880b4>Just try it</h3>
+              </div>
+              <div class="pricing__price" data-v-26c880b4>
+                <div class="pricing__amount" data-v-26c880b4>
+                  <div class="price-roll pricing__figure" data-v-204c423f data-v-26c880b4>
+                    <span class="sr-only" data-v-204c423f>$0</span>
+                    <span class="price-roll__prefix" aria-hidden="true" data-v-204c423f>$</span>
+                    <span class="price-roll__figure" aria-hidden="true" data-v-204c423f>
+                      <span class="price-roll__strip" style="transform:translateY(0.0000em);" data-v-204c423f>
+                        <span class="price-roll__digit" data-v-204c423f>0</span>
+                        <span class="price-roll__digit" data-v-204c423f>1</span>
+                        <span class="price-roll__digit" data-v-204c423f>2</span>
+                        <span class="price-roll__digit" data-v-204c423f>3</span>
+                        <span class="price-roll__digit" data-v-204c423f>4</span>
+                        <span class="price-roll__digit" data-v-204c423f>5</span>
+                        <span class="price-roll__digit" data-v-204c423f>6</span>
+                        <span class="price-roll__digit" data-v-204c423f>7</span>
+                        <span class="price-roll__digit" data-v-204c423f>8</span>
+                        <span class="price-roll__digit" data-v-204c423f>9</span>
+                        <span class="price-roll__digit" data-v-204c423f>0</span>
+                      </span>
+                    </span>
+                  </div>
+                  <span class="text-roll pricing__note" data-v-26c880b4 data-v-c2ca0c33>
+                    <span class="sr-only" data-v-c2ca0c33>No signup</span>
+                    <span class="text-roll__line" data-row="0" aria-hidden="true" data-v-c2ca0c33>
+                      <!-- [--] chars would be generated by JS -->
+                    </span>
+                  </span>
+                </div>
+              </div>
+              <ul class="pricing__features" data-v-26c880b4>
+                <li class="pricing__feature" data-v-26c880b4>No account</li>
+                <li class="pricing__feature" data-v-26c880b4>Your own media</li>
+                <li class="pricing__feature" data-v-26c880b4>Works in your browser</li>
+                <li class="pricing__feature" data-v-26c880b4>Projects stay local</li>
+                <li class="pricing__feature" data-v-26c880b4>Exports up to 720p MP4, 10 a month</li>
+              </ul>
+            </div>
+            <a href="https://app.premotio.com" rel="noopener noreferrer" target="_blank" class="app-button app-button--secondary app-button--l pricing__action" data-v-26c880b4 data-v-db62c44e>
+              <span class="app-button__skin" aria-hidden="true" data-v-db62c44e></span>
+              <span class="app-button__frame" data-v-db62c44e>
+                <span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e></span>
+                <span class="app-button__label" data-v-db62c44e>Open premotio</span>
+                <span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e></span>
+              </span>
+            </a>
+          </li>
+          <li class="pricing__plan" data-v-26c880b4>
+            <div class="pricing__body" data-v-26c880b4>
+              <div class="pricing__top" data-v-26c880b4>
+                <span class="pricing__name" data-v-26c880b4>Free</span>
+                <h3 class="pricing__claim" data-v-26c880b4>Save your work</h3>
+              </div>
+              <div class="pricing__price" data-v-26c880b4>
+                <div class="pricing__amount" data-v-26c880b4>
+                  <div class="price-roll pricing__figure" data-v-204c423f data-v-26c880b4>
+                    <span class="sr-only" data-v-204c423f>$0</span>
+                    <span class="price-roll__prefix" aria-hidden="true" data-v-204c423f>$</span>
+                    <span class="price-roll__figure" aria-hidden="true" data-v-204c423f>
+                      <span class="price-roll__strip" style="transform:translateY(0.0000em);" data-v-204c423f>
+                        <span class="price-roll__digit" data-v-204c423f>0</span>
+                        <span class="price-roll__digit" data-v-204c423f>1</span>
+                        <span class="price-roll__digit" data-v-204c423f>2</span>
+                        <span class="price-roll__digit" data-v-204c423f>3</span>
+                        <span class="price-roll__digit" data-v-204c423f>4</span>
+                        <span class="price-roll__digit" data-v-204c423f>5</span>
+                        <span class="price-roll__digit" data-v-204c423f>6</span>
+                        <span class="price-roll__digit" data-v-204c423f>7</span>
+                        <span class="price-roll__digit" data-v-204c423f>8</span>
+                        <span class="price-roll__digit" data-v-204c423f>9</span>
+                        <span class="price-roll__digit" data-v-204c423f>0</span>
+                      </span>
+                    </span>
+                  </div>
+                  <span class="text-roll pricing__note" data-v-26c880b4 data-v-c2ca0c33>
+                    <span class="sr-only" data-v-c2ca0c33>With a free account</span>
+                    <span class="text-roll__line" data-row="0" aria-hidden="true" data-v-c2ca0c33>
+                      <!-- [--] chars would be generated by JS -->
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <ul class="pricing__features" data-v-26c880b4>
+                <li class="pricing__feature" data-v-26c880b4>Cloud projects</li>
+                <li class="pricing__feature" data-v-26c880b4>Access across devices</li>
+                <li class="pricing__feature" data-v-26c880b4>1 GB media storage</li>
+                <li class="pricing__feature" data-v-26c880b4>Exports up to 720p MP4, 10 a month</li>
+              </ul>
+            </div>
+            <a href="https://app.premotio.com/?signin" rel="noopener noreferrer" target="_blank" class="app-button app-button--secondary app-button--l pricing__action" data-v-26c880b4 data-v-db62c44e>
+              <span class="app-button__skin" aria-hidden="true" data-v-db62c44e></span>
+              <span class="app-button__frame" data-v-db62c44e>
+                <span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e></span>
+                <span class="app-button__label" data-v-db62c44e>Create free account</span>
+                <span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e></span>
+              </span>
+            </a>
+          </li>
+          <li class="is-pro pricing__plan" data-v-26c880b4>
+            <div class="pricing__body" data-v-26c880b4>
+              <div class="pricing__top" data-v-26c880b4>
+                <span class="pricing__name" data-v-26c880b4>Pro</span>
+                <h3 class="pricing__claim" data-v-26c880b4>Remove the limits</h3>
+              </div>
+              <div class="pricing__price" data-v-26c880b4>
+                <div class="pricing__amount" data-v-26c880b4>
+                  <div class="price-roll pricing__figure" data-v-204c423f data-v-26c880b4>
+                    <span class="sr-only" data-v-204c423f>$15</span>
+                    <span class="price-roll__prefix" aria-hidden="true" data-v-204c423f>$</span>
+                    <span class="price-roll__figure" aria-hidden="true" data-v-204c423f>
+                      <span class="price-roll__strip" style="transform:translateY(-1.0000em);" data-v-204c423f>
+                        <span class="price-roll__digit" data-v-204c423f>0</span>
+                        <span class="price-roll__digit" data-v-204c423f>1</span>
+                        <span class="price-roll__digit" data-v-204c423f>2</span>
+                        <span class="price-roll__digit" data-v-204c423f>3</span>
+                        <span class="price-roll__digit" data-v-204c423f>4</span>
+                        <span class="price-roll__digit" data-v-204c423f>5</span>
+                        <span class="price-roll__digit" data-v-204c423f>6</span>
+                        <span class="price-roll__digit" data-v-204c423f>7</span>
+                        <span class="price-roll__digit" data-v-204c423f>8</span>
+                        <span class="price-roll__digit" data-v-204c423f>9</span>
+                        <span class="price-roll__digit" data-v-204c423f>0</span>
+                      </span>
+                    </span>
+                    <span class="price-roll__figure" aria-hidden="true" data-v-204c423f>
+                      <span class="price-roll__strip" style="transform:translateY(-5.0000em);" data-v-204c423f>
+                        <span class="price-roll__digit" data-v-204c423f>0</span>
+                        <span class="price-roll__digit" data-v-204c423f>1</span>
+                        <span class="price-roll__digit" data-v-204c423f>2</span>
+                        <span class="price-roll__digit" data-v-204c423f>3</span>
+                        <span class="price-roll__digit" data-v-204c423f>4</span>
+                        <span class="price-roll__digit" data-v-204c423f>5</span>
+                        <span class="price-roll__digit" data-v-204c423f>6</span>
+                        <span class="price-roll__digit" data-v-204c423f>7</span>
+                        <span class="price-roll__digit" data-v-204c423f>8</span>
+                        <span class="price-roll__digit" data-v-204c423f>9</span>
+                        <span class="price-roll__digit" data-v-204c423f>0</span>
+                      </span>
+                    </span>
+                  </div>
+                  <span class="pricing__per" data-v-26c880b4>/ month</span>
+                  <span class="text-roll pricing__note" data-v-26c880b4 data-v-c2ca0c33>
+                    <span class="sr-only" data-v-c2ca0c33>Billed monthly</span>
+                    <span class="text-roll__line" data-row="0" aria-hidden="true" data-v-c2ca0c33>
+                      <!-- [--] chars would be generated by JS -->
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <ul class="pricing__features" data-v-26c880b4>
+                <li class="pricing__feature" data-v-26c880b4>50 GB media storage</li>
+                <li class="pricing__feature" data-v-26c880b4>Unlimited exports</li>
+                <li class="pricing__feature" data-v-26c880b4>Up to 4K, MP4 and WebM</li>
+                <li class="pricing__feature" data-v-26c880b4>AI apps (MCP)</li>
+              </ul>
+            </div>
+            <a href="https://app.premotio.com/?upgrade=month" rel="noopener noreferrer" target="_blank" class="app-button app-button--primary app-button--l pricing__action" data-v-26c880b4 data-v-db62c44e>
+              <span class="app-button__skin" aria-hidden="true" data-v-db62c44e></span>
+              <span class="app-button__frame" data-v-db62c44e>
+                <span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e></span>
+                <span class="app-button__label" data-v-db62c44e>Go Pro</span>
+                <span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <p class="pricing__fine" data-v-26c880b4>Prices in USD. Taxes may apply at checkout. Payments are handled by Creem, our Merchant of Record. <a href="/legal/refunds" class="pricing__refund" data-v-26c880b4>Full refund within 14 days of a first payment</a>.</p>
+      </div>
+    </section>
+
+    <section id="start" class="start" data-story="start" aria-labelledby="start-title" data-v-444af203 data-v-edc3f623>
+      <div class="start__content" data-v-edc3f623>
+        <div class="start__words" data-v-edc3f623>
+          <h2 id="start-title" class="start__title" data-v-edc3f623>
+            <span data-v-edc3f623>Put your work in.</span>
+            <span class="start__bracket" data-v-edc3f623>
+              <span data-v-edc3f623>(</span>
+              <span class="start__marquee" data-v-edc3f623>
+                <span class="start__marquee-size" data-word="moves" aria-hidden="true" data-v-edc3f623></span>
+                <span class="start__marquee-track" data-v-edc3f623>
+                  <span class="start__marquee-word" data-word="moves" data-v-edc3f623>moves</span>
+                  <span class="start__marquee-word start__marquee-copy" data-word="moves" aria-hidden="true" data-v-edc3f623></span>
+                </span>
+              </span>
+              <span aria-hidden="true" data-v-edc3f623>)</span>
+            </span>
+          </h2>
+          <p class="start__text" data-v-edc3f623>No signup. No setup. Nothing to configure first.</p>
+        </div>
+        <div class="start__actions" data-v-edc3f623>
+          <a href="https://app.premotio.com" rel="noopener noreferrer" target="_blank" class="app-button app-button--primary app-button--l" data-v-edc3f623 data-v-db62c44e>
+            <span class="app-button__skin" aria-hidden="true" data-v-db62c44e></span>
+            <span class="app-button__frame" data-v-db62c44e>
+              <span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e></span>
+              <span class="app-button__label" data-v-db62c44e>Start creating</span>
+              <span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e></span>
+            </span>
+          </a>
+          <a href="https://app.premotio.com" rel="noopener noreferrer" target="_blank" class="app-button app-button--secondary app-button--l" data-v-edc3f623 data-v-db62c44e>
+            <span class="app-button__skin" aria-hidden="true" data-v-db62c44e></span>
+            <span class="app-button__frame" data-v-db62c44e>
+              <span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e></span>
+              <span class="app-button__label" data-v-db62c44e>Explore presets</span>
+              <span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e></span>
+            </a>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer" data-v-444af203 data-v-12c0fe59>
+    <div class="app-footer__top" data-v-12c0fe59>
+      <div class="app-footer__brand" data-v-12c0fe59>
+        <p class="app-footer__line" data-v-12c0fe59>Motion ready<br data-v-12c0fe59>before you are</p>
+        <a href="mailto:support@premotio.com" rel="noopener noreferrer" class="app-link app-link--line app-footer__mail" data-v-12c0fe59 data-v-50f980ac>
+          <span class="app-link__label app-link__label--line" data-v-50f980ac>support@premotio.com</span>
+        </a>
+      </div>
+      <nav class="app-footer__links" aria-label="Footer" data-v-12c0fe59>
+        <div class="app-footer__pages" data-v-12c0fe59>
+          <div class="app-footer__column" data-v-12c0fe59>
+            <span class="app-footer__title" data-v-12c0fe59>Product</span>
+            <a aria-current="page" href="/#library" class="router-link-active router-link-exact-active app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+              <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>Library</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+            </a>
+            <a aria-current="page" href="/#how-it-works" class="router-link-active router-link-exact-active app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+              <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>How it works</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+            </a>
+            <a aria-current="page" href="/#mcp" class="router-link-active router-link-exact-active app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+              <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>MCP</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+            </a>
+            <a aria-current="page" href="/#pricing" class="router-link-active router-link-exact-active app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+              <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>Pricing</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+            </a>
+            <a aria-current="page" href="/#contact" class="router-link-active router-link-exact-active app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+              <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>Contact</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+            </a>
+          </div>
+          <div class="app-footer__column" data-v-12c0fe59>
+            <span class="app-footer__title" data-v-12c0fe59>Socials</span>
+            <a href="https://x.com/premotiohq" rel="noopener noreferrer" target="_blank" class="app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+              <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>X / Twitter</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+            </a>
+            <a href="https://www.instagram.com/premotiohq/" rel="noopener noreferrer" target="_blank" class="app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+              <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>Instagram</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+            </a>
+          </div>
+          <div class="app-footer__column" data-v-12c0fe59>
+            <span class="app-footer__title" data-v-12c0fe59>Legal</span>
+            <div class="app-footer__legal" data-v-12c0fe59>
+              <a href="/legal/terms" class="app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+                <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>Terms</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+              </a>
+              <a href="/legal/privacy" class="app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+                <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>Privacy</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+              </a>
+              <a href="/legal/cookies" class="app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+                <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>Cookies</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+              </a>
+              <a href="/legal/refunds" class="app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+                <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>Refunds</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+              </a>
+              <a href="/legal/license" class="app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+                <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>Template license</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+              </a>
+              <a href="/legal/acceptable-use" class="app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+                <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>Acceptable use</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+              </a>
+              <button type="button" class="app-link app-link--roll app-footer__link" data-v-12c0fe59 data-v-50f980ac>
+                <span class="app-link__words" data-v-50f980ac><span class="app-link__text" data-v-50f980ac>Cookie settings</span><span class="app-link__lines" aria-hidden="true" data-v-50f980ac><!-- [lines] --></span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div class="app-footer__sign" data-v-12c0fe59>
+      <div class="app-footer__lockup" data-v-12c0fe59>
+        <span class="logo-carousel app-footer__mark" aria-hidden="true" data-v-12c0fe59 data-v-31aace83>
+          <img class="logo-carousel__still" data-src="assets/images/mark-on-dark.svg" alt="" width="24" height="24" data-v-31aace83>
+          <canvas class="logo-carousel__canvas" data-v-31aace83></canvas>
+        </span>
+        <img class="app-footer__wordmark" data-src="assets/images/wordmark-on-dark.svg" alt="premotio" width="952" height="228" data-v-12c0fe59>
+      </div>
+      <div class="app-footer__bottom" data-v-12c0fe59>
+        <span class="app-footer__small" data-v-12c0fe59>© 2026 premotio</span>
+        <span class="app-footer__hint" data-v-12c0fe59>Keep scrolling to open premotio ↓</span>
+        <span class="app-footer__credit" data-v-12c0fe59>website by <a class="app-footer__studio" target="_blank" rel="noopener noreferrer" href="https://emotion-agency.com/?utm_source=premotio-website" data-v-12c0fe59>emotion</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="teleports"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
