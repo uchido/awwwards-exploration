@@ -1,0 +1,7 @@
+<svg width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M23 12V9H14V0H26V3H17V6H23V9H26V12H23ZM14 15V12H23V15H14Z" fill="currentColor"/>
+<rect x="3" width="6" height="3" fill="currentColor"/>
+<rect x="3" y="12" width="6" height="3" fill="currentColor"/>
+<rect y="12" width="9" height="3" transform="rotate(-90 0 12)" fill="currentColor"/>
+<rect x="9" y="12" width="9" height="3" transform="rotate(-90 9 12)" fill="currentColor"/>
+</svg>
