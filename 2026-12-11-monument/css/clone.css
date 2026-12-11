@@ -1,0 +1,178 @@
+/* Clone-specific glue: font loading, graceful fallbacks and interactive states. */
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  --svh: 100vh;
+  --dvh: 100vh;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--flamingo);
+  color: var(--aths-special);
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero media                                                         */
+/* ------------------------------------------------------------------ */
+.root .wrapper main .hero__bg video {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  display: block;
+}
+
+/* Keep a useful poster even when autoplay is blocked. */
+.hero__bg figure {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Team portrait that follows the active name                          */
+/* ------------------------------------------------------------------ */
+.team__place__images img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .45s cubic-bezier(.45, 0, .55, 1);
+}
+
+.team__place__images img.is-active {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Cookie consent                                                      */
+/* ------------------------------------------------------------------ */
+.cookieconsent__wrapper {
+  transition: translate .9s cubic-bezier(.76, 0, .24, 1);
+}
+
+.cookieconsent.is-visible .cookieconsent__wrapper {
+  translate: 0 0;
+}
+
+.cookieconsent.is-hidden {
+  pointer-events: none;
+}
+
+.cookieconsent__prefs.is-open {
+  display: block;
+}
+
+/* ------------------------------------------------------------------ */
+/* Navbar overlay                                                      */
+/* ------------------------------------------------------------------ */
+.navbar__wrapper:not(.hide) {
+  visibility: visible;
+}
+
+.navbar__wrapper.nav-open .navbar__box__wrapper {
+  --x1: 100%;
+  --x2: 100%;
+  --x3: 100%;
+  --x4: 100%;
+}
+
+.navbar__wrapper.nav-open .navbar__bg {
+  opacity: .55;
+}
+
+.navbar__bg {
+  opacity: 0;
+  transition: opacity .6s cubic-bezier(.45, 0, .55, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Contact accordion                                                   */
+/* ------------------------------------------------------------------ */
+.root .wrapper main .contact__item {
+  will-change: min-height;
+}
+
+.root .wrapper main .contact__item--expanded {
+  z-index: 2;
+}
+
+/* ------------------------------------------------------------------ */
+/* Forms                                                               */
+/* ------------------------------------------------------------------ */
+.contact-forms {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+
+.contact-forms.is-open {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Custom cursor                                                       */
+/* ------------------------------------------------------------------ */
+.cursor {
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  will-change: transform;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor { display: none !important; }
+}
+
+/* ------------------------------------------------------------------ */
+/* No-JS / reduced-motion / failed-CDN fallbacks                       */
+/* ------------------------------------------------------------------ */
+.no-anim .root .wrapper main .about__wrapper,
+.no-anim .root .wrapper main .stories__wrapper,
+.no-anim .root .wrapper main .contact__wrapper,
+.no-anim .root .wrapper main .footer__main-wrapper {
+  clip-path: inset(0 0 0 0) !important;
+}
+
+.no-anim .root .wrapper main .team__content {
+  clip-path: none !important;
+}
+
+.no-anim .root .wrapper main .team__place__images img:first-child {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Small screens: keep horizontal lists draggable without Swiper        */
+/* ------------------------------------------------------------------ */
+@media (max-width: 1024px) {
+  .root .wrapper main .team__list-component {
+    overflow-x: auto;
+    overflow-y: clip;
+    scrollbar-width: none;
+  }
+
+  .root .wrapper main .team__list-component::-webkit-scrollbar {
+    display: none;
+  }
+
+  .root .wrapper main .team__list {
+    flex-direction: row;
+  }
+
+  .root .wrapper main .stories__swiper {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .root .wrapper main .stories__swiper::-webkit-scrollbar {
+    display: none;
+  }
+}

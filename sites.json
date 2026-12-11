@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-11",
+    "name": "Monument",
+    "dir": "2026-12-11-monument"
+  },
+  {
     "date": "2026-12-10",
     "name": "Griflan Labs",
     "dir": "2026-12-10-griflan-labs"
