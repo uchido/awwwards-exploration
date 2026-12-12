@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOHub Clone — Next.js + WebGL Breakdown</title>
+  <meta name="description" content="Static study clone of sohub.digital, Awwwards Site of the Day on 2026-06-07. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="keywords" content="SOHub, SOHub clone, awwwards site of the day, web design, front-end development, next.js, webgl, gsap, smooth-scroll, tailwind">
+  <meta name="author" content="Awwwards Exploration">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uchido.github.io/awwwards-exploration/journal/2026-06-07-sohub.html">
+
+  <meta property="og:title" content="SOHub Clone — Next.js + WebGL Breakdown">
+  <meta property="og:description" content="Static study clone of sohub.digital, Awwwards Site of the Day on 2026-06-07. Full breakdown: stack, typography, colour palette and motion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://uchido.github.io/awwwards-exploration/journal/2026-06-07-sohub.html">
+  <meta property="og:site_name" content="Awwwards Exploration">
+  <meta property="article:published_time" content="2026-06-07T00:00:00+08:00">
+  <meta property="og:image" content="https://uchido.github.io/awwwards-exploration/2026-06-07-sohub/screenshots/clone.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SOHub Clone — Next.js + WebGL Breakdown">
+  <meta name="twitter:description" content="Static study clone of sohub.digital, Awwwards Site of the Day on 2026-06-07. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="twitter:image" content="https://uchido.github.io/awwwards-exploration/2026-06-07-sohub/screenshots/clone.png">
+
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SOHub Clone — Next.js + WebGL Breakdown", "description": "Static study clone of sohub.digital, Awwwards Site of the Day on 2026-06-07. Full breakdown: stack, typography, colour palette and motion.", "datePublished": "2026-06-07", "dateModified": "2026-06-07", "author": {"@type": "Organization", "name": "Awwwards Exploration"}, "publisher": {"@type": "Organization", "name": "Awwwards Exploration", "url": "https://uchido.github.io/awwwards-exploration/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://uchido.github.io/awwwards-exploration/journal/2026-06-07-sohub.html"}, "image": "https://uchido.github.io/awwwards-exploration/2026-06-07-sohub/screenshots/clone.png", "keywords": "SOHub, SOHub clone, awwwards site of the day, web design, front-end development, next.js, webgl, gsap, smooth-scroll, tailwind", "about": {"@type": "WebSite", "name": "SOHub", "url": "https://sohub.digital"}, "isPartOf": {"@type": "WebSite", "name": "Awwwards Clone Journal", "url": "https://uchido.github.io/awwwards-exploration/journal/"}}</script>
+</head>
+<body>
+  <header><div class="container"><div class="header-inner">
+    <a href="../" class="logo">awwwards<span>.exploration</span></a>
+    <nav><a href="../">Sites</a><a href="./">Journal</a><a href="https://github.com/uchido/awwwards-exploration">GitHub</a></nav>
+  </div></div></header>
+  <main class="container">
+    <div class="hero">
+      <div class="entry-meta">
+        <span>2026-06-07</span>
+        <span class="tag">SOHub</span>
+        <span>5 min read</span>
+      </div>
+      <h1>SOHub — Clone Analysis &amp; Technical Breakdown</h1>
+      <p class="subtitle">Static study clone of sohub.digital, Awwwards Site of the Day on 2026-06-07. Full breakdown: stack, typography, colour palette and motion.</p>
+    </div>
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href="../2026-06-07-sohub/">Open the live clone →</a>
+        <a class="btn" href="https://sohub.digital" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/sohub" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+
+      <dl class="meta-card">
+        <div><dt>Original site</dt><dd><a href="https://sohub.digital" target="_blank" rel="noopener">sohub.digital</a></dd></div>
+        <div><dt>Awwwards</dt><dd><a href="https://www.awwwards.com/sites/sohub" target="_blank" rel="noopener">awwwards.com/sites/sohub</a></dd></div>
+        <div><dt>Clone</dt><dd><a href="../2026-06-07-sohub/">2026-06-07-sohub/</a></dd></div>
+        <div><dt>Published</dt><dd>2026-06-07</dd></div>
+        <div><dt>Stack</dt><dd><span class="tag">Next.js</span> <span class="tag">React</span> <span class="tag">WebGL</span> <span class="tag">GSAP</span></dd></div>
+        <div><dt>Source</dt><dd><a href="../2026-06-07-sohub/analysis.md">analysis.md</a> · <a href="../2026-06-07-sohub/README.md">README.md</a></dd></div>
+      </dl>
+      <nav class="toc"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#technical-stack">Technical Stack</a></li><li><a href="#framework-build">Framework &amp;amp; Build</a></li><li><a href="#styling">Styling</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#cms-content">CMS &amp;amp; Content</a></li><li><a href="#design-analysis">Design Analysis</a></li><li><a href="#color-palette">Color Palette</a></li><li><a href="#typography">Typography</a></li><li><a href="#layout-structure">Layout Structure</a></li><li><a href="#page-sections">Page Sections</a></li><li><a href="#1-loader-animation">1. Loader Animation</a></li><li><a href="#2-headernavigation">2. Header/Navigation</a></li><li><a href="#3-hero-section">3. Hero Section</a></li><li><a href="#4-introductionabout">4. Introduction/About</a></li><li><a href="#5-featured-projects-grid">5. Featured Projects Grid</a></li><li><a href="#6-servicescapabilities">6. Services/Capabilities</a></li><li><a href="#7-career-section">7. Career Section</a></li><li><a href="#8-footer">8. Footer</a></li><li><a href="#key-interactions-animations">Key Interactions &amp;amp; Animations</a></li><li><a href="#gsap-animations">GSAP Animations</a></li><li><a href="#micro-interactions">Micro-interactions</a></li><li><a href="#performance-optimizations">Performance Optimizations</a></li><li><a href="#image-handling">Image Handling</a></li><li><a href="#javascript">JavaScript</a></li><li><a href="#css">CSS</a></li><li><a href="#fonts_1">Fonts</a></li><li><a href="#accessibility-features">Accessibility Features</a></li><li><a href="#responsive-breakpoints">Responsive Breakpoints</a></li><li><a href="#mobile-adaptations">Mobile Adaptations</a></li><li><a href="#key-technical-patterns">Key Technical Patterns</a></li><li><a href="#component-architecture">Component Architecture</a></li><li><a href="#state-management">State Management</a></li><li><a href="#routing">Routing</a></li><li><a href="#seo">SEO</a></li><li><a href="#animation-timing-functions">Animation Timing Functions</a></li><li><a href="#custom-easings">Custom Easings</a></li><li><a href="#duration-standards">Duration Standards</a></li><li><a href="#summary">Summary</a></li></ul></nav>
+
+      <section class="doc" id="technical-analysis">
+        <p class="doc-label">Technical analysis</p>
+<h2 id="sohub-website-analysis">SOHub Website Analysis</h2>
+<p><strong>URL:</strong> https://sohub.digital<br />
+<strong>Date Analyzed:</strong> 2026-06-07<br />
+<strong>Award:</strong> Awwwards Site of the Day</p>
+<hr />
+<h3 id="technical-stack">Technical Stack</h3>
+<h4 id="framework-build">Framework &amp; Build</h4>
+<ul>
+<li><strong>Framework:</strong> Next.js (React-based)</li>
+<li><strong>Rendering:</strong> SSR/SSG (Server-side rendering with static generation)</li>
+<li><strong>Deployment:</strong> Vercel</li>
+<li><strong>CDN:</strong> Cloudflare</li>
+</ul>
+<h4 id="styling">Styling</h4>
+<ul>
+<li><strong>CSS Framework:</strong> Tailwind CSS (heavily customized)</li>
+<li><strong>Animations:</strong> GSAP (GreenSock Animation Platform)</li>
+<li>GSAP Core</li>
+<li>ScrollTrigger plugin</li>
+<li>Custom timeline animations</li>
+</ul>
+<h4 id="fonts">Fonts</h4>
+<ul>
+<li><strong>Primary:</strong> Inter (variable font, woff2 format)</li>
+<li><strong>Secondary:</strong> Publica Play Regular (custom font)</li>
+<li>Font loading optimized with preload</li>
+</ul>
+<h4 id="cms-content">CMS &amp; Content</h4>
+<ul>
+<li><strong>Headless CMS:</strong> Sanity.io</li>
+<li><strong>Image CDN:</strong> cdn.sanity.io for optimized image delivery</li>
+<li><strong>Image optimization:</strong> Next.js Image component with responsive srcsets</li>
+</ul>
+<hr />
+<h3 id="design-analysis">Design Analysis</h3>
+<h4 id="color-palette">Color Palette</h4>
+<ul>
+<li><strong>Primary Background:</strong> <code>#F0F6F8</code> (Soft white/grey)</li>
+<li><strong>Dark Background:</strong> <code>#0C1016</code> (Deep black/navy)</li>
+<li><strong>Secondary Background:</strong> <code>#1E232C</code> (Dark grey)</li>
+<li><strong>Accent Color:</strong> <code>#27b7a5</code> (Teal - theme color)</li>
+<li><strong>Soft Grey:</strong> <code>#D9E0E3</code></li>
+<li><strong>Text Primary:</strong> <code>#0C1016</code> (Black)</li>
+<li><strong>Text Light:</strong> <code>#F0F6F8</code> (White)</li>
+</ul>
+<h4 id="typography">Typography</h4>
+<ul>
+<li><strong>Headings:</strong> Bold, large scale (3xl-5xl on desktop)</li>
+<li><strong>Body:</strong> Medium weight, clean</li>
+<li><strong>Letter spacing:</strong> Custom tracking for brand feel</li>
+<li><strong>Font smoothing:</strong> Antialiased</li>
+</ul>
+<h4 id="layout-structure">Layout Structure</h4>
+<ul>
+<li><strong>Container:</strong> Full viewport width with controlled inner containers</li>
+<li><strong>Padding:</strong> Responsive (px-4 mobile, px-12 desktop)</li>
+<li><strong>Spacing:</strong> Generous whitespace, breathing room</li>
+<li><strong>Grid:</strong> Flexible, responsive grid system</li>
+</ul>
+<hr />
+<h3 id="page-sections">Page Sections</h3>
+<h4 id="1-loader-animation">1. Loader Animation</h4>
+<ul>
+<li><strong>Element:</strong> Full-screen loader with animated SOHub logo</li>
+<li><strong>Animation:</strong> Scale + rotate transformation</li>
+<li><strong>Duration:</strong> ~2-3 seconds</li>
+<li><strong>Colors:</strong> Dark background with white logo</li>
+<li><strong>Exit:</strong> Fade out with scale animation</li>
+</ul>
+<h4 id="2-headernavigation">2. Header/Navigation</h4>
+<ul>
+<li><strong>Position:</strong> Fixed, always visible</li>
+<li><strong>Layout:</strong> Logo left, CTA + Menu button right</li>
+<li><strong>Logo:</strong> Animated on hover</li>
+<li><strong>CTA Button:</strong> "Chat with SOHub" (rounded pill design)</li>
+<li><strong>Menu Button:</strong> Animated toggle (Menu ↔ Close)</li>
+<li><strong>Mobile Menu:</strong> Slide-down overlay with navigation links</li>
+<li><strong>Z-index:</strong> High (997+) to stay on top</li>
+</ul>
+<h4 id="3-hero-section">3. Hero Section</h4>
+<ul>
+<li><strong>Height:</strong> Full viewport (100vh desktop, 40vh mobile)</li>
+<li><strong>Content:</strong> Large hero image with 3D render</li>
+<li><strong>Animation:</strong> Parallax scroll effect</li>
+<li><strong>Image:</strong> Pre-loaded for performance</li>
+<li><strong>Text overlay:</strong> Minimal, let image speak</li>
+</ul>
+<h4 id="4-introductionabout">4. Introduction/About</h4>
+<ul>
+<li><strong>Layout:</strong> Text-heavy section with animated entrance</li>
+<li><strong>Typography:</strong> Large, impactful headlines</li>
+<li><strong>Animation:</strong> Fade-in on scroll</li>
+<li><strong>Content:</strong> Agency description and value proposition</li>
+</ul>
+<h4 id="5-featured-projects-grid">5. Featured Projects Grid</h4>
+<ul>
+<li><strong>Layout:</strong> Card-based grid</li>
+<li><strong>Items:</strong> 6 featured projects</li>
+<li><strong>Card Design:</strong> </li>
+<li>Featured image</li>
+<li>Project title</li>
+<li>Brief description</li>
+<li>Accent color per project</li>
+<li>Hover effects (scale, parallax)</li>
+<li><strong>Animation:</strong> </li>
+<li>Staggered entrance</li>
+<li>Hover parallax on images</li>
+<li>Smooth transitions</li>
+<li><strong>Projects:</strong>
+  1. 1UP Nova (Pink accent #f2a2cc)
+  2. Razer (Green accent #66B933)
+  3. Themis (Neon green #60FF00)
+  4. AEVA Team (Red accent #ff3600)
+  5. CHR Innovations (Dark #161111)
+  6. Profit Saloon (Yellow #E9FF54)</li>
+</ul>
+<h4 id="6-servicescapabilities">6. Services/Capabilities</h4>
+<ul>
+<li><strong>Layout:</strong> Multi-column informational section</li>
+<li><strong>Content:</strong> What SOHub offers</li>
+<li><strong>Animation:</strong> Reveal on scroll</li>
+</ul>
+<h4 id="7-career-section">7. Career Section</h4>
+<ul>
+<li><strong>Visual:</strong> Large chair image (symbolic)</li>
+<li><strong>CTA:</strong> Join the team message</li>
+<li><strong>Link:</strong> Careers page</li>
+</ul>
+<h4 id="8-footer">8. Footer</h4>
+<ul>
+<li><strong>Layout:</strong> Multi-section</li>
+<li>Company info</li>
+<li>Navigation links</li>
+<li>Social media links</li>
+<li>Contact CTA</li>
+<li><strong>Design:</strong> Extended footer with rounded corners</li>
+<li><strong>Animation:</strong> Footer "extension" reveal on scroll</li>
+<li><strong>Social Links:</strong> LinkedIn, Instagram, Twitter (X)</li>
+<li><strong>Additional CTAs:</strong> Studio, Work, Contact buttons</li>
+</ul>
+<hr />
+<h3 id="key-interactions-animations">Key Interactions &amp; Animations</h3>
+<h4 id="gsap-animations">GSAP Animations</h4>
+<h5 id="1-smooth-scrollbar">1. <strong>Smooth Scrollbar</strong></h5>
+<ul>
+<li>Custom scrollbar implementation</li>
+<li>Right-side positioned</li>
+<li>Smooth scroll physics</li>
+<li>Drag-enabled thumb</li>
+</ul>
+<h5 id="2-loader-sequence">2. <strong>Loader Sequence</strong></h5>
+<pre><code class="language-javascript">Timeline:
+- Logo scales from 0.75 to 1
+- Logo rotates from 120deg to 0deg
+- Logo opacity 0 to 1
+- Loader fades out
+- Main content reveals
+</code></pre>
+<h5 id="3-menu-toggle">3. <strong>Menu Toggle</strong></h5>
+<pre><code class="language-javascript">Open state:
+- Menu dropdown slides down
+- &quot;Menu&quot; text slides up, &quot;Close&quot; slides in
+- Button icon rotates 90deg
+
+Close state: Reverse animations
+</code></pre>
+<h5 id="4-scroll-triggered-animations">4. <strong>Scroll-Triggered Animations</strong></h5>
+<ul>
+<li>Hero parallax (image moves slower than scroll)</li>
+<li>Section fade-ins (opacity 0 → 1)</li>
+<li>Staggered project card reveals</li>
+<li>Footer extension on scroll proximity</li>
+</ul>
+<h5 id="5-hover-interactions">5. <strong>Hover Interactions</strong></h5>
+<ul>
+<li>Button scale on hover (1.0 → 1.1)</li>
+<li>Icon translations (slide effects)</li>
+<li>Project card parallax</li>
+<li>Link arrow animations</li>
+</ul>
+<h5 id="6-scroll-to-top-button">6. <strong>Scroll-to-Top Button</strong></h5>
+<ul>
+<li>Appears on scroll down</li>
+<li>"Go Up" button in footer</li>
+<li>Smooth scroll animation back to top</li>
+</ul>
+<h4 id="micro-interactions">Micro-interactions</h4>
+<ul>
+<li><strong>Button Icons:</strong> Slide-out/slide-in on hover</li>
+<li><strong>Navigation Links:</strong> Width expansion on hover (arrow reveals)</li>
+<li><strong>Social Icons:</strong> Scale + background color change</li>
+<li><strong>Rotating Star SVG:</strong> Continuous rotation animation</li>
+</ul>
+<hr />
+<h3 id="performance-optimizations">Performance Optimizations</h3>
+<h4 id="image-handling">Image Handling</h4>
+<ul>
+<li><strong>Preloading:</strong> Critical images preloaded in <code>&lt;head&gt;</code></li>
+<li><strong>Responsive Images:</strong> Multiple srcsets (1x, 2x)</li>
+<li><strong>Lazy Loading:</strong> Below-fold images lazy loaded</li>
+<li><strong>Format:</strong> WebP with PNG fallback</li>
+<li><strong>Optimization:</strong> Sanity.io CDN handles resizing and compression</li>
+</ul>
+<h4 id="javascript">JavaScript</h4>
+<ul>
+<li><strong>Code Splitting:</strong> Next.js automatic code splitting</li>
+<li><strong>Async Loading:</strong> Non-critical scripts loaded async</li>
+<li><strong>GSAP:</strong> Modular imports (only needed plugins)</li>
+</ul>
+<h4 id="css">CSS</h4>
+<ul>
+<li><strong>Critical CSS:</strong> Inlined for above-fold content</li>
+<li><strong>Purging:</strong> Tailwind purges unused styles</li>
+<li><strong>Minification:</strong> Production builds minified</li>
+</ul>
+<h4 id="fonts_1">Fonts</h4>
+<ul>
+<li><strong>Format:</strong> WOFF2 (best compression)</li>
+<li><strong>Preload:</strong> Font files preloaded</li>
+<li><strong>Display:</strong> <code>font-display: swap</code> for FOIT prevention</li>
+</ul>
+<hr />
+<h3 id="accessibility-features">Accessibility Features</h3>
+<ul>
+<li><strong>Skip to Content:</strong> Link for keyboard users</li>
+<li><strong>Screen Reader:</strong> Semantic HTML5 elements</li>
+<li><strong>ARIA Labels:</strong> On interactive elements</li>
+<li><strong>Focus States:</strong> Visible focus indicators</li>
+<li><strong>Alt Text:</strong> Images have descriptive alt attributes</li>
+<li><strong>Keyboard Navigation:</strong> Full keyboard support</li>
+<li><strong>Color Contrast:</strong> WCAG compliant ratios</li>
+</ul>
+<hr />
+<h3 id="responsive-breakpoints">Responsive Breakpoints</h3>
+<pre><code class="language-css">Mobile: &lt; 640px (sm)
+Tablet: 640px - 1024px (md - lg)
+Desktop: &gt; 1024px (lg, xl, 2xl)
+</code></pre>
+<h4 id="mobile-adaptations">Mobile Adaptations</h4>
+<ul>
+<li>Reduced padding and spacing</li>
+<li>Single column layouts</li>
+<li>Hamburger menu replaces desktop nav</li>
+<li>Smaller typography scales</li>
+<li>Touch-optimized button sizes</li>
+</ul>
+<hr />
+<h3 id="key-technical-patterns">Key Technical Patterns</h3>
+<h4 id="component-architecture">Component Architecture</h4>
+<ul>
+<li>React functional components</li>
+<li>Server components for static content</li>
+<li>Client components for interactivity</li>
+<li>Reusable button/link components</li>
+</ul>
+<h4 id="state-management">State Management</h4>
+<ul>
+<li>React hooks for local state</li>
+<li>Context for theme/menu state</li>
+<li>No external state library (Next.js patterns)</li>
+</ul>
+<h4 id="routing">Routing</h4>
+<ul>
+<li>Next.js App Router</li>
+<li>Dynamic routes for projects: <code>/work/[slug]</code></li>
+<li>Static pages: <code>/</code>, <code>/studio</code>, <code>/work</code>, <code>/contact</code></li>
+</ul>
+<h4 id="seo">SEO</h4>
+<ul>
+<li>Complete meta tags (Open Graph, Twitter Cards)</li>
+<li>Canonical URLs</li>
+<li>Structured data (JSON-LD)</li>
+<li>Sitemap generation</li>
+<li>Robots.txt</li>
+</ul>
+<hr />
+<h3 id="animation-timing-functions">Animation Timing Functions</h3>
+<h4 id="custom-easings">Custom Easings</h4>
+<pre><code class="language-css">cubic-bezier(.22, .68, 0, 1)     /* Smooth deceleration */
+cubic-bezier(.22, .68, 0, 1.5)   /* Bounce effect */
+cubic-bezier(.22, .68, 0, 1.2)   /* Slight overshoot */
+</code></pre>
+<h4 id="duration-standards">Duration Standards</h4>
+<ul>
+<li><strong>Quick:</strong> 200ms (hover states)</li>
+<li><strong>Medium:</strong> 500ms (transitions)</li>
+<li><strong>Slow:</strong> 1000ms+ (page transitions)</li>
+</ul>
+<hr />
+<h3 id="summary">Summary</h3>
+<p>SOHub.digital is a masterclass in modern web design combining:
+1. <strong>Performance:</strong> Fast load times, optimized assets
+2. <strong>Animation:</strong> Sophisticated GSAP-powered interactions
+3. <strong>Design:</strong> Clean, bold, memorable visual language
+4. <strong>UX:</strong> Smooth, intuitive navigation and interactions
+5. <strong>Accessibility:</strong> Thoughtful inclusive design
+6. <strong>Technical Excellence:</strong> Modern React/Next.js patterns</p>
+<p>The site successfully balances visual impact with technical performance, creating an engaging experience that showcases the agency's capabilities while maintaining excellent Core Web Vitals scores.</p>
+      </section>
+
+      <section class="doc" id="readme">
+        <p class="doc-label">Clone README</p>
+<h2 id="sohub-awwwards-site-of-the-day-clone">SOHub — Awwwards Site of the Day clone</h2>
+<p>Static study clone of <strong>sohub.digital</strong>, Awwwards Site of the Day on 2026-06-07.
+Rebuilt by hand from the live rendered site: real HTML structure inspected in a headless
+browser, design tokens extracted from the actual stylesheet, real copy and assets
+downloaded from the original CDN/Sanity sources, and motion recreated with GSAP.</p>
+<ul>
+<li>Original: https://sohub.digital</li>
+<li>Awwwards: https://www.awwwards.com/sites/sohub</li>
+<li>Cloned for design study only — all credit to SOHub Digital.</li>
+</ul>
+<h3 id="how-to-open">How to open</h3>
+<p>Open <code>index.html</code> directly in a browser (no build step, no server needed).
+GSAP + ScrollTrigger load from CDN.</p>
+<h3 id="structure">Structure</h3>
+<pre><code>index.html          page markup (all sections of the original home page)
+css/main.css        styles, design tokens extracted from the original
+js/main.js          GSAP interactions &amp; scroll animations
+assets/images/      real images downloaded from the original
+assets/fonts/       Publica Play Regular (woff2) from the original
+screenshots/        original.png (live site) + clone.png (this clone)
+analysis.md         technical breakdown of the original
+source.html         raw HTML snapshot of the original (reference only)
+</code></pre>
+<h3 id="faithfully-reproduced">Faithfully reproduced</h3>
+<ul>
+<li>All sections and the exact copy: hero "sohub" word + robot render + tagline,
+  Work grid (6 projects), four service blocks with tags and asterisk paragraphs,
+  floating career chair, "Don't be shy" CTA, full footer with 3D capsule element</li>
+<li>Real color tokens from the original stylesheet:
+  --sohub-white #f0f6f8, --sohub-grey #a5abad, --sohub-soft-grey #d9e0e3,
+  --sohub-black #0c1016, --sohub-dark-grey #1e232c</li>
+<li>Real assets: all 6 project images, home render, career chair, footer element,
+  Publica Play Regular font</li>
+<li>Typography scale (clamp-based, Inter + Publica Play), tight letter-spacing,
+  rounded dark containers on light background</li>
+</ul>
+<h3 id="approximated">Approximated</h3>
+<ul>
+<li>The hero robot is a static PNG render with GSAP entrance/parallax instead of the
+  original's interactive 3D (they use a WebGL/model-driven hero)</li>
+<li>Menu is a fullscreen clip-path overlay with GSAP link reveals (the original's
+  menu transitions are recreated as closely as possible without their framework)</li>
+<li>Project cards link to anchors, not real case-study subpages</li>
+<li>Custom cursor is a difference-blend dot (simplified version of theirs)</li>
+</ul>
+      </section>
+
+      <div class="actions actions-bottom">
+        <a class="btn btn-primary" href="../2026-06-07-sohub/">View the clone →</a>
+        <a class="btn" href="https://sohub.digital" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/sohub" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer><div class="container"><p><a href="./">← Back to Journal</a> · <a href="../">All sites</a></p></div></footer>
+</body>
+</html>

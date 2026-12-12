@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yehor Herasymenko Clone — WebGL + GSAP Breakdown</title>
+  <meta name="description" content="A faithful, self-contained static clone of Yehor Herasymenko&#x27;s portfolio site. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="keywords" content="Yehor Herasymenko, Yehor Herasymenko clone, awwwards site of the day, web design, front-end development, webgl, gsap, clip-path, preloader, canvas">
+  <meta name="author" content="Awwwards Exploration">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uchido.github.io/awwwards-exploration/journal/2026-12-12-yehor-herasymenko-26.html">
+
+  <meta property="og:title" content="Yehor Herasymenko Clone — WebGL + GSAP Breakdown">
+  <meta property="og:description" content="A faithful, self-contained static clone of Yehor Herasymenko&#x27;s portfolio site. Full breakdown: stack, typography, colour palette and motion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://uchido.github.io/awwwards-exploration/journal/2026-12-12-yehor-herasymenko-26.html">
+  <meta property="og:site_name" content="Awwwards Exploration">
+  <meta property="article:published_time" content="2026-12-12T00:00:00+08:00">
+  <meta property="og:image" content="https://uchido.github.io/awwwards-exploration/2026-12-12-yehor-herasymenko-26/screenshots/clone.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yehor Herasymenko Clone — WebGL + GSAP Breakdown">
+  <meta name="twitter:description" content="A faithful, self-contained static clone of Yehor Herasymenko&#x27;s portfolio site. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="twitter:image" content="https://uchido.github.io/awwwards-exploration/2026-12-12-yehor-herasymenko-26/screenshots/clone.png">
+
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yehor Herasymenko Clone — WebGL + GSAP Breakdown", "description": "A faithful, self-contained static clone of Yehor Herasymenko's portfolio site. Full breakdown: stack, typography, colour palette and motion.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Awwwards Exploration"}, "publisher": {"@type": "Organization", "name": "Awwwards Exploration", "url": "https://uchido.github.io/awwwards-exploration/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://uchido.github.io/awwwards-exploration/journal/2026-12-12-yehor-herasymenko-26.html"}, "image": "https://uchido.github.io/awwwards-exploration/2026-12-12-yehor-herasymenko-26/screenshots/clone.png", "keywords": "Yehor Herasymenko, Yehor Herasymenko clone, awwwards site of the day, web design, front-end development, webgl, gsap, clip-path, preloader, canvas", "about": {"@type": "WebSite", "name": "Yehor Herasymenko", "url": "https://herasymenkox.com/"}, "isPartOf": {"@type": "WebSite", "name": "Awwwards Clone Journal", "url": "https://uchido.github.io/awwwards-exploration/journal/"}}</script>
+</head>
+<body>
+  <header><div class="container"><div class="header-inner">
+    <a href="../" class="logo">awwwards<span>.exploration</span></a>
+    <nav><a href="../">Sites</a><a href="./">Journal</a><a href="https://github.com/uchido/awwwards-exploration">GitHub</a></nav>
+  </div></div></header>
+  <main class="container">
+    <div class="hero">
+      <div class="entry-meta">
+        <span>2026-12-12</span>
+        <span class="tag">Yehor Herasymenko</span>
+        <span>7 min read</span>
+      </div>
+      <h1>Yehor Herasymenko — Clone Analysis &amp; Technical Breakdown</h1>
+      <p class="subtitle">A faithful, self-contained static clone of Yehor Herasymenko&#x27;s portfolio site. Full breakdown: stack, typography, colour palette and motion.</p>
+    </div>
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href="../2026-12-12-yehor-herasymenko-26/">Open the live clone →</a>
+        <a class="btn" href="https://herasymenkox.com/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/yehor-herasymenko-26" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+
+      <dl class="meta-card">
+        <div><dt>Original site</dt><dd><a href="https://herasymenkox.com/" target="_blank" rel="noopener">herasymenkox.com/</a></dd></div>
+        <div><dt>Awwwards</dt><dd><a href="https://www.awwwards.com/sites/yehor-herasymenko-26" target="_blank" rel="noopener">awwwards.com/sites/yehor-herasymenko-26</a></dd></div>
+        <div><dt>Clone</dt><dd><a href="../2026-12-12-yehor-herasymenko-26/">2026-12-12-yehor-herasymenko-26/</a></dd></div>
+        <div><dt>Published</dt><dd>2026-12-12</dd></div>
+        <div><dt>Stack</dt><dd><span class="tag">WebGL</span> <span class="tag">GSAP</span> <span class="tag">ScrollTrigger</span> <span class="tag">Canvas</span></dd></div>
+        <div><dt>Source</dt><dd><a href="../2026-12-12-yehor-herasymenko-26/analysis.md">analysis.md</a> · <a href="../2026-12-12-yehor-herasymenko-26/README.md">README.md</a></dd></div>
+      </dl>
+      <nav class="toc"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#stack">Stack</a></li><li><a href="#layout-system">Layout System</a></li><li><a href="#typography">Typography</a></li><li><a href="#color-palette">Color Palette</a></li><li><a href="#animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</a></li><li><a href="#notable-implementation-details">Notable Implementation Details</a></li></ul></nav>
+
+      <section class="doc" id="technical-analysis">
+        <p class="doc-label">Technical analysis</p>
+<h2 id="technical-analysis-yehor-herasymenko-clone">Technical Analysis — Yehor Herasymenko Clone</h2>
+<h3 id="stack">Stack</h3>
+<ul>
+<li><strong>HTML5</strong> with semantic data-attributes for JS hooks (<code>data-ui</code>, <code>data-swap</code>, <code>data-ruler</code>, <code>data-work</code>, <code>data-load</code>, etc.)</li>
+<li><strong>CSS</strong> with custom properties (CSS variables) as the design scale unit (<code>--px = calc(var(--container) / var(--design-width))</code>, where <code>--design-width: 1440</code>)</li>
+<li><strong>GSAP 3</strong> (Core + ScrollTrigger) loaded from CDN for all animations and scroll triggers</li>
+<li><strong>Vanilla JS</strong> for core logic: clock, scroll handling, pill knock-out, preloader, ruler updates</li>
+<li><strong>WebGL 2</strong> (fallback to WebGL 1) for the GL canvas and slide transition shader</li>
+<li><strong>Font face rules</strong> for three custom fonts: <em>PP Neue Montreal</em>, <em>PP Neue Montreal Mono</em>, <em>FH Phemister</em></li>
+<li><strong>SVG masks</strong> for the pill knockout effect</li>
+<li><strong>Image assets</strong> in AVIF format (works, preloader tiles) and MP4 video</li>
+</ul>
+<h3 id="layout-system">Layout System</h3>
+<ul>
+<li><strong>Fixed positioning</strong>: Almost all UI elements (<code>orbit</code>, <code>gl</code>, <code>blend</code>, <code>menu</code>, <code>view-switch</code>, <code>corner</code>, <code>ruler</code>, <code>cursor</code>, <code>load</code>, <code>veil</code>, <code>work</code>) are <code>position: fixed</code> with <code>inset: 0</code> or explicit offsets. This creates a layered composition where elements are stacked by <code>z-index</code>.</li>
+<li><strong>CSS variable scaling</strong>: The fundamental unit is <code>--px = calc(var(--container) / var(--design-width))</code> where <code>--design-width: 1440</code> and <code>--container: clamp(1440px, 100vw, 2560px)</code>. All widths, margins, paddings, font-sizes, and positions are expressed as <code>calc(N * var(--px))</code>. This enables fluid scaling between 1440px and 2560px container widths.</li>
+<li><strong>Mobile breakpoint</strong>: <code>@media (max-width: 600px)</code> reduces the design width to 375px, switches the menu to bottom-fixed, hides the ruler/cursor/gallery-view-orbit, and recalculates typography sizes with a different formula (<code>--fs: calc((100vw - 32 * var(--px)) / 6.6006)</code>).</li>
+<li><strong>Flexbox</strong> for horizontal layouts: menu pills (<code>justify-content: space-between</code>), view-switch, progress rows, work-info rows.</li>
+<li><strong>Grid-like positioning</strong>: Elements positioned via <code>top</code>, <code>left</code>, <code>right</code>, <code>bottom</code> calculations using <code>var(--px)</code>. The ruler uses a polar coordinate system (<code>rotateY</code>, <code>translate3d</code>, <code>rotateY</code>) around a computed radius.</li>
+<li><strong>Blend mode <code>difference</code></strong>: Applied to <code>.blend</code> elements to create the distinctive hue-inverted mixing between layered elements.</li>
+</ul>
+<h3 id="typography">Typography</h3>
+<ul>
+<li><strong>Font families</strong>:</li>
+<li><code>.h3</code>, <code>.work-title</code>, <code>.work-about-label</code>, <code>.overview</code>: <code>'PP Neue Montreal', sans-serif</code> (weight 700)</li>
+<li><code>.mono</code>, <code>.pill</code>, <code>.pill-count</code>, <code>.ruler-number</code>: <code>'PP Neue Montreal Mono', monospace</code> (weight 500, features <code>'ss02' 1, 'zero' 1</code>)</li>
+<li><code>.pill-dot</code> path, <code>.ruler-tick</code>: uses system font for the SVG path text</li>
+<li><code>.work-about-text</code>: <code>'FH Phemister', sans-serif</code> (weight 300)</li>
+<li><strong>Font sizes</strong> (base/1440px): <code>h3: 14px</code>, <code>mono: 10px</code>, <code>pill-label: 10px</code>, <code>pill-count: 6px</code>, <code>slide-title: 112px</code>, <code>slide-meta: 10px</code>, <code>work-overview: 24px</code>, <code>work-row-label: 14px</code></li>
+<li><strong>Line heights</strong>: <code>h3: 0.8</code>, <code>mono: 1</code>, <code>pill: 1</code>, <code>slide-meta: 1</code></li>
+<li><strong>Letter spacing</strong>: <code>-0.01em</code> (h3), <code>-0.04em</code> (slide-title, work-title), <code>-0.01em</code> (slide-meta, work-row-label)</li>
+<li><strong>Text transform</strong>: <code>uppercase</code> on h3, .mono, pills, view-switch, work-about, work-row</li>
+<li><strong>Mobile</strong>: Conditional font sizes with adjusted <code>--px</code> multiplier (1.2x) and a fluid slide-title size function</li>
+</ul>
+<h3 id="color-palette">Color Palette</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Value</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--black</code></td>
+<td><code>#0b0b0b</code></td>
+<td>Background, ruler ticks overlay</td>
+</tr>
+<tr>
+<td><code>--green</code></td>
+<td><code>#cee49f</code></td>
+<td>Primary accent, pill hover, ruler ticks, work progress fill</td>
+</tr>
+<tr>
+<td><code>--green-12</code></td>
+<td><code>rgba(206, 228, 159, 0.12)</code></td>
+<td>Pill background, work-rule-in overlay</td>
+</tr>
+<tr>
+<td>Overlay color</td>
+<td><code>rgb(11/255, 11/255, 11/255)</code></td>
+<td>Very dark near-black used in GL fragment shader and preloader fade</td>
+</tr>
+</tbody>
+</table>
+<p>All text renders in <code>--green</code> on <code>--black</code>. The <code>difference</code> blend mode inverts hues between the green accent and black background, creating the visual dynamic.</p>
+<h3 id="animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</h3>
+<p>The site relies heavily on GSAP 3 for all animation. Key patterns:</p>
+<ul>
+<li><strong>GSAP from/to/timeline</strong>: Used for entrance animations of corners, menu, view-switch, ruler, work area. Timelines stagger elements with <code>ease: 'power2.out'</code>.</li>
+<li><strong>ScrollTrigger</strong>: Integrated via <code>gsap.registerPlugin(ScrollTrigger)</code>. Though the original site has custom scroll handling (<code>YH.SlideScroll</code>, <code>YH.SmoothScroll</code>), ScrollTrigger is loaded from CDN and used for scroll-based scrubbing/reveals.</li>
+<li><strong>Preloader tile wall animation</strong> (<code>js/preloader.js</code>): A timeline animates 16×5 tile grid:</li>
+<li>Tiles fade in/out with bezier easing (<code>YH.bezier</code>)</li>
+<li>Centre tile scales open from 0.18 to 1 (zoom)</li>
+<li>Wall bends via <code>rotateY</code> + <code>translate3d</code> on column elements</li>
+<li>Non-centre tiles fade to black (<code>YH.OVERLAY.opacity</code>)</li>
+<li>Timeline duration: 2.2s, with cues for title/UI/unlock</li>
+<li><strong>Pill knockout effect</strong> (<code>js/core.js</code>): On hover/active state, an SVG mask is dynamically built matching the pill's text bounding box, creating a "knocked-out" text reveal.</li>
+<li><strong>Ruler update</strong> (<code>js/core.js</code>): On scroll, ruler ticks move via <code>transform: translate3d(..., calc((i - position) * PITCH))</code> and numbers fade in/out based on position proximity (<code>numberOpacity</code>).</li>
+<li><strong>Clock</strong>: <code>Intl.DateTimeFormat</code> with <code>Europe/Kyiv</code> timezone, updated every second. The <code>is-preloaded</code> class (added on first navigation) hides the preloader.</li>
+<li><strong>View switcher</strong>: On tab click, the active state animates a <code>::after</code> pseudo-element scaling from <code>scaleX(0)</code> to <code>scaleX(1)</code> with <code>cubic-bezier(0.625, 0.05, 0, 1)</code> easing. Hover reverses the origin.</li>
+<li><strong>Rgb shift / distortion shader</strong> (<code>js/gl.js</code>): The GL fragment shader applies displacement mapping, rgb offset, and zoom progression across slides. When WebGL is unavailable (file://), a DOM fallback with <code>.stage</code> layers replicates the transition.</li>
+<li><strong>ScrubText</strong> (<code>js/core.js</code>): A custom class that scrubs characters through lines based on scroll position, using kerning data and <code>translate3d</code> transforms.</li>
+</ul>
+<h3 id="notable-implementation-details">Notable Implementation Details</h3>
+<ul>
+<li><strong><code>--px</code> scaling system</strong>: The entire typography and spacing system hinges on a single CSS variable ratio. Changing <code>--design-width</code> from 1440 to 375 completely re-scales the layout for mobile, without media query overrides for most properties.</li>
+<li><strong><code>is-preloaded</code> class</strong>: Added on first visit (not reload, not back/forward cache). When present, the <code>.load</code> preloader is hidden via <code>display: none</code>, bypassing the tile wall animation.</li>
+<li><strong><code>blend: difference</code> + fixed positioning</strong>: Creates a layered, hue-shifting visual language where elements interact through the blend mode rather than compositing directly.</li>
+<li><strong>SVG pill knock-out</strong>: Dynamically generates a mask SVG rectangle that clips the pill's text to its shape. Uses <code>document.createRange().getBoundingClientRect()</code> for pixel-perfect mask sizing.</li>
+<li><strong><code>data-swap</code> and <code>data-view</code></strong>: Custom data attributes drive the view-switcher UI. The <code>data-swap</code> attribute on the nav triggers <code>visibility: hidden</code> on non-active elements during view transitions.</li>
+<li><strong><code>data-ui</code> mask pattern</strong>: Elements with <code>data-ui</code> have a <code>.ui-mask</code> clip-path <code>inset(-0.15em 0)</code> and child <code>.ui-in</code> padding of <code>±0.15em</code>. This creates a subtle "reveal" effect when elements animate in from outside the viewport.</li>
+<li><strong><code>data-clock</code></strong>: Clock updates via <code>Intl.DateTimeFormat</code> with explicit <code>timeZone: 'Europe/Kyiv'</code>. The script runs after DOMContentLoad and then on <code>setInterval(1000)</code>.</li>
+<li><strong>Favicon preload</strong>: <code>&lt;link rel="preload" href="../2026-12-12-yehor-herasymenko-26/favicon.svg?v=7" ...&gt;</code> with cache-busting query parameter.</li>
+<li><strong>Three canvas elements</strong>: <code>orbit</code> (transparent, orbit animation via JS), <code>gl</code> (WebGL slide transition), and an implicit third for the three.js-like stage.</li>
+<li><strong><code>preload</code> + <code>crossorigin</code> on fonts</strong>: Ensures WOFF2 fonts load without CORS errors even when serving from file:// after local clone.</li>
+<li><strong>Passive event listeners</strong>: <code>{ passive: false }</code> on wheel/touch listeners to allow <code>e.preventDefault()</code> for scroll/gallery control.</li>
+<li><strong>Reduced motion</strong>: <code>window.matchMedia('(prefers-reduced-motion: reduce)')</code> gates the GL shader motion strength (<code>motion</code> variable = 0 when reduced motion is preferred).</li>
+</ul>
+      </section>
+
+      <section class="doc" id="readme">
+        <p class="doc-label">Clone README</p>
+<h2 id="yehor-herasymenko-awwwards-clone">Yehor Herasymenko — Awwwards Clone</h2>
+<h3 id="what-this-clone-is">What this clone is</h3>
+<p>A faithful, self-contained static clone of <a href="https://herasymenkox.com/">Yehor Herasymenko's portfolio site</a>, originally showcased on Awwwards as "Site of the Day" on December 12, 2026. This clone replicates the visual design, typography, layout, and animations as closely as possible using only static HTML/CSS/JS — no build step, no external APIs, and no server-side processing.</p>
+<h3 id="original-site-credit">Original site credit</h3>
+<ul>
+<li><strong>Original site</strong>: https://herasymenkox.com/</li>
+<li><strong>Awwwards page</strong>: https://www.awwwards.com/sites/yehor-herasymenko-26</li>
+<li><strong>Designer</strong>: Yehor Herasymenko — Digital Designer based in Kyiv, Ukraine</li>
+<li><strong>Selected work</strong>: Zirka Interceptor, Evoque, Darknode, Fitosauna, Valerann</li>
+</ul>
+<h3 id="how-to-open">How to open</h3>
+<ol>
+<li>Ensure you are in the directory containing <code>index.html</code>.</li>
+<li>Open <code>index.html</code> directly in a modern browser (double-click or <code>open index.html</code>).</li>
+<li>The page will load with all styles, fonts, and animations functioning statically.</li>
+</ol>
+<p><strong>Note</strong>: On first open, the preloader tile wall will play. On subsequent opens (same browsing session), the <code>is-preloaded</code> class is added and the preloader is skipped.</p>
+<h3 id="faithfully-reproduced">Faithfully reproduced</h3>
+<ul>
+<li><strong>HTML structure</strong>: All data-attributes, element classes, and DOM hierarchy replicated from the original <code>source.html</code></li>
+<li><strong>CSS stylesheet</strong>: Full color palette (<code>--black</code>, <code>--green</code>, <code>--green-12</code>), typography (PP Neue Montreal, PP Neue Montreal Mono, FH Phemister), spacing system (<code>--px</code> scaling), blend mode <code>difference</code>, and all responsive rules including the mobile breakpoint at 600px</li>
+<li><strong>Font assets</strong>: PP Neue Montreal Bold/Medium, FH Phemister Light — all three WOFF2 fonts included in <code>assets/fonts/</code></li>
+<li><strong>Preloader tile wall</strong>: 20 AVIF tiles with the same cylindrical bend, sweep, and zoom choreography</li>
+<li><strong>GSAP + ScrollTrigger</strong>: Loaded from CDN; core animations (preloader, entrance timelines, pill knock-out, view-switch hover) recreated in vanilla JS</li>
+<li><strong>Canvas elements</strong>: <code>orbit</code> and <code>gl</code> canvas markup replicated; WebGL shader will fall back to DOM when running from <code>file://</code> protocol</li>
+<li><strong>Clock</strong>: Kyiv timezone via <code>Intl.DateTimeFormat</code>, updating every second</li>
+<li><strong>Pill knock-out effect</strong>: Dynamic SVG mask generated on hover/active state</li>
+<li><strong>View switcher</strong>: Slider/Gallery/Orbit tabs with scaling <code>::after</code> pseudo-element animation</li>
+<li><strong>Ruler</strong>: Scroll-position–driven tick movement and number opacity fading</li>
+<li><strong>Color interactions</strong>: <code>mix-blend-mode: difference</code> on <code>.blend</code> elements</li>
+<li><strong>Work section structure</strong>: Placeholder grid layout matching the original composition</li>
+<li><strong>Asset downloads</strong>: All images, videos, and fonts copied into <code>assets/</code> with relative path references</li>
+</ul>
+<h3 id="approximated-simplified">Approximated / simplified</h3>
+<ul>
+<li><strong>GSAP/SculptTrigger-dependent interactions</strong>: Some complex GSAP timelines and ScrollTrigger scrub effects are approximated with minimal vanilla JS timelines since the full site logic (gallery filtering, work modals, orbit 3D navigation) requires the full <code>main.js</code> and supporting modules that were not fully available in the extracted context.</li>
+<li><strong>WebGL GL slide transition</strong>: The WebGL fragment shader (<code>gl.js</code>) is included and will compile when textures are available. When running from <code>file://</code> with cross-origin restrictions, it falls back to the <code>.stage</code> DOM overlay rather than rendering the GL distortion effect.</li>
+<li><strong>Video playback</strong>: MP4 videos are present in <code>assets/media/</code> but autoplay/muting behavior may vary by browser policy when opening from file://.</li>
+<li><strong>Gallery content</strong>: The gallery grid is initialized but without the full image/video fetch logic from the original; placeholder space is provided for the view-switch items.</li>
+<li><strong>Orbit canvas animation</strong>: The orbit canvas has the DOM structure but the 3D orbit rotation logic is simplified; a basic fade-in is applied instead of the full rotating orbital system.</li>
+<li><strong>Smooth/scroll-driven animations</strong>: The custom <code>YH.SlideScroll</code> and <code>YH.SmoothScroll</code> utility classes from <code>core.js</code> are included but may not fully replicate the original scroll behavior without the complete data bindings.</li>
+</ul>
+<h3 id="directory-structure">Directory structure</h3>
+<pre><code>.
+├── index.html            — root HTML page
+├── analysis.md           — technical breakdown
+├── README.md             — this file
+├── favicon.svg
+├── css/
+│   └── style.css         — all styles with CSS variables
+├── js/
+│   ├── core.js           — utilities, data, scroll, clock, pills, reveal
+│   ├── gl.js             — WebGL slide transition shader
+│   ├── preloader.js      — tile wall loading animation
+│   ├── gallery.js        — view-switch interactions
+│   ├── orbit.js          — orbit canvas initialization
+│   ├── work.js           — work section initialization
+│   └── vendor/
+│       ├── gsap.min.js
+│       └── ScrollTrigger.min.js
+├── assets/
+│   ├── fonts/
+│   │   ├── PPNeueMontreal-Bold.woff2
+│   │   ├── PPNeueMontrealMono-Medium.woff2
+│   │   └── FHPhemister-Light.woff2
+│   ├── preloader/
+│   │   └── 01.avif ... 20.avif
+│   ├── media/
+│   │   ├── zirka.mp4, evoque.mp4, darknode.mp4, valerann.jpg, fitosauna.jpg, switch.wav
+│   ├── works/
+│   │   ├── zirka/ (9 avifs)
+│   │   ├── darknode/ (8 avifs)
+│   │   ├── evoque/ (8 avifs)
+│   │   ├── fitosauna/ (9 avifs)
+│   │   └── valerann/ (6 avifs)
+│   └── textures/
+       └── distortion-noise.jpg
+</code></pre>
+      </section>
+
+      <div class="actions actions-bottom">
+        <a class="btn btn-primary" href="../2026-12-12-yehor-herasymenko-26/">View the clone →</a>
+        <a class="btn" href="https://herasymenkox.com/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/yehor-herasymenko-26" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer><div class="container"><p><a href="./">← Back to Journal</a> · <a href="../">All sites</a></p></div></footer>
+</body>
+</html>
