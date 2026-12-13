@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-13",
+    "slug": "2026-12-13-ethiack",
+    "title": "Ethiack Clone — Nuxt 3 + WebGL Breakdown",
+    "site_name": "Ethiack",
+    "site_url": "https://ethiack.com/",
+    "awwwards_url": "https://www.awwwards.com/sites/ethiack",
+    "excerpt": "This is a faithful, self-contained static clone of the Ethiack website (ethiack.com/).",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "8 min",
+    "tags": [
+      "nuxt",
+      "webgl",
+      "gsap",
+      "preloader",
+      "parallax"
+    ],
+    "stack": [
+      "Nuxt 3",
+      "Vue",
+      "WebGL",
+      "GSAP"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-13-ethiack/screenshots/clone.png",
+    "content_path": "2026-12-13-ethiack.html"
+  },
+  {
     "date": "2026-12-12",
     "slug": "2026-12-12-yehor-herasymenko-26",
     "title": "Yehor Herasymenko Clone — WebGL + GSAP Breakdown",

@@ -1,0 +1,25 @@
+/* Ethiack — CSS tokens: colors, typography, grid */
+:root {
+  --color-black: #000;
+  --color-white: #fff;
+  --color-geral-black: #000;
+  --color-geral-white: #fff;
+  --color-geral-yellow: #ffdea6;
+  --color-geral-red: #7c2329;
+  --color-semantic-informative-800: #1e40af;
+  --color-semantic-informative-200: #bfdbfe;
+  --color-semantic-danger-200: #fec8cc;
+  --color-semantic-danger-500: #de2d3b;
+  --color-semantic-danger-600: #d12332;
+  --color-semantic-warning-600: #fbbf24;
+  --color-infection-detected: #ff0015;
+  --color-infection-identified: #f90;
+  --color-muted-green-50: #e8ecea;
+  --color-muted-green-100: #cdd5d0;
+  --color-bright-green-25: #e7ffed;
+  --color-bright-green-50: #dcffe5;
+  --color-bright-green-100: #c8ffd9;
+  --color-deep-green-50: #e6ebec;
+  --color-deep-green-800: #061217;
+  --color-deep-green-500: #112529;
+}

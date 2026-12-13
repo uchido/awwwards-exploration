@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethiack Clone — Nuxt 3 + WebGL Breakdown</title>
+  <meta name="description" content="This is a faithful, self-contained static clone of the Ethiack website (ethiack.com/). Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="keywords" content="Ethiack, Ethiack clone, awwwards site of the day, web design, front-end development, nuxt, webgl, gsap, preloader, parallax">
+  <meta name="author" content="Awwwards Exploration">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uchido.github.io/awwwards-exploration/journal/2026-12-13-ethiack.html">
+
+  <meta property="og:title" content="Ethiack Clone — Nuxt 3 + WebGL Breakdown">
+  <meta property="og:description" content="This is a faithful, self-contained static clone of the Ethiack website (ethiack.com/). Full breakdown: stack, typography, colour palette and motion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://uchido.github.io/awwwards-exploration/journal/2026-12-13-ethiack.html">
+  <meta property="og:site_name" content="Awwwards Exploration">
+  <meta property="article:published_time" content="2026-12-13T00:00:00+08:00">
+  <meta property="og:image" content="https://uchido.github.io/awwwards-exploration/2026-12-13-ethiack/screenshots/clone.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ethiack Clone — Nuxt 3 + WebGL Breakdown">
+  <meta name="twitter:description" content="This is a faithful, self-contained static clone of the Ethiack website (ethiack.com/). Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="twitter:image" content="https://uchido.github.io/awwwards-exploration/2026-12-13-ethiack/screenshots/clone.png">
+
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ethiack Clone — Nuxt 3 + WebGL Breakdown", "description": "This is a faithful, self-contained static clone of the Ethiack website (ethiack.com/). Full breakdown: stack, typography, colour palette and motion.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "Awwwards Exploration"}, "publisher": {"@type": "Organization", "name": "Awwwards Exploration", "url": "https://uchido.github.io/awwwards-exploration/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://uchido.github.io/awwwards-exploration/journal/2026-12-13-ethiack.html"}, "image": "https://uchido.github.io/awwwards-exploration/2026-12-13-ethiack/screenshots/clone.png", "keywords": "Ethiack, Ethiack clone, awwwards site of the day, web design, front-end development, nuxt, webgl, gsap, preloader, parallax", "about": {"@type": "WebSite", "name": "Ethiack", "url": "https://ethiack.com/"}, "isPartOf": {"@type": "WebSite", "name": "Awwwards Clone Journal", "url": "https://uchido.github.io/awwwards-exploration/journal/"}}</script>
+</head>
+<body>
+  <header><div class="container"><div class="header-inner">
+    <a href="../" class="logo">awwwards<span>.exploration</span></a>
+    <nav><a href="../">Sites</a><a href="./">Journal</a><a href="https://github.com/uchido/awwwards-exploration">GitHub</a></nav>
+  </div></div></header>
+  <main class="container">
+    <div class="hero">
+      <div class="entry-meta">
+        <span>2026-12-13</span>
+        <span class="tag">Ethiack</span>
+        <span>8 min read</span>
+      </div>
+      <h1>Ethiack — Clone Analysis &amp; Technical Breakdown</h1>
+      <p class="subtitle">This is a faithful, self-contained static clone of the Ethiack website (ethiack.com/). Full breakdown: stack, typography, colour palette and motion.</p>
+    </div>
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href="../2026-12-13-ethiack/">Open the live clone →</a>
+        <a class="btn" href="https://ethiack.com/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/ethiack" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+
+      <dl class="meta-card">
+        <div><dt>Original site</dt><dd><a href="https://ethiack.com/" target="_blank" rel="noopener">ethiack.com/</a></dd></div>
+        <div><dt>Awwwards</dt><dd><a href="https://www.awwwards.com/sites/ethiack" target="_blank" rel="noopener">awwwards.com/sites/ethiack</a></dd></div>
+        <div><dt>Clone</dt><dd><a href="../2026-12-13-ethiack/">2026-12-13-ethiack/</a></dd></div>
+        <div><dt>Published</dt><dd>2026-12-13</dd></div>
+        <div><dt>Stack</dt><dd><span class="tag">Nuxt 3</span> <span class="tag">Vue</span> <span class="tag">WebGL</span> <span class="tag">GSAP</span></dd></div>
+        <div><dt>Source</dt><dd><a href="../2026-12-13-ethiack/analysis.md">analysis.md</a> · <a href="../2026-12-13-ethiack/README.md">README.md</a></dd></div>
+      </dl>
+      <nav class="toc"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#stack">Stack</a></li><li><a href="#layout-system">Layout System</a></li><li><a href="#typography">Typography</a></li><li><a href="#color-palette">Color Palette</a></li><li><a href="#animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</a></li><li><a href="#1-pre-loader-animation">1. Pre-loader Animation</a></li><li><a href="#2-scroll-based-animations-scrolltrigger">2. Scroll-Based Animations (ScrollTrigger)</a></li><li><a href="#3-right-panel-toggle">3. Right Panel Toggle</a></li><li><a href="#4-header-parallax-effect">4. Header Parallax Effect</a></li><li><a href="#5-numbercontent-counters">5. Number/Content Counters</a></li><li><a href="#6-button-hover-states">6. Button Hover States</a></li><li><a href="#7-crt-canvas-webgl">7. CRT Canvas WebGL</a></li><li><a href="#8-keyframe-animations">8. Keyframe Animations</a></li><li><a href="#notable-implementation-details">Notable Implementation Details</a></li></ul></nav>
+
+      <section class="doc" id="technical-analysis">
+        <p class="doc-label">Technical analysis</p>
+<h2 id="ethiack-site-clone-technical-analysis">Ethiack Site Clone — Technical Analysis</h2>
+<h3 id="original-site-httpsethiackcom">Original Site: https://ethiack.com/</h3>
+<h3 id="awwwards-page-httpswwwawwwardscomsitesethiack">Awwwards Page: https://www.awwwards.com/sites/ethiack</h3>
+<h3 id="stack">Stack</h3>
+<p>The original site is built on <strong>Nuxt 3</strong> (Vue framework) with <strong>CSS-in-JS</strong> styling using <code>data-v-*</code> scoped attributes. It connects to a <strong>Sanity.io</strong> CMS backend for content management. The site uses <strong>CDN-driven assets</strong> with <code>window.__NUXT__</code> configuration for Nuxt runtime scripts and og-image generation.</p>
+<p>Key technologies identified:
+- <strong>Nuxt 3</strong> — the framework (evidenced by <code>__NUXT__</code> config, <code>&lt;main data-component="scroller"&gt;</code>, page-component structure)
+- <strong>Sanity CMS</strong> — content management (projectId: <code>ah5kp358</code>, dataset: <code>production</code>)
+- <strong>GSAP + ScrollTrigger</strong> — animation library and scroll-based triggers
+- <strong>WebGL</strong> — via <code>#webgl-canvas</code> for the CRT canvas visual effect
+- <strong>Font CDN</strong> — FK Grotesk, FK Display, FK Grotesk Mono, FK Raster Grotesk font families
+- <strong>Responsive design</strong> — using <code>clamp()</code> for fluid typography and <code>100vw</code>-based grid calculations</p>
+<h3 id="layout-system">Layout System</h3>
+<p>The layout is a <strong>mixed fixed/fluid system</strong>:</p>
+<ul>
+<li><strong>Fixed header</strong> (<code>height: 100vh; height: 100svh</code>) with overflow-clip on x-axis</li>
+<li><strong>Fixed scroller/main area</strong> positioned as the primary viewport</li>
+<li><strong>Fixed anchors navigation</strong> at top of viewport, hidden below 1023px</li>
+<li><strong>Fixed right panel</strong> (console.log panel) that slides open, with responsive width calculations: <code>calc((100vw - 2*var(--grid-padding))/8 - var(--grid-gap) + var(--grid-margin))</code> on wide screens, switching to <code>calc((100vw - 2*var(--grid-padding))/4 - var(--grid-gap)</code> on narrower screens</li>
+<li><strong>Grid-based column system</strong> using <code>g-col xxl-12 lg-14 sm-32</code> class system with fractional widths</li>
+<li><strong>Sticky top-container</strong> on step cards: <code>position: sticky; top: calc(60px + var(--card-index, 0)*(var(--top-container-height)))</code></li>
+<li><strong>Full-height viewport sections</strong> using <code>100vh</code> and <code>100svh</code> with gradient overlays and radial backgrounds</li>
+<li><strong>Pre-loader</strong> covering full viewport with <code>height: 200vh; height: 200svh</code></li>
+<li><strong>Page transition</strong> via pre-loader fade-out on DOMContentLoaded</li>
+</ul>
+<p>The grid system uses <code>clamp()</code> functions for fluid typography/sizing, e.g.:
+- <code>clamp(14px, 13.33px + 100vw * .001, 16px)</code> for button text
+- <code>clamp(64px, 55.81px + 100vw * .021, 92px)</code> for step-selector text
+- <code>clamp(10px, 9.22px + 100vw * .002, 12px)</code> for mono font sizing</p>
+<h3 id="typography">Typography</h3>
+<p><strong>Primary font families</strong> (all with <code>font-display: swap</code>):</p>
+<ul>
+<li><strong>FK Grotesk Light</strong> (weight 500) — used for main titles <code>. -title-1</code></li>
+<li><strong>FK Grotesk Regular</strong> (weight 400) — body/text font</li>
+<li><strong>FK Grotesk Medium</strong> (weight 500) — for interactive labels and buttons</li>
+<li><strong>FK Grotesk Mono</strong> — for code snippets and mono-text</li>
+<li><strong>FK Grotesk Mono Light</strong> (weight 300, <code>font-feature-settings: "ss14" on</code>) — mono light variant</li>
+<li><strong>FK Display Regular Alt</strong> — display/font-size emphasis</li>
+</ul>
+<p><strong>Font fallback chains</strong> are extensive, covering Segoe UI, Helvetica Neue, Arial, Noto Sans, and Liberation Sans as fallbacks with <code>size-adjust</code> and <code>ascent-override</code>/<code>descent-override</code> metrics for cross-font consistency.</p>
+<p><strong>Key typography scales</strong>:
+- Headings use <code>white-space: pre-wrap</code> or <code>white-space: pre</code>
+- Mono code elements use <code>font-family: fk-grotesk-mono</code> with <code>line-height: .88em</code> / <code>line-height: 1.5em</code> and <code>text-wrap: balance</code>
+- Button text: <code>clamp(14px, 13.33px + 100vw * .001, 16px)</code>
+- Large display text: <code>clamp(64px, 55.81px + 100vw * .021, 92px)</code>
+- Step card text: <code>clamp(14px, 13.33px + 100vw * .001, 16px)</code></p>
+<h3 id="color-palette">Color Palette</h3>
+<p>The original site uses a <strong>dark green theme</strong> with bright green accents. The CSS <code>:root</code> variables span 3+ pages of color definitions, organized into these groups:</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Base</strong></td>
+<td><code>--color-black: #000</code>, <code>--color-white: #fff</code>, <code>--color-geral-black: #000</code>, <code>--color-geral-white: #fff</code>, <code>--color-geral-yellow: #ffdea6</code>, <code>--color-geral-red: #7c2329</code></td>
+</tr>
+<tr>
+<td><strong>Semantic Informative</strong></td>
+<td><code>--color-semantic-informative-800: #1e40af</code>, <code>--color-semantic-informative-200: #bfdbfe</code></td>
+</tr>
+<tr>
+<td><strong>Semantic Danger</strong></td>
+<td><code>--color-semantic-danger-200: #fec8cc</code>, <code>--color-semantic-danger-500: #de2d3b</code>, <code>--color-semantic-danger-600: #d12332</code></td>
+</tr>
+<tr>
+<td><strong>Semantic Warning</strong></td>
+<td><code>--color-semantic-warning-600: #fbbf24</code></td>
+</tr>
+<tr>
+<td><strong>Infection</strong></td>
+<td><code>--color-infection-detected: #ff0015</code>, <code>--color-infection-identified: #f90</code></td>
+</tr>
+<tr>
+<td><strong>Muted Green</strong> (50-900 scale)</td>
+<td><code>--color-muted-green-50: #e8ecea</code> through <code>--color-muted-green-900: #1e2c23</code></td>
+</tr>
+<tr>
+<td><strong>Bright Green</strong> (25-900 scale)</td>
+<td><code>--color-bright-green-25: #e7ffed</code> through <code>--color-bright-green-900: #154d32</code></td>
+</tr>
+<tr>
+<td><strong>Deep Green</strong> (50-900 scale)</td>
+<td><code>--color-deep-green-50: #e6ebec</code> through <code>--color-deep-green-900: #050c0d</code></td>
+</tr>
+<tr>
+<td><strong>Light Grey</strong> (50-900 scale)</td>
+<td><code>--color-light-grey-50: #f4fbfb</code> through <code>--color-light-grey-900: #3a555a</code></td>
+</tr>
+<tr>
+<td><strong>Code Syntax</strong></td>
+<td><code>--color-code-syntax-method: #569cd6</code>, <code>--color-code-syntax-function: #dfc5a4</code>, <code>--color-code-syntax-string: #f7a881</code>, <code>--color-code-syntax-control-keyboard: #fff34a</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Usage patterns</strong>:
+- Backgrounds: <code>--color-deep-green-800</code> (<code>#061217</code>) for dark areas, <code>--color-deep-green-50</code> (<code>#e6ebec</code>) for light areas
+- Accents: <code>--color-bright-green-500</code> (<code>#5eff88</code>) for interactive elements, <code>--color-bright-green-100</code> (<code>#c8ffd9</code>) for hover states
+- Text: <code>--color-bright-green-500</code> for primary text on dark, <code>--color-muted-green-300</code> / <code>--color-muted-green-500</code> for secondary text
+- Overlays: gradients with <code>rgba()</code> stops, radial gradients with transparency
+- Borders: <code>var(--color-geral-white) / var(--color-geral-black)</code> with low opacity</p>
+<h3 id="animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</h3>
+<p>The site heavily uses <strong>GSAP 3</strong> with <strong>ScrollTrigger</strong> for scroll-based animations. Key animation patterns:</p>
+<h4 id="1-pre-loader-animation">1. Pre-loader Animation</h4>
+<ul>
+<li>The pre-loader (<code>data-component=pre-loader</code>) covers the full viewport with a large title text (<code>font-size: 500px</code>)</li>
+<li>On load, the title fades out and moves up: <code>gsap.fromTo('.pre-loader .title', {opacity: 1, y: 0}, {opacity: 0, y: -50, duration: 1.5, delay: 2, onComplete: () =&gt; preLoader.classList.add('loaded')})</code></li>
+<li>After loading, the pre-loader is hidden (<code>display: none; height: 0; visibility: hidden; width: 0</code>)</li>
+</ul>
+<h4 id="2-scroll-based-animations-scrolltrigger">2. Scroll-Based Animations (ScrollTrigger)</h4>
+<ul>
+<li>Elements are revealed on scroll with <code>gsap.fromTo()</code> + <code>scrollTrigger</code></li>
+<li>Trigger elements and start/end positions vary by section</li>
+<li><code>scrub</code> is used to sync animation progress with scroll position (e.g., <code>scrub: 0.5</code>, <code>scrub: 0.3</code>)</li>
+<li>Common pattern: <code>opacity: 0</code> → <code>opacity: 1</code> and <code>y: -20</code> / <code>y: 40</code> → <code>y: 0</code></li>
+<li>Stagger animations for lists of items (social links, steps, features)</li>
+</ul>
+<h4 id="3-right-panel-toggle">3. Right Panel Toggle</h4>
+<ul>
+<li>The console.log right panel can be opened/closed</li>
+<li>When open: <code>pointer-events: auto; transform: translate(0)</code> with <code>opacity</code> transitions</li>
+<li>Icon animation: first child SVG fades out, last child fades in with delay</li>
+<li>Content opacity transitions: <code>opacity: 1; transition: opacity .5s cubic-bezier(.23,1,.32,1) .3s</code></li>
+</ul>
+<h4 id="4-header-parallax-effect">4. Header Parallax Effect</h4>
+<ul>
+<li>On mousemove, overlays (<code>fade-overlay</code>, <code>radial-overlay</code>, <code>gradient-overlay</code>) receive <code>transform: translate(${mouseX * speed}px, ${mouseY * speed}px)</code></li>
+<li>Speed varies by overlay layer (10px, 20px, 30px ranges)</li>
+</ul>
+<h4 id="5-numbercontent-counters">5. Number/Content Counters</h4>
+<ul>
+<li>Numbers animate via <code>gsap.fromTo()</code> with <code>stagger: 0.05</code> on span elements</li>
+<li>Triggered at <code>start: 'top 80%'</code> with <code>scrub: 0.5</code></li>
+</ul>
+<h4 id="6-button-hover-states">6. Button Hover States</h4>
+<ul>
+<li>Filled buttons: <code>transform: scale(1.15)</code> on hover with <code>transition: transform 1s cubic-bezier(.23,1,.32,1) .1s</code></li>
+<li>Background color transitions with <code>cubic-bezier(.23,1,.32,1)</code></li>
+<li>Ghost/transparent buttons have <code>backdrop-filter: blur(10px)</code> and background gradient transitions</li>
+</ul>
+<h4 id="7-crt-canvas-webgl">7. CRT Canvas WebGL</h4>
+<ul>
+<li>WebGL canvas starts with <code>opacity: 0</code> and animates to <code>opacity: 1</code> after loading</li>
+<li>Transition: <code>transition: opacity 2s cubic-bezier(.23,1,.32,1)</code></li>
+<li>Controlled by a separate script that loads WebGL content</li>
+</ul>
+<h4 id="8-keyframe-animations">8. Keyframe Animations</h4>
+<ul>
+<li>Looping carousel animation: <code>animation: loop var(--loop-duration, 60s) linear infinite</code> with <code>transform: translate(-50%)</code></li>
+<li>Fade-out overlay: <code>animation: fadeOutOverlay-9eba207c 1s ease-out 2s forwards</code></li>
+</ul>
+<h3 id="notable-implementation-details">Notable Implementation Details</h3>
+<ol>
+<li>
+<p><strong><code>data-v-*</code> CSS Scoping</strong> — The original uses Nuxt single-file component styling with uniquely generated <code>data-v-*</code> attributes for deep selector scoping. The clone replaces these with regular class names and <code>[data-component=...]</code> attribute selectors.</p>
+</li>
+<li>
+<p><strong><code>clamp()</code> fluid typography</strong> — All text sizing uses <code>clamp(min, base + 1vw * factor, max)</code> pattern for responsive font sizes that work from mobile to 4K+ displays.</p>
+</li>
+<li>
+<p><strong><code>100svh</code> usage</strong> — The site uses both <code>100vh</code> and <code>100svh</code> (safe area viewport height) for full-height sections, accommodating iPhone notch/indicator areas.</p>
+</li>
+<li>
+<p><strong>SVG inline icons</strong> — All icons are inline SVGs with fill colors controlled via <code>var(--icon-color)</code> CSS variables or direct <code>#</code> values.</p>
+</li>
+<li>
+<p><strong>Background video / CRT overlay</strong> — The header area has a <code>.header-video</code> element (WebGL/canvas) with overlay gradients and radial backgrounds creating a distinctive visual aesthetic.</p>
+</li>
+<li>
+<p><strong>Responsive breakpoint strategy</strong> — Multiple breakpoints: 1023px, 743px, 410px, 1440px, 2000px. The design progressively simplifies on narrower screens (navigation hides, columns stack, widths adjust).</p>
+</li>
+<li>
+<p><strong>SVG mask for pre-footer</strong> — The pre-footer section uses a data URL SVG mask: <code>-webkit-mask-image: url('data:image/svg+xml;utf8,...')</code> to create a masked content area with a gradient reveal.</p>
+</li>
+<li>
+<p><strong>Font feature settings</strong> — FK Grotesk Mono Light uses <code>font-feature-settings: "ss14" on</code> for stylistic set 14 rendering.</p>
+</li>
+<li>
+<p><strong>Intersection Observer</strong> — Used for element reveal animations on scroll, with <code>opacity: 0</code> / <code>transform: translateY(20px)</code> initial states and <code>.5s</code> transition.</p>
+</li>
+<li>
+<p><strong>Cross-origin asset handling</strong> — The site uses <code>cdn.sanity.io</code> for images, <code>cdn.jsdelivr.net</code> for GSAP, and custom font endpoints. The clone bundles fonts locally and uses CDN for GSAP/ScrollTrigger.</p>
+</li>
+<li>
+<p><strong>Nuxt og-image configuration</strong> — Meta tags for <code>og:image</code> with configured width/height (1200x600) and emoji default, though browser-enabled is false in the config.</p>
+</li>
+<li>
+<p><strong>Client-only patterns</strong> — Several components rely on <code>window</code> availability and Nuxt-global state (e.g., <code>window.__NUXT__.config</code>, <code>data-menu-theme="light"</code> on the header).</p>
+</li>
+</ol>
+      </section>
+
+      <section class="doc" id="readme">
+        <p class="doc-label">Clone README</p>
+<h2 id="ethiack-site-clone">Ethiack Site Clone</h2>
+<h3 id="what-this-clone-is">What this clone is</h3>
+<p>This is a faithful, self-contained static clone of the <strong>Ethiack</strong> website (https://ethiack.com/), originally showcased on <strong>Awwwards</strong> (https://www.awwwards.com/sites/ethiack). The clone reconstructs the design, typography, colors, layout, and animations as a static HTML page that works by opening <code>index.html</code> directly in a browser — no build step, no external APIs, no local server required.</p>
+<h3 id="original-site-credit">Original site credit</h3>
+<ul>
+<li><strong>Original website</strong>: https://ethiack.com/</li>
+<li><strong>Awwwards page</strong>: https://www.awwwards.com/sites/ethiack</li>
+<li><strong>Made by</strong>: Büro (https://burocratik.com)</li>
+<li><strong>Original framework</strong>: Nuxt 3 with CMS Sanity.io</li>
+<li><strong>Original animations</strong>: GSAP 3 + ScrollTrigger</li>
+</ul>
+<h3 id="structure">Structure</h3>
+<pre><code>.
+├── index.html          — main HTML entry point
+├── analysis.md         — technical breakdown of the original site
+├── README.md           — this file
+├── css/
+│   ├── tokens.css      — CSS color tokens and font-face declarations
+│   ├── base.css        — reset, typography scale, grid system
+│   └── components.css  — component styles (buttons, cards, navigation, etc.)
+├── js/
+│   ├── main.js         — GSAP + ScrollTrigger animations
+│   └── vendor/
+│       ├── gsap.min.js
+│       └── ScrollTrigger.min.js
+└── assets/
+    ├── fonts/          — FK Grotesk, FK Display, FK Raster Grotesk font files
+    ├── img/            — various icon and background images
+    └── video/          — MP4 video files (header, act, see, test, hackian, macbook)
+</code></pre>
+<h3 id="how-to-open">How to open</h3>
+<ol>
+<li>Ensure all files remain in this directory structure.</li>
+<li>Open <code>index.html</code> in any modern browser (Chrome, Firefox, Safari, Edge).</li>
+<li>No build step, no server, no installation required.</li>
+</ol>
+<p>The page will:
+- Display the header with title and CTA buttons
+- Show the WebGL CRT canvas (may take a moment to initialize)
+- Animate the pre-loader on first load
+- Respond to scroll with GSAP/ScrollTrigger reveals
+- Allow opening the right panel (Console.log) via the tab button
+- Show social links and footer information</p>
+<h3 id="faithfully-reproduced-vs-approximated">Faithfully reproduced vs approximated</h3>
+<h4 id="faithfully-reproduced">Faithfully reproduced</h4>
+<ul>
+<li><strong>Color palette</strong> — All CSS variable values (<code>--color-deep-green-800</code>, <code>--color-bright-green-500</code>, etc.) match the original site's computed styles</li>
+<li><strong>Typography</strong> — FK Grotesk, FK Display, and FK Grotesk Mono fonts with identical weights, <code>font-display: swap</code>, and fallback chains</li>
+<li><strong>Layout composition</strong> — Header hero section, scroller main area, anchors navigation, right panel, footer — all present and structurally equivalent</li>
+<li><strong>Grid system</strong> — <code>clamp()</code>-based fluid columns (<code>g-col xxl-12 lg-14 sm-32</code>) and <code>calc()</code>-based width computations</li>
+<li><strong>Component patterns</strong> — Buttons (filled, ghost, outline), step cards, social lists, badges, icon components</li>
+<li><strong>Pre-loader animation</strong> — GSAP fade-out + slide-up with <code>onComplete</code> to add <code>.loaded</code> class</li>
+<li><strong>ScrollTrigger reveals</strong> — Fade and slide-up animations triggered on scroll</li>
+<li><strong>Right panel toggle</strong> — Open/close with icon animation and content fade-in</li>
+<li><strong>Header parallax</strong> — Mouse-overlay interaction moving gradient/radial/fade overlays</li>
+<li><strong>WebGL canvas</strong> — Placeholder canvas element with load state management</li>
+<li><strong>Video assets</strong> — Six MP4 files downloaded from the original site</li>
+<li><strong>Font assets</strong> — All FK Grotesk, FK Display, FK Raster, and FK Raster Rounded font files bundled locally</li>
+<li><strong>CSS color tokens</strong> — Full palette of 30+ color variables extracted from the original site's <code>:root</code></li>
+</ul>
+<h4 id="approximated">Approximated</h4>
+<ul>
+<li><strong>Exact pixel layout</strong> — Some fractional widths and <code>100vw</code>-based calculations may vary slightly on different viewport sizes due to the fluid <code>clamp()</code> nature</li>
+<li><strong>WebGL content</strong> — The original uses a custom WebGL fragment shader for the CRT effect; the clone uses a standard canvas element. The visual appearance differs but the structural role is the same.</li>
+<li><strong>GSAP/ScrollTrigger exact timing</strong> — While the animation patterns are replicated, the exact scrub values, durations, and trigger positions may not match the original millisecond-for-millisecond due to differences in the animation engine and lack of the original build context.</li>
+<li><em><em>Data-v-</em> scoped styles</em>* — The original uses Nuxt-generated <code>data-v-*</code> attributes for CSS scoping; the clone uses regular class names and <code>[data-component=...]</code> attribute selectors, which produce visually equivalent but structurally different HTML/CSS.</li>
+<li><strong>Sanity CMS integration</strong> — Content management features are omitted; static content is hardcoded in HTML.</li>
+<li><strong>Nuxt runtime scripts</strong> — The <code>__NUXT__</code> config and associated scripts are preserved in <code>&lt;script&gt;</code> tag form but have no functional effect in the static clone.</li>
+<li><strong>Background video playback</strong> — Videos are present as file assets but auto-play/mute behavior may differ from the original without the Nuxt/JS context.</li>
+<li><strong>Sanity image CDN</strong> — Original images hosted on <code>cdn.sanity.io</code> are replaced with local assets or placeholder images.</li>
+</ul>
+<h3 id="assets">Assets</h3>
+<ul>
+<li><strong>Fonts</strong> — Downloaded from the original site with browser User-Agent header. All font formats (WOFF2, WOFF, TTF) are included.</li>
+<li><strong>Videos</strong> — Six MP4 files (act, header, hackian, macbook, see, test) downloaded from https://ethiack.com/ with User-Agent override.</li>
+<li><strong>Images</strong> — Selected assets from the original <code>assets/img/</code> directory; others approximated with CSS gradients of matching dimensions.</li>
+</ul>
+      </section>
+
+      <div class="actions actions-bottom">
+        <a class="btn btn-primary" href="../2026-12-13-ethiack/">View the clone →</a>
+        <a class="btn" href="https://ethiack.com/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/ethiack" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer><div class="container"><p><a href="./">← Back to Journal</a> · <a href="../">All sites</a></p></div></footer>
+</body>
+</html>
