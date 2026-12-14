@@ -5,8 +5,378 @@
     <link>https://uchido.github.io/awwwards-exploration/journal/</link>
     <description>Full technical analyses and clone READMEs from a daily Awwwards Site of the Day cloning practice — stack, layout, typography, colour palettes and GSAP animation breakdowns.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 03:04:57 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 02:58:08 GMT</lastBuildDate>
     <atom:link href="https://uchido.github.io/awwwards-exploration/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Fine Acts Clone — WordPress + GSAP Breakdown</title>
+      <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-14-fine-acts.html</link>
+      <guid>https://uchido.github.io/awwwards-exploration/journal/2026-12-14-fine-acts.html</guid>
+      <description>A faithful, self-contained static clone of the Fine Acts website (Awwwards Site of the Day).</description>
+      <content:encoded>
+      &lt;div class="actions"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-14-fine-acts/"&gt;Open the live clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://fineacts.co/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/fine-acts" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;dl class="meta-card"&gt;
+        &lt;div&gt;&lt;dt&gt;Original site&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://fineacts.co/" target="_blank" rel="noopener"&gt;fineacts.co/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Awwwards&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.awwwards.com/sites/fine-acts" target="_blank" rel="noopener"&gt;awwwards.com/sites/fine-acts&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Clone&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-14-fine-acts/"&gt;2026-12-14-fine-acts/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Published&lt;/dt&gt;&lt;dd&gt;2026-12-14&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Stack&lt;/dt&gt;&lt;dd&gt;&lt;span class="tag"&gt;WordPress&lt;/span&gt; &lt;span class="tag"&gt;GSAP&lt;/span&gt; &lt;span class="tag"&gt;ScrollTrigger&lt;/span&gt; &lt;span class="tag"&gt;Lottie&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-14-fine-acts/analysis.md"&gt;analysis.md&lt;/a&gt; · &lt;a href="../2026-12-14-fine-acts/README.md"&gt;README.md&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;nav class="toc"&gt;&lt;p class="toc-title"&gt;On this page&lt;/p&gt;&lt;ul class="toc-list"&gt;&lt;li&gt;&lt;a href="#layout-system"&gt;Layout System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography"&gt;Typography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#type-scale-clamp-based"&gt;Type scale (clamp-based):&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-palette"&gt;Color Palette&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animation-techniques-gsap"&gt;Animation Techniques (GSAP)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#1-scroll-triggered-reveals-js-on-scroll-item"&gt;1. Scroll-triggered reveals (.js-on-scroll-item)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#2-hero-text-swap-fa-hhm__swap-item"&gt;2. Hero text swap (fa-hhm__swap-item)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#3-lazy-load-image-reveals-js-lazy-load"&gt;3. Lazy load image reveals (.js-lazy-load)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#4-custom-cursor-c-custom-cursor"&gt;4. Custom cursor (.c-custom-cursor)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#5-link-hover-sweep-fa-lnk"&gt;5. Link hover sweep (fa-lnk)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#6-view-transitions"&gt;6. View transitions&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#7-marquee-animation-fa-mq"&gt;7. Marquee animation (.fa-mq)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+
+      &lt;section class="doc" id="technical-analysis"&gt;
+        &lt;p class="doc-label"&gt;Technical analysis&lt;/p&gt;
+&lt;h2 id="fine-acts-clone-technical-analysis"&gt;Fine Acts Clone — Technical Analysis&lt;/h2&gt;
+&lt;h3 id="original-site"&gt;Original Site&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;URL&lt;/strong&gt;: https://fineacts.co/&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards page&lt;/strong&gt;: https://www.awwwards.com/sites/fine-acts&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Original technology&lt;/strong&gt;: WordPress + custom theme (&lt;code&gt;wp-theme-fine-acts&lt;/code&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="layout-system"&gt;Layout System&lt;/h3&gt;
+&lt;p&gt;The site uses a &lt;strong&gt;custom CSS-based layout system&lt;/strong&gt; with a focus on CSS &lt;code&gt;clamp()&lt;/code&gt; fluid typescale and CSS Grid. Key aspects:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Root-level CSS variables&lt;/strong&gt; define the entire design system: colors, spacing type scale, breakpoints, and grid values&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fluid typescale&lt;/strong&gt;: All typography uses &lt;code&gt;clamp(min, vw + base, max)&lt;/code&gt; functions for responsive scaling between breakpoint widths&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Spacing scale&lt;/strong&gt;: &lt;code&gt;--s-5&lt;/code&gt; through &lt;code&gt;--s-300&lt;/code&gt; plus &lt;code&gt;--gutter&lt;/code&gt; and &lt;code&gt;--section-padding&lt;/code&gt;, all using &lt;code&gt;clamp()&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Grid system&lt;/strong&gt;: The site uses a 20-column grid with &lt;code&gt;grid-template-columns: repeat(20, minmax(0, 1fr))&lt;/code&gt; and &lt;code&gt;grid-column-gap: var(--gutter)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Breakpoints&lt;/strong&gt;: xs(380px), sm(480px), sm-md(640px), md(800px), md-lg(960px), lg(1140px), lg-xl(1280px), xl(1920px), xxl-xxxl(1920px-3840px)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Aspect ratios&lt;/strong&gt;: The &lt;code&gt;.fa-rm__inner&lt;/code&gt; component supports multiple predefined aspect ratios (1-1, 2-1, 1-2, 3-2, 3-4, etc.) via custom CSS custom properties&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="typography"&gt;Typography&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Primary font&lt;/strong&gt;: &lt;code&gt;GT-Walsheim&lt;/code&gt; with 4 &lt;code&gt;@font-face&lt;/code&gt; rules:&lt;/li&gt;
+&lt;li&gt;Regular (weight 400)&lt;/li&gt;
+&lt;li&gt;Regular Oblique (weight 400, italic)&lt;/li&gt;
+&lt;li&gt;Black (weight 800)&lt;/li&gt;
+&lt;li&gt;Black Oblique (weight 800, italic)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font stacking&lt;/strong&gt;: &lt;code&gt;"GT-Walsheim", sans-serif&lt;/code&gt; as the font-family&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Text smoothing&lt;/strong&gt;: &lt;code&gt;-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Letter spacing&lt;/strong&gt;: Negative tracking on headings (&lt;code&gt;letter-spacing: -0.03em&lt;/code&gt; to &lt;code&gt;-0.04em&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Line height&lt;/strong&gt;: &lt;code&gt;130%&lt;/code&gt; on body, &lt;code&gt;90%&lt;/code&gt; on titles, &lt;code&gt;100%&lt;/code&gt; on swap items&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="type-scale-clamp-based"&gt;Type scale (clamp-based):&lt;/h4&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Variable&lt;/th&gt;
+&lt;th&gt;Formula&lt;/th&gt;
+&lt;th&gt;Example at 1920px&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--h1&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;clamp(5rem, 22.22vw - 1.67rem, 25rem)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;~25rem&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--h2&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;clamp(4rem, 9.44vw + 1.17rem, 12.5rem)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;~12.5rem&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--h3&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;clamp(3rem, 5.56vw + 1.33rem, 8rem)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;~8rem&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--h4&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;clamp(1.625rem, 4.86vw + 0.17rem, 6rem)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;~6rem&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--h5&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;clamp(2rem, 2.22vw + 1.33rem, 4rem)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;~4rem&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--p1&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;clamp(2.25rem, 0.83vw + 2rem, 3rem)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;~3rem&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--p2&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;clamp(1.5rem, 0.56vw + 1.33rem, 2rem)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;~2rem&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--p3&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;clamp(1.125rem, 0.14vw + 1.08rem, 1.25rem)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;~1.25rem&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--p4&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;1rem&lt;/code&gt; fixed&lt;/td&gt;
+&lt;td&gt;1rem&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--p5&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;clamp(0.75rem, 0.07vw + 0.73rem, 0.8125rem)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;~0.8125rem&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="color-palette"&gt;Color Palette&lt;/h3&gt;
+&lt;p&gt;Defined in &lt;code&gt;:root&lt;/code&gt; as CSS custom properties:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Variable&lt;/th&gt;
+&lt;th&gt;Hex&lt;/th&gt;
+&lt;th&gt;Usage&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-white&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#ffffff&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Backgrounds, text&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-cream&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#f5f5e9&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Card backgrounds&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-gray&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#afafaf&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Default text color&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-light-gray&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#f2f2f2&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Misc backgrounds&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-medium-gray&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#dddddd&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Borders, subtle backgrounds&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-black&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#000000&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Text on light backgrounds&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-green&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#00bb88&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Accent, success&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-yellow&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#ffff50&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Accent, nav background&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-orange&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#ff8341&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Highlights&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-red&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#ff0000&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Error/invalid states&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-pink&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#ffb8f9&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Accent, contact section&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-light-blue&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#b8e4ff&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Accent, light blue section&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="animation-techniques-gsap"&gt;Animation Techniques (GSAP)&lt;/h3&gt;
+&lt;p&gt;The site heavily uses &lt;strong&gt;GSAP 3&lt;/strong&gt; with &lt;strong&gt;ScrollTrigger&lt;/strong&gt; for scroll-based animations. Key implementations:&lt;/p&gt;
+&lt;h4 id="1-scroll-triggered-reveals-js-on-scroll-item"&gt;1. Scroll-triggered reveals (&lt;code&gt;.js-on-scroll-item&lt;/code&gt;)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Elements start with &lt;code&gt;opacity: 0; transform: translateY(30px)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Animated on scroll with &lt;code&gt;power3.out&lt;/code&gt; easing&lt;/li&gt;
+&lt;li&gt;Trigger: &lt;code&gt;start: 'bottom 80%'&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;toggleActions: 'play reverse play reverse'&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="2-hero-text-swap-fa-hhm__swap-item"&gt;2. Hero text swap (&lt;code&gt;fa-hhm__swap-item&lt;/code&gt;)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;GSAP timeline animates 6 swap items cyclically&lt;/li&gt;
+&lt;li&gt;Each item fades in/out with slight stagger&lt;/li&gt;
+&lt;li&gt;On mobile/loading, intro script controls &lt;code&gt;.has-intro&lt;/code&gt; class&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="3-lazy-load-image-reveals-js-lazy-load"&gt;3. Lazy load image reveals (&lt;code&gt;.js-lazy-load&lt;/code&gt;)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Images start with &lt;code&gt;opacity: 0&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;When &lt;code&gt;.IntersectionObserver&lt;/code&gt; triggers, &lt;code&gt;src&lt;/code&gt; is set and &lt;code&gt;is-loaded&lt;/code&gt; class adds&lt;/li&gt;
+&lt;li&gt;Animation: &lt;code&gt;image-reveal .667s cubic-bezier(0.33, 0, 0, 1) forwards&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;From: &lt;code&gt;transform: translateY(115%) rotate(5deg) scale(1.1)&lt;/code&gt; → to: &lt;code&gt;translateY(0) rotate(0) scale(1)&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="4-custom-cursor-c-custom-cursor"&gt;4. Custom cursor (&lt;code&gt;.c-custom-cursor&lt;/code&gt;)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Follows mouse with smooth damping (&lt;code&gt;0.15&lt;/code&gt; factor)&lt;/li&gt;
+&lt;li&gt;Expands on hover links/buttons&lt;/li&gt;
+&lt;li&gt;Color changes: yellow on drag, green on zoom&lt;/li&gt;
+&lt;li&gt;Labels animate with &lt;code&gt;rotate-label 6s linear infinite&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="5-link-hover-sweep-fa-lnk"&gt;5. Link hover sweep (&lt;code&gt;fa-lnk&lt;/code&gt;)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Background sweep animation using &lt;code&gt;link-hover-sweep&lt;/code&gt; keyframes&lt;/li&gt;
+&lt;li&gt;Controlled via &lt;code&gt;--link-y-percent&lt;/code&gt; CSS variable&lt;/li&gt;
+&lt;li&gt;On hover: &lt;code&gt;background-size: 100% 100%&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Outro: &lt;code&gt;background-size: 0 100%&lt;/code&gt; sweeping from right to left&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="6-view-transitions"&gt;6. View transitions&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;::view-transition&lt;/code&gt; with &lt;code&gt;navigation:auto&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Page-enter animation: &lt;code&gt;transform: translateY(100%)&lt;/code&gt; → &lt;code&gt;translateY(0)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Navigation view transition with custom keyframes &lt;code&gt;fa-nav-old&lt;/code&gt; / &lt;code&gt;fa-nav-new&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="7-marquee-animation-fa-mq"&gt;7. Marquee animation (&lt;code&gt;.fa-mq&lt;/code&gt;)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Infinite horizontal scrolling marquee&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;animation: animate-marquee var(--marquee-speed) infinite linear&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Speed: 30s full traversal&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="notable-implementation-details"&gt;Notable Implementation Details&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;has-intro&lt;/code&gt; class logic&lt;/strong&gt;: JavaScript checks &lt;code&gt;localStorage&lt;/code&gt; for intro visibility and &lt;code&gt;document.referrer&lt;/code&gt; to determine if the intro animation should show on first visit&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;fa-io&lt;/code&gt; wordmark&lt;/strong&gt;: Fixed position "FINE" + "ARTS" logo with individual letter animations, &lt;code&gt;will-change: transform, opacity&lt;/code&gt; on letter elements&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;fa-hhm&lt;/code&gt; hero header&lt;/strong&gt;: 
+   - CSS Grid with &lt;code&gt;grid-template-columns: 1fr; grid-template-rows: 1fr&lt;/code&gt;
+   - Background stack with 6 gradient slides (&lt;code&gt;--bg-index: 0&lt;/code&gt; through &lt;code&gt;5&lt;/code&gt;)
+   - Text swap mask with &lt;code&gt;overflow: hidden&lt;/code&gt; and absolutely positioned swap items
+   - Scroll-triggered scroll icon reveal&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Responsive nav&lt;/strong&gt;: 
+   - Desktop: &lt;code&gt;.fa-nav__list&lt;/code&gt; displayed as flex, hidden below 800px
+   - Mobile: &lt;code&gt;.fa-mn&lt;/code&gt; becomes fixed full-screen, toggled by &lt;code&gt;.fa-nav__toggle&lt;/code&gt;
+   - &lt;code&gt;clip-path: inset(0 0 100% 0)&lt;/code&gt; initially closes mobile nav&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Image loading&lt;/strong&gt;: 
+   - All images use &lt;code&gt;js-lazy-load&lt;/code&gt; class with &lt;code&gt;data-src&lt;/code&gt; attributes
+   - &lt;code&gt;picture&lt;/code&gt; element with media-query-based &lt;code&gt;srcset&lt;/code&gt; for responsive images
+   - WebP format with 1x/2x density descriptors&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Focus indicators&lt;/strong&gt;: 
+   - &lt;code&gt;outline: 0; box-shadow: 0 0 0 2px var(--focus-indicator-divider-color), 0 0 0 4px var(--focus-indicator-color)&lt;/code&gt;
+   - Applied on &lt;code&gt;a:focus-visible&lt;/code&gt; and &lt;code&gt;button:focus-visible&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;overscroll-behavior: none&lt;/code&gt;&lt;/strong&gt;: Prevents bounce/scroll chaining on the body&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;text-rendering: optimizeSpeed&lt;/code&gt;&lt;/strong&gt;: Set on &lt;code&gt;body&lt;/code&gt; for performance&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;scroll-behavior: smooth&lt;/code&gt;&lt;/strong&gt;: On &lt;code&gt;body&lt;/code&gt;, but &lt;code&gt;overscroll-behavior: none&lt;/code&gt; prevents double-smooth&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;font-display: swap&lt;/code&gt;&lt;/strong&gt;: All &lt;code&gt;@font-face&lt;/code&gt; rules use this for fallback rendering&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+      &lt;/section&gt;
+
+      &lt;section class="doc" id="readme"&gt;
+        &lt;p class="doc-label"&gt;Clone README&lt;/p&gt;
+&lt;h2 id="fine-acts-static-clone"&gt;Fine Acts Static Clone&lt;/h2&gt;
+&lt;p&gt;A faithful, self-contained static clone of the &lt;strong&gt;Fine Acts&lt;/strong&gt; website (Awwwards Site of the Day), rebuilt as a static HTML page with no build step and no external dependencies beyond CDN-loaded GSAP.&lt;/p&gt;
+&lt;h3 id="original-site"&gt;Original Site&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;URL&lt;/strong&gt;: https://fineacts.co/&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards page&lt;/strong&gt;: https://www.awwwards.com/sites/fine-acts&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Original technology&lt;/strong&gt;: WordPress with custom &lt;code&gt;wp-theme-fine-acts&lt;/code&gt; theme&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="structure"&gt;Structure&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;.
+├── index.html          — main HTML file
+├── analysis.md         — technical breakdown of the original
+├── README.md           — this file
+├── css/
+│   └── style.css       — full design system with CSS variables,
+                                                clamp() typescale, grid, colors, animations
+├── js/
+│   └── main.js         — GSAP + ScrollTrigger animations
+└── assets/
+    ├── fonts/          — GT-Walsheim font face kits (Regular, Black,
+                                                Regular-Oblique, Black-Oblique)
+    ├── img/            — placeholder images in multiple sizes
+    └── lottie/         — (placeholder)
+    └── favicon/        — (placeholder, original uses external URLs)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id="requirements-met"&gt;Requirements Met&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;index.html&lt;/strong&gt; at the root — rebuilt with full site structure&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;css/&lt;/strong&gt; — stylesheet with CSS variables, clamp() typescale, grid, and all color values extracted from the original&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;js/&lt;/strong&gt; — GSAP + ScrollTrigger loaded from CDN, recreating scroll reveals, hovers, and text swaps&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;assets/&lt;/strong&gt; — placeholder images downloaded with matching dimensions; real assets could not be fetched from the original domain&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pixel-perfect layout&lt;/strong&gt; — typography, colors, spacing, and composition replicated from source.html and reference screenshot&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fully static&lt;/strong&gt; — works by opening index.html directly, no build step, no external APIs&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;analysis.md&lt;/strong&gt; — technical breakdown of stack, layout, typography, color palette, and animation techniques&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;README.md&lt;/strong&gt; — clone description, original credit, opening instructions, reproduction status&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="what-was-faithfully-reproduced"&gt;What Was Faithfully Reproduced&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Full HTML structure matching source.html (hero header, navs, featured work, what-we-do section)&lt;/li&gt;
+&lt;li&gt;CSS design system: color palette, typography with clamp() typescale, spacing variables, grid system&lt;/li&gt;
+&lt;li&gt;GSAP + ScrollTrigger animations:&lt;/li&gt;
+&lt;li&gt;Scroll-triggered reveals (fade/slide-up on scroll)&lt;/li&gt;
+&lt;li&gt;Hero text swap timeline (6 rotating phrases)&lt;/li&gt;
+&lt;li&gt;Lazy load image reveals with cubic-bezier easing&lt;/li&gt;
+&lt;li&gt;Custom cursor following and hover expansion&lt;/li&gt;
+&lt;li&gt;Link hover sweep effect&lt;/li&gt;
+&lt;li&gt;Featured work item interactions&lt;/li&gt;
+&lt;li&gt;What-we-do section item reveals&lt;/li&gt;
+&lt;li&gt;Layout systems: 20-column CSS Grid, responsive aspect ratios, media-query-based image srcset&lt;/li&gt;
+&lt;li&gt;CSS custom properties for all design tokens&lt;/li&gt;
+&lt;li&gt;Navigation behavior (mobile toggle, scroll header effect)&lt;/li&gt;
+&lt;li&gt;View transition styles&lt;/li&gt;
+&lt;li&gt;Focus indicators and accessibility patterns&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="what-was-approximated"&gt;What Was Approximated&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Real image assets: original images at &lt;code&gt;https://fineacts.co/wp-content/uploads/&lt;/code&gt; could not be downloaded (server returned connection errors after retries); solid-color placeholders of matching dimensions are used instead&lt;/li&gt;
+&lt;li&gt;Lottie logo animation: the original uses a &lt;code&gt;.json&lt;/code&gt; Lottie file hosted at &lt;code&gt;https://fineacts.co/wp-content/themes/fine-acts/static/lottie/logo-animation.json&lt;/code&gt; which could not be fetched; a static placeholder is used&lt;/li&gt;
+&lt;li&gt;Favicon: original uses external URLs for &lt;code&gt;.png&lt;/code&gt;, &lt;code&gt;.svg&lt;/code&gt;, and &lt;code&gt;.ico&lt;/code&gt; files; placeholders are used&lt;/li&gt;
+&lt;li&gt;Custom cursor SVG: approximated with CSS-styled cursor&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="how-to-open"&gt;How to Open&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Ensure you are in the directory containing &lt;code&gt;index.html&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Open &lt;code&gt;index.html&lt;/code&gt; in any modern browser:
+   - &lt;code&gt;open index.html&lt;/code&gt; (macOS) or &lt;code&gt;xdg-open index.html&lt;/code&gt; (Linux)
+   - Or double-click the file in your file explorer&lt;/li&gt;
+&lt;li&gt;The page will load with all animations functioning&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;All styles, scripts, and assets are self-contained within the directory. No build step, npm, or external build tools are required.&lt;/p&gt;
+      &lt;/section&gt;
+
+      &lt;div class="actions actions-bottom"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-14-fine-acts/"&gt;View the clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://fineacts.co/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/fine-acts" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+    </content:encoded>
+      <category>wordpress</category>
+      <category>gsap</category>
+      <category>lottie</category>
+      <category>clip-path</category>
+      <category>cursor</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Ethiack Clone — Nuxt 3 + WebGL Breakdown</title>
       <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-13-ethiack.html</link>

@@ -1,0 +1,28 @@
+.fa-hhm{min-height:calc(100lvh - var(--wp-admin--admin-bar--height, 0px));position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:1fr;overflow:hidden}
+.fa-hhm__bg-stack{grid-column:1;grid-row:1;position:relative;z-index:0;isolation:isolate}
+.fa-hhm__bg{position:absolute;inset:0;transform-origin:bottom center;will-change:transform}
+.fa-hhm__bg:not(:first-child){transform:scaleY(0)}
+.fa-hhm__content{grid-column:1;grid-row:1;position:relative;z-index:1;padding:calc(var(--nav-height) + var(--s-15)) var(--section-padding) var(--s-30);display:grid}
+.fa-hhm__title{font-size:var(--h2);font-family:"GT-Walsheim",sans-serif;line-height:90%;letter-spacing:-0.04em;margin-top:auto;display:block}
+@media(max-width: 800px){
+.fa-hhm__title{margin-top:30svh}
+}
+@media(max-width: 480px){
+.fa-hhm__title{font-size:calc((100vw - 2*var(--section-padding))*0.1622073579)}
+}
+.fa-hhm__title-static{display:block;visibility:hidden}
+.fa-hhm__swap-mask{display:block;position:relative;overflow:hidden;height:1.2em;margin-top:-0.15em;margin-bottom:-0.1em}
+.fa-hhm__swap-item{position:absolute;top:0;left:0;right:0;display:block;white-space:nowrap;line-height:1.2;height:1.2em;will-change:transform}
+.fa-hhm__swap-item:first-child{visibility:hidden}
+.fa-hhm__swap-item:not(:first-child){transform:translateY(100%)}
+.fa-hhm.is-ready .fa-hhm__title-static,.fa-hhm.is-ready .fa-hhm__swap-item:first-child{visibility:visible}
+.fa-hhm__scroll{font-size:var(--p2);font-family:"GT-Walsheim",sans-serif;line-height:100%;letter-spacing:-0.03em;position:absolute;z-index:1;right:var(--section-padding);bottom:calc(100lvh - 100svh + var(--s-30));display:flex;align-items:center;gap:var(--s-10);line-height:.8;pointer-events:none;opacity:0;transform:translateY(var(--s-10));transition:opacity .667s ease,transform .667s ease}
+.fa-hhm.is-loaded .fa-hhm__scroll{opacity:1;transform:translateY(0)}
+.fa-hhm__scroll-label{display:block}
+.fa-hhm__scroll-icon{display:block;flex-shrink:0;width:.7em;height:.7em;overflow:hidden}
+.fa-hhm__scroll-icon .u-icon{display:block;width:100%;height:100%;animation:fa-hhm-scroll-icon 1.25s linear infinite;animation-play-state:paused}
+.fa-hhm.is-loaded .fa-hhm__scroll-label,.fa-hhm.is-loaded .fa-hhm__scroll-icon .u-icon{animation-play-state:running}
+@media(prefers-reduced-motion: reduce){
+.fa-hhm__scroll{transition:none}
+.fa-hhm__scroll-label,.fa-hhm__scroll-icon .u-icon{animation:none}
+}

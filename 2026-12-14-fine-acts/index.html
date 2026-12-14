@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <link rel="profile" href="http://gmpg.org/xfn/11">
+  <title>Fine Acts – A Global Creative Studio for Social Impact</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style id="global-styles-inline-css">
+    :root{
+      --wp--preset--color--black: #000000;
+      --wp--preset--color--cyan-bluish-gray: #abb8c3;
+      --wp--preset--color--white: #ffffff;
+      --wp--preset--color--pale-pink: #f78da7;
+      --wp--preset--color--vivid-red: #cf2e2e;
+      --wp--preset--color--luminous-vivid-orange: #ff6900;
+      --wp--preset--color--luminous-vivid-amber: #fcb900;
+      --wp--preset--color--light-green-cyan: #7bdcb5;
+      --wp--preset--color--vivid-green-cyan: #00d084;
+      --wp--preset--color--pale-cyan-blue: #8ed1fc;
+      --wp--preset--color--vivid-cyan-blue: #0693e3;
+      --wp--preset--color--vivid-purple: #9b51e0;
+      --wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);
+      --wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);
+      --wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);
+      --wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);
+      --wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);
+      --wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);
+      --wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);
+      --wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);
+      --wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);
+    }
+  </style>
+</head>
+<body class="home wp-singular page-template page-template-page-templates page-template-home page-template-page-templateshome-php page page-id-7 wp-embed-responsive wp-theme-fine-acts js-custom-cursor-wrapper is-template-home">
+  <div class="fa-io" aria-hidden="true">
+    <div class="fa-io__wordmark">
+      <span class="fa-io__word fa-io__word--fine">
+        <span class="fa-io__word-inner">FINE</span>
+      </span>
+      <span class="fa-io__word fa-io__word--arts">
+        <span class="fa-io__word-inner">
+          <span class="fa-io__letter fa-io__letter--a">A</span>
+          <span class="fa-io__slot">
+            <span class="fa-io__letter fa-io__letter--r">R</span>
+            <span class="fa-io__letter fa-io__letter--c" aria-hidden="true">C</span>
+          </span>
+          <span class="fa-io__letter fa-io__letter--t">T</span>
+          <span class="fa-io__letter fa-io__letter--s">S</span>
+        </span>
+      </span>
+    </div>
+  </div>
+
+  <nav class="fa-onav js-navigation">
+    <div class="fa-ctr">
+      <div class="fa-nav ">
+        <a href="index.html" class="fa-nav__logo js-logo"
+           aria-label="Fine Acts">
+          <canvas class="fa-nav__logo-canvas js-logo-canvas"></canvas>
+        </a>
+        <ul class="fa-nav__list">
+          <li class="fa-nav__item ">
+            <a href="index.html#work" class="fa-nav__link u-p3 u-uppercase u-fw-800">
+              Work
+            </a>
+          </li>
+          <li class="fa-nav__item ">
+            <a href="index.html#about" class="fa-nav__link u-p3 u-uppercase u-fw-800">
+              About
+            </a>
+          </li>
+          <li class="fa-nav__item ">
+            <a href="index.html#services" class="fa-nav__link u-p3 u-uppercase u-fw-800">
+              Services
+            </a>
+          </li>
+          <li class="fa-nav__item ">
+            <a href="index.html#journal" class="fa-nav__link u-p3 u-uppercase u-fw-800">
+              Journal
+            </a>
+          </li>
+          <li class="fa-nav__item ">
+            <a href="index.html#contact" class="fa-nav__link u-p3 u-uppercase u-fw-800">
+              Contact
+            </a>
+          </li>
+        </ul>
+        <div class="fa-nav__toggle">
+          <button class="fa-nt js-navigation-toggle" type="button"
+                  aria-label="Toggle navigation"
+                  aria-expanded="false">
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="fa-mn js-mobile-navigation" aria-hidden="true">
+    <div class="fa-mn__inner">
+      <div class="fa-mn__top">
+        <a href="index.html" class="fa-mn__logo" aria-label="Home">
+          <svg class="u-icon" viewBox="0 0 118 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 6.46094H10.8672V10.5697H5.02674V14.3346H10.8672V18.3166H5.02674V23.4028H0V6.46094Z"/>
+            <path d="M68.4375 9.01394C68.4375 3.74676 72.2528 0 77.822 0C83.1018 0 86.5374 2.58834 86.9352 7.04101H81.6191C81.2937 5.48438 79.9375 4.48887 77.84 4.48887C75.2363 4.48887 73.6812 6.2084 73.6812 9.01394C73.6812 11.8014 75.2363 13.539C77.84 13.539C79.9375 13.539C81.2937 12.5254 81.6191 10.9688H86.9352C86.5374 15.4214 83.1018 18.0098 77.822 18.0098C72.2528 18.0098 68.4375 14.263 68.4375 9.01394Z"/>
+            <path d="M92.7624 10.0648L88.5312 9.14172L89.4534 4.90625L102.924 7.8566L101.984 12.0921L97.7168 11.1689L95.0045 23.4952L90.0863 22.4092L92.7624 10.0648Z"/>
+            <path d="M103.664 17.4799H108.691C108.691 18.946 109.486 19.8148 110.843 19.8148C111.927 19.8148 112.524 19.3261 112.524 18.4211C112.524 17.6428 112.072 17.2265 110.933 16.774L107.552 15.5432C105.147 14.6382 103.917 13.0272 103.917 10.7466C103.917 7.59716 106.431 5.51562 110.553 5.51562C114.676 5.51562 117.352 7.57906 117.352 10.9457H112.325C112.325 9.69679 111.674 8.95468 110.517 8.95468C109.577 8.95468 108.998 9.44339 108.998 10.2398C108.998 10.9276 109.45 11.3439 110.843 11.905L113.935 13.0815C116.484 14.059 117.551 15.7061 117.551 17.9867C117.551 21.4258 114.911 23.5616 110.752 23.5616C106.358 23.5616 103.664 21.281 103.664 17.4799Z"/>
+            <path d="M13.125 6.46094H18.1517V23.4028H13.125V6.46094Z"/>
+            <path d="M20.4844 6.46094H25.5834L30.6102 16.0903V6.46094H35.4561V23.4028H30.357L25.3303 13.7916V23.4028H20.4844V6.46094Z"/>
+            <path d="M37.7969 6.46094H48.6821V10.2439H42.8236V13.2123H48.6821V16.7962H42.8236V19.6379H48.6821V23.4028H37.7969V6.46094Z"/>
+            <path d="M64.4917 17.9558L62.7197 11.3673L60.9657 17.9558H64.4917ZM65.4319 21.5939H59.9712L59.4288 23.5669H54.2031L59.9893 6.625H65.4319L71.1819 23.5669H65.9563L65.4319 21.5939Z"/>
+          </svg>
+        </a>
+        <svg class="u-icon" viewBox="0 0 118 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M68.4375 9.01394C68.4375 3.74676 72.2528 0 77.822 0C83.1018 0 86.5374 2.58834 86.9352 7.04101H81.6191C81.2937 5.48438 79.9375 4.48887 77.84 4.48887C75.2363 4.48887 73.6812 6.2084 73.6812 9.01394C73.6812 11.8014 75.2363 13.539C77.84 13.539C79.9375 13.539C81.2937 12.5254 81.6191 10.9688H86.9352C86.5374 15.4214 83.1018 18.0098 77.822 18.0098C72.2528 18.0098 68.4375 14.263 68.4375 9.01394Z"/>
+          <path d="M92.7624 10.0648L88.5312 9.14172L89.4534 4.90625L102.924 7.8566L101.984 12.0921L97.7168 11.1689L95.0045 23.4952L90.0863 22.4092L92.7624 10.0648Z"/>
+          <path d="M103.664 17.4799H108.691C108.691 18.946 109.486 19.8148 110.843 19.8148C111.927 19.8148 112.524 19.3261 112.524 18.4211C112.524 17.6428 112.072 17.2265 110.933 16.774L107.552 15.5432C105.147 14.6382 103.917 13.0272 103.917 10.7466C103.917 7.59716 106.431 5.51562 110.553 5.51562C114.676 5.51562 117.352 7.57906 117.352 10.9457H112.325C112.325 9.69679 111.674 8.95468 110.517 8.95468C109.577 8.95468 108.998 9.44339 108.998 10.2398C108.998 10.9276 109.45 11.3439 110.843 11.905L113.935 13.0815C116.484 14.059 117.551 15.7061 117.551 17.9867C117.551 21.4258 114.911 23.5616 110.752 23.5616C106.358 23.5616 103.664 21.281 103.664 17.4799Z"/>
+          <path d="M13.125 6.46094H18.1517V23.4028H13.125V6.46094Z"/>
+          <path d="M20.4844 6.46094H25.5834L30.6102 16.0903V6.46094H35.4561V23.4028H30.357L25.3303 13.7916V23.4028H20.4844V6.46094Z"/>
+          <path d="M37.7969 6.46094H48.6821V10.2439H42.8236V13.2123H48.6821V16.7962H42.8236V19.6379H48.6821V23.4028H37.7969V6.46094Z"/>
+          <path d="M64.4917 17.9558L62.7197 11.3673L60.9657 17.9558H64.4917ZM65.4319 21.5939H59.9712L59.4288 23.5669H54.2031L59.9893 6.625H65.4319L71.1819 23.5669H65.9563L65.4319 21.5939Z"/>
+        </svg>
+      </a>
+      <div class="fa-mn__close js-mobile-navigation-close" type="button" aria-label="Close menu"></div>
+    </div>
+
+    <ul class="fa-mn__list">
+      <li class="fa-mn__item">
+        <a href="index.html#work" class="fa-mn__link">
+          <span class="fa-mn__label">Work</span>
+          <span class="fa-mn__dot" aria-hidden="true"></span>
+        </a>
+      </li>
+      <li class="fa-mn__item">
+        <a href="index.html#about" class="fa-mn__link">
+          <span class="fa-mn__label">About</span>
+          <span class="fa-mn__dot" aria-hidden="true"></span>
+        </a>
+      </li>
+      <li class="fa-mn__item">
+        <a href="index.html#services" class="fa-mn__link">
+          <span class="fa-mn__label">Services</span>
+          <span class="fa-mn__dot" aria-hidden="true"></span>
+        </a>
+      </li>
+      <li class="fa-mn__item">
+        <a href="index.html#journal" class="fa-mn__link">
+          <span class="fa-mn__label">Journal</span>
+          <span class="fa-mn__dot" aria-hidden="true"></span>
+        </a>
+      </li>
+      <li class="fa-mn__item">
+        <a href="index.html#contact" class="fa-mn__link">
+          <span class="fa-mn__label">Contact</span>
+          <span class="fa-mn__dot" aria-hidden="true"></span>
+        </a>
+      </li>
+    </ul>
+
+    <p class="fa-mn__tagline">
+      A global <br>creative studio for<br>social impact
+    </p>
+  </div>
+</nav>
+
+<div id="home"
+     class="fa-pge fa-pge--home">
+  <div class="fa-pge__inner fa-pge__inner--home">
+    <header class="fa-hhm js-home-header" style="--total-slides: 6">
+      <div class="fa-hhm__bg-stack" aria-hidden="true">
+        <div class="fa-hhm__bg js-home-header-bg"
+             style="--bg-index: 0; background: var(--color-yellow)"></div>
+        <div class="fa-hhm__bg js-home-header-bg"
+             style="--bg-index: 1; background: var(--color-pink)"></div>
+        <div class="fa-hhm__bg js-home-header-bg"
+             style="--bg-index: 2; background: var(--color-red)"></div>
+        <div class="fa-hhm__bg js-home-header-bg"
+             style="--bg-index: 3; background: var(--color-light-blue)"></div>
+        <div class="fa-hhm__bg js-home-header-bg"
+             style="--bg-index: 4; background: var(--color-pink)"></div>
+        <div class="fa-hhm__bg js-home-header-bg"
+             style="--bg-index: 5; background: var(--color-green)"></div>
+      </div>
+
+      <div class="fa-hhm__content">
+        <h1 class="fa-hhm__title u-fw-400">
+          <span class="fa-hhm__title-static">A global <br>
+          creative studio for</span>
+
+          <span class="fa-hhm__swap-mask">
+            <span class="fa-hhm__swap-item js-home-header-swap"
+                  style="--swap-index: 0">social impact</span>
+
+            <span class="fa-hhm__swap-item js-home-header-swap"
+                  style="--swap-index: 1">art as activism</span>
+
+            <span class="fa-hhm__swap-item js-home-header-swap"
+                  style="--swap-index: 2">the people</span>
+
+            <span class="fa-hhm__swap-item js-home-header-swap"
+                  style="--swap-index: 3">the planet</span>
+
+            <span class="fa-hhm__swap-item js-home-header-swap"
+                  style="--swap-index: 4">play</span>
+
+            <span class="fa-hhm__swap-item js-home-header-swap"
+                  style="--swap-index: 5">collective joy</span>
+          </span>
+        </h1>
+      </div>
+
+      <div class="fa-hhm__scroll" aria-hidden="true">
+        <span class="fa-hhm__scroll-label">Scroll</span>
+        <span class="fa-hhm__scroll-icon"><svg class="u-icon" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="4.56108" height="34.604" transform="matrix(1 0 0 -1 17.9648 36.8848)"/>
+          <rect x="20.5234" y="40.7305" width="4.56108" height="27.259" transform="rotate(-135 20.5234 40.7305)"/>
+          <rect width="4.56108" height="27.3352" transform="matrix(0.707107 -0.707107 -0.707107 -0.707107 20.4844 40.7295)"/>
+        </svg>
+        </span>
+      </div>
+    </header>
+    <section class="fa-sec fa-sec--dark">
+      <div class="fa-ctr">
+        <div class="fa-fwm js-featured-work">
+
+          <h2 class="fa-fwm__title u-h1 u-fw-900 js-on-scroll-title">
+            Work
+          </h2>
+
+          <div class="fa-fwm__content">
+            <span class="fa-fwm__subtitle u-p3 u-fw-400 js-on-scroll-item">
+              Featured work
+            </span>
+
+            <ul class="fa-fwm__list js-featured-work-list">
+              <li class="js-on-scroll-item">
+                <a href="https://ten.fineacts.co/"
+                   class="fa-fwm__item js-featured-work-item u-p1 u-fw-400 is-active" target="_blank" rel="noopener noreferrer">
+                  <span class="fa-fwm__circle js-featured-work-circle"></span>
+                  <span class="fa-fwm__text js-featured-work-text">Anniversary Report</span>
+                  <span class="fa-xm" aria-hidden="true"><svg class="u-icon" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="rotate(-45 11 11)">
+                      <rect width="2.61394" height="17.7748" transform="matrix(0 -1 -1 0 19.0811 12.03)"/>
+                      <rect x="21.2842" y="10.5613" width="2.61394" height="12.4734" transform="rotate(135 21.2842 10.5613)"/>
+                      <rect width="2.61394" height="12.4734" transform="matrix(-0.707107 -0.707107 -0.707107 0.707107 21.2842 10.5847)"/>
+                    </g>
+                  </svg>
+                  </span><span class="u-visually-hidden">(opens in a new tab)</span>
+                </a>
+              </li>
+              <li class="js-on-scroll-item">
+                <a href="index.html#work" class="fa-fwm__item js-featured-work-item u-p1 u-fw-400">
+                  <span class="fa-fwm__circle js-featured-work-circle"></span>
+                  <span class="fa-fwm__text js-featured-work-text">HEAT Campaign</span>
+                </a>
+              </li>
+              <li class="js-on-scroll-item">
+                <a href="index.html#work" class="fa-fwm__item js-featured-work-item u-p1 u-fw-400">
+                  <span class="fa-fwm__circle js-featured-work-circle"></span>
+                  <span class="fa-fwm__text js-featured-work-text">TED &amp; POSCA Residency</span>
+                </a>
+              </li>
+              <li class="js-on-scroll-item">
+                <a href="index.html#work" class="fa-fwm__item js-featured-work-item u-p1 u-fw-400">
+                  <span class="fa-fwm__circle js-featured-work-circle"></span>
+                  <span class="fa-fwm__text js-featured-work-text">Artists for Countdown</span>
+                </a>
+              </li>
+              <li class="js-on-scroll-item">
+                <a href="index.html#work" class="fa-fwm__item js-featured-work-item u-p1 u-fw-400">
+                  <span class="fa-fwm__circle js-featured-work-circle"></span>
+                  <span class="fa-fwm__text js-featured-work-text">The Women &amp; Climate Collection</span>
+                </a>
+              </li>
+              <li class="js-on-scroll-item">
+                <a href="index.html#work" class="fa-fwm__item js-featured-work-item u-p1 u-fw-400">
+                  <span class="fa-fwm__circle js-featured-work-circle"></span>
+                  <span class="fa-fwm__text js-featured-work-text">Brave New Futures</span>
+                </a>
+              </li>
+              <li class="js-on-scroll-item">
+                <a href="https://thegreats.co/" class="fa-fwm__item js-featured-work-item u-p1 u-fw-400" target="_blank" rel="noopener noreferrer">
+                  <span class="fa-fwm__circle js-featured-work-circle"></span>
+                  <span class="fa-fwm__text js-featured-work-text">The Greats</span>
+                  <span class="fa-xm" aria-hidden="true"><svg class="u-icon" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="rotate(-45 11 11)">
+                      <rect width="2.61394" height="17.7748" transform="matrix(0 -1 -1 0 19.0811 12.03)"/>
+                      <rect x="21.2842" y="10.5613" width="2.61394" height="12.4734" transform="rotate(135 21.2842 10.5613)"/>
+                      <rect width="2.61394" height="12.4734" transform="matrix(-0.707107 -0.707107 -0.707107 0.707107 21.2842 10.5847)"/>
+                    </g>
+                  </svg>
+                  </span><span class="u-visually-hidden">(opens in a new tab)</span>
+                </a>
+              </li>
+            </ul>
+            <div class="fa-fwm__media">
+              <a href="index.html#work"
+                 class="fa-fwm__image js-featured-work-image is-active" target="_blank" rel="noopener noreferrer">
+                <figure class="fa-rm fa-rm--background ">
+                  <picture class="fa-rm__inner fa-rm__inner--adopt">
+                    <source media="(min-width: 2000px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(min-width: 1141px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(min-width: 641px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(max-width: 640px)"
+                      data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-1280x.webp 2x"/>
+                    <img alt="Image"
+                      class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                      data-src="assets/img/placeholder-1280x.webp"/>
+                  </picture>
+                </figure>
+              </a>
+              <a href="index.html#work"
+                 class="fa-fwm__image js-featured-work-image ">
+                <figure class="fa-rm fa-rm--background ">
+                  <picture class="fa-rm__inner fa-rm__inner--adopt">
+                    <source media="(min-width: 2000px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(min-width: 1141px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(min-width: 641px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(max-width: 640px)"
+                      data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-1280x.webp 2x"/>
+                    <img alt="Image"
+                      class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                      data-src="assets/img/placeholder-1280x.webp"/>
+                  </picture>
+                </figure>
+              </a>
+              <a href="index.html#work"
+                 class="fa-fwm__image js-featured-work-image ">
+                <figure class="fa-rm fa-rm--background ">
+                  <picture class="fa-rm__inner fa-rm__inner--adopt">
+                    <source media="(min-width: 2000px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(min-width: 1141px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(min-width: 641px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(max-width: 640px)"
+                      data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-1280x.webp 2x"/>
+                    <img alt="Image"
+                      class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                      data-src="assets/img/placeholder-1280x.webp"/>
+                  </picture>
+                </figure>
+              </a>
+              <a href="index.html#work"
+                 class="fa-fwm__image js-featured-work-image ">
+                <figure class="fa-rm fa-rm--background ">
+                  <picture class="fa-rm__inner fa-rm__inner--adopt">
+                    <source media="(min-width: 2000px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(min-width: 1141px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(min-width: 641px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(max-width: 640px)"
+                      data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-1280x.webp 2x"/>
+                    <img alt="Image"
+                      class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                      data-src="assets/img/placeholder-1280x.webp"/>
+                  </picture>
+                </figure>
+              </a>
+              <a href="index.html#work"
+                 class="fa-fwm__image js-featured-work-image ">
+                <figure class="fa-rm fa-rm--background ">
+                  <picture class="fa-rm__inner fa-rm__inner--adopt">
+                    <source media="(min-width: 2000px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(min-width: 1141px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(min-width: 641px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(max-width: 640px)"
+                      data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-1280x.webp 2x"/>
+                    <img alt="Image"
+                      class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                      data-src="assets/img/placeholder-1280x.webp"/>
+                  </picture>
+                </figure>
+              </a>
+              <a href="index.html#work"
+                 class="fa-fwm__image js-featured-work-image ">
+                <figure class="fa-rm fa-rm--background ">
+                  <picture class="fa-rm__inner fa-rm__inner--adopt">
+                    <source media="(min-width: 2000px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(min-width: 1141px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(min-width: 641px)"
+                      data-srcset="assets/img/placeholder-1280x.webp 1x, assets/img/placeholder-1800x2x.webp 2x"/>
+                    <source media="(max-width: 640px)"
+                      data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-1280x.webp 2x"/>
+                    <img alt="Image"
+                      class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                      data-src="assets/img/placeholder-1280x.webp"/>
+                  </picture>
+                </figure>
+              </a>
+            </div>
+            <div class="fa-fwm__link js-on-scroll-item">
+              <a href="index.html#work"
+                 class="fa-lnk   u-p2 u-fw-400">
+                <span><span>View all projects</span></span>
+                <span class="fa-lnk__icon fa-lnk__icon--right"><svg class="u-icon" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="2.61394" height="17.7748" transform="matrix(0 -1 -1 0 19.0811 12.03)"/>
+                  <rect x="21.2842" y="10.5613" width="2.61394" height="12.4734" transform="rotate(135 21.2842 10.5613)"/>
+                  <rect width="2.61394" height="12.4734" transform="matrix(-0.707107 -0.707107 -0.707107 0.707107 21.2842 10.5847)"/>
+                </svg>
+                <svg class="u-icon" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="2.61394" height="17.7748" transform="matrix(0 -1 -1 0 19.0811 12.03)"/>
+                  <rect x="21.2842" y="10.5613" width="2.61394" height="12.4734" transform="rotate(135 21.2842 10.5613)"/>
+                  <rect width="2.61394" height="12.4734" transform="matrix(-0.707107 -0.707107 -0.707107 0.707107 21.2842 10.5847)"/>
+                </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="fa-sec">
+      <div class="fa-ctr">
+        <div class="fa-wwdm js-what-we-do" data-items-count="7">
+          <div class="fa-wwdm__prefix">
+            <span class="u-h5 u-p2-md u-fw-400">We</span>
+          </div>
+
+          <div class="fa-wwdm__media">
+            <div class="fa-wwdm__image js-what-we-do-image is-active">
+              <figure class="fa-rm ">
+                <picture class="fa-rm__inner fa-rm__inner--3-2">
+                  <source media="(min-width: 2000px)"
+                    data-srcset="assets/img/placeholder-931x.webp 1x, assets/img/placeholder-931x2x.webp 2x"/>
+                  <source media="(min-width: 1141px)"
+                    data-srcset="assets/img/placeholder-931x.webp 1x, assets/img/placeholder-931x2x.webp 2x"/>
+                  <source media="(min-width: 641px)"
+                    data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-931x2x.webp 2x"/>
+                  <source media="(max-width: 640px)"
+                    data-srcset="assets/img/placeholder-600x.webp 1x, assets/img/placeholder-931x2x.webp 2x"/>
+                  <img alt="Image"
+                    class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                    data-src="assets/img/placeholder-931x.webp"/>
+                </picture>
+              </figure>
+            </div>
+            <div class="fa-wwdm__image js-what-we-do-image ">
+              <figure class="fa-rm ">
+                <picture class="fa-rm__inner fa-rm__inner--3-2">
+                  <source media="(min-width: 2000px)"
+                    data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                  <source media="(min-width: 1141px)"
+                    data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                  <source media="(min-width: 641px)"
+                    data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                  <source media="(max-width: 640px)"
+                    data-srcset="assets/img/placeholder-600x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                  <img alt="Image"
+                    class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                    data-src="assets/img/placeholder-930x.webp"/>
+                </picture>
+              </figure>
+            </div>
+            <div class="fa-wwdm__image js-what-we-do-image ">
+              <figure class="fa-rm ">
+                <picture class="fa-rm__inner fa-rm__inner--3-2">
+                  <source media="(min-width: 2000px)"
+                    data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                  <source media="(min-width: 1141px)"
+                    data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                  <source media="(min-width: 641px)"
+                    data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                  <source media="(max-width: 640px)"
+                    data-srcset="assets/img/placeholder-600x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                  <img alt="Image"
+                    class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                    data-src="assets/img/placeholder-930x.webp"/>
+                </picture>
+              </figure>
+            </div>
+            <div class="fa-wwdm__image js-what-we-do-image ">
+              <figure class="fa-rm ">
+                <picture class="fa-rm__inner fa-rm__inner--3-2">
+                  <source media="(min-width: 2000px)"
+                    data-srcset="assets/img/placeholder-477x2x.webp 1x, assets/img/placeholder-477x2x.webp 2x"/>
+                  <source media="(min-width: 1141px)"
+                    data-srcset="assets/img/placeholder-477x2x.webp 1x, assets/img/placeholder-477x2x.webp 2x"/>
+                  <source media="(min-width: 641px)"
+                    data-srcset="assets/img/placeholder-477x2x.webp 1x, assets/img/placeholder-477x2x.webp 2x"/>
+                  <source media="(max-width: 640px)"
+                    data-srcset="assets/img/placeholder-600x.webp 1x, assets/img/placeholder-477x2x.webp 2x"/>
+                  <img alt="Image"
+                    class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                    data-src="assets/img/placeholder-477x.webp"/>
+                </picture>
+              </figure>
+            </div>
+            <div class="fa-wwdm__image js-what-we-do-image ">
+              <figure class="fa-rm ">
+                <picture class="fa-rm__inner fa-rm__inner--3-2">
+                  <source media="(min-width: 2000px)"
+                    data-srcset="assets/img/placeholder-800x2x.webp 1x, assets/img/placeholder-800x2x.webp 2x"/>
+                  <source media="(min-width: 1141px)"
+                    data-srcset="assets/img/placeholder-800x2x.webp 1x, assets/img/placeholder-800x2x.webp 2x"/>
+                  <source media="(min-width: 641px)"
+                    data-srcset="assets/img/placeholder-800x2x.webp 1x, assets/img/placeholder-800x2x.webp 2x"/>
+                  <source media="(max-width: 640px)"
+                    data-srcset="assets/img/placeholder-600x.webp 1x, assets/img/placeholder-800x2x.webp 2x"/>
+                  <img alt="Image"
+                    class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                    data-src="assets/img/placeholder-800x.webp"/>
+                </picture>
+              </figure>
+            </div>
+            <div class="fa-wwdm__image js-what-we-do-image ">
+              <figure class="fa-rm ">
+                <picture class="fa-rm__inner fa-rm__inner--3-2">
+                  <source media="(min-width: 2000px)"
+                    data-srcset="assets/img/placeholder-1000x2x.webp 1x, assets/img/placeholder-1000x2x.webp 2x"/>
+                  <source media="(min-width: 1141px)"
+                    data-srcset="assets/img/placeholder-1000x2x.webp 1x, assets/img/placeholder-1000x2x.webp 2x"/>
+                  <source media="(min-width: 641px)"
+                    data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-1000x2x.webp 2x"/>
+                  <source media="(max-width: 640px)"
+                    data-srcset="assets/img/placeholder-600x.webp 1x, assets/img/placeholder-1000x2x.webp 2x"/>
+                  <img alt="Image"
+                    class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                    data-src="assets/img/placeholder-1000x.webp"/>
+                </picture>
+              </figure>
+            </div>
+            <div class="fa-wwdm__image js-what-we-do-image ">
+              <figure class="fa-rm ">
+                <picture class="fa-rm__inner fa-rm__inner--3-2">
+                  <source media="(min-width: 2000px)"
+                    data-srcset="assets/img/placeholder-1200x2x.webp 1x, assets/img/placeholder-1200x2x.webp 2x"/>
+                  <source media="(min-width: 1141px)"
+                    data-srcset="assets/img/placeholder-1200x2x.webp 1x, assets/img/placeholder-1200x2x.webp 2x"/>
+                  <source media="(min-width: 641px)"
+                    data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-1200x2x.webp 2x"/>
+                  <source media="(max-width: 640px)"
+                    data-srcset="assets/img/placeholder-700x.webp 1x, assets/img/placeholder-1200x2x.webp 2x"/>
+                  <img alt="Image"
+                    class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                    data-src="assets/img/placeholder-1200x.webp"/>
+                </picture>
+              </figure>
+            </div>
+          </div>
+
+          <div class="fa-wwdm__list js-what-we-do-list">
+            <div class="fa-wwdm__item js-what-we-do-item is-active">
+              <span class="u-h5 u-p2-md u-fw-400">Create bold campaigns</span>
+              <div class="fa-wwdm__inline-image js-what-we-do-inline-image">
+                <figure class="fa-rm ">
+                  <picture class="fa-rm__inner fa-rm__inner--3-2">
+                    <source media="(min-width: 2000px)"
+                      data-srcset="assets/img/placeholder-931x.webp 1x, assets/img/placeholder-931x2x.webp 2x"/>
+                    <source media="(min-width: 1141px)"
+                      data-srcset="assets/img/placeholder-931x.webp 1x, assets/img/placeholder-931x2x.webp 2x"/>
+                    <source media="(min-width: 641px)"
+                      data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-931x2x.webp 2x"/>
+                    <source media="(max-width: 640px)"
+                      data-srcset="assets/img/placeholder-600x.webp 1x, assets/img/placeholder-931x2x.webp 2x"/>
+                    <img alt="Image"
+                      class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                      data-src="assets/img/placeholder-931x.webp"/>
+                  </picture>
+                </figure>
+              </div>
+            </div>
+            <div class="fa-wwdm__item js-what-we-do-item ">
+              <span class="u-h5 u-p2-md u-fw-400">Work across issues &amp; borders</span>
+              <div class="fa-wwdm__inline-image js-what-we-do-inline-image">
+                <figure class="fa-rm ">
+                  <picture class="fa-rm__inner fa-rm__inner--3-2">
+                    <source media="(min-width: 2000px)"
+                      data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(min-width: 1141px)"
+                      data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(min-width: 641px)"
+                      data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(max-width: 640px)"
+                      data-srcset="assets/img/placeholder-600x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <img alt="Image"
+                      class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                      data-src="assets/img/placeholder-930x.webp"/>
+                  </picture>
+                </figure>
+              </div>
+            </div>
+            <div class="fa-wwdm__item js-what-we-do-item ">
+              <span class="u-h5 u-p2-md u-fw-400">Drive positive change</span>
+              <div class="fa-wwdm__inline-image js-what-we-do-inline-image">
+                <figure class="fa-rm ">
+                  <picture class="fa-rm__inner fa-rm__inner--3-2">
+                    <source media="(min-width: 2000px)"
+                      data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(min-width: 1141px)"
+                      data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(min-width: 641px)"
+                      data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(max-width: 640px)"
+                      data-srcset="assets/img/placeholder-600x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <img alt="Image"
+                      class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                      data-src="assets/img/placeholder-930x.webp"/>
+                  </picture>
+                </figure>
+              </div>
+            </div>
+            <div class="fa-wwdm__item js-what-we-do-item ">
+              <span class="u-h5 u-p2-md u-fw-400">Build creative coalitions</span>
+              <div class="fa-wwdm__inline-image js-what-we-do-inline-image">
+                <figure class="fa-rm ">
+                  <picture class="fa-rm__inner fa-rm__inner--3-2">
+                    <source media="(min-width: 2000px)"
+                      data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(min-width: 1141px)"
+                      data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(min-width: 641px)"
+                      data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(max-width: 640px)"
+                      data-srcset="assets/img/placeholder-600x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <img alt="Image"
+                      class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                      data-src="assets/img/placeholder-930x.webp"/>
+                  </picture>
+                </figure>
+              </div>
+            </div>
+            <div class="fa-wwdm__item js-what-we-do-item ">
+              <span class="u-h5 u-p2-md u-fw-400"> Amplify impact</span>
+              <div class="fa-wwdm__inline-image js-what-we-do-inline-image">
+                <figure class="fa-rm ">
+                  <picture class="fa-rm__inner fa-rm__inner--3-2">
+                    <source media="(min-width: 2000px)"
+                      data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(min-width: 1141px)"
+                      data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(min-width: 641px)"
+                      data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(max-width: 640px)"
+                      data-srcset="assets/img/placeholder-600x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <img alt="Image"
+                      class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                      data-src="assets/img/placeholder-930x.webp"/>
+                  </picture>
+                </figure>
+              </div>
+            </div>
+            <div class="fa-wwdm__item js-what-we-do-item ">
+              <span class="u-h5 u-p2-md u-fw-400">Connect communities</span>
+              <div class="fa-wwdm__inline-image js-what-we-do-inline-image">
+                <figure class="fa-rm ">
+                  <picture class="fa-rm__inner fa-rm__inner--3-2">
+                    <source media="(min-width: 2000px)"
+                      data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(min-width: 1141px)"
+                      data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(min-width: 641px)"
+                      data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(max-width: 640px)"
+                      data-srcset="assets/img/placeholder-600x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <img alt="Image"
+                      class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                      data-src="assets/img/placeholder-930x.webp"/>
+                  </picture>
+                </figure>
+              </div>
+            </div>
+            <div class="fa-wwdm__item js-what-we-do-item ">
+              <span class="u-h5 u-p2-md u-fw-400"> Forge partnerships</span>
+              <div class="fa-wwdm__inline-image js-what-we-do-inline-image">
+                <figure class="fa-rm ">
+                  <picture class="fa-rm__inner fa-rm__inner--3-2">
+                    <source media="(min-width: 2000px)"
+                      data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(min-width: 1141px)"
+                      data-srcset="assets/img/placeholder-930x2x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(min-width: 641px)"
+                      data-srcset="assets/img/placeholder-800x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <source media="(max-width: 640px)"
+                      data-srcset="assets/img/placeholder-600x.webp 1x, assets/img/placeholder-930x2x.webp 2x"/>
+                    <img alt="Image"
+                      class="fa-rm__img fa-rm__img--cover fa-rm__img--center js-lazy-load js-responsive-image"
+                      data-src="assets/img/placeholder-930x.webp"/>
+                  </picture>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script type="application/ld+json" class="yoast-schema-graph">
+{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/fineacts.co\/","url":"https:\/\/fineacts.co\/","name":"Fine Acts – A Global Creative Studio for Social Impact","isPartOf":{"@id":"https:\/\/fineacts.co\/#website"},"about":{"@id":"https:\/\/fineacts.co\/#organization"},"datePublished":"2026-03-29T14:49:07+00:00","dateModified":"2026-12-04T13:13:25+00:00","description":"We believe in the power of art and play. We operate across issues and borders. We make people care and act.","breadcrumb":{"@id":"https:\/\/fineacts.co\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/fineacts.co\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/fineacts.co\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home"}]},{"@type":"WebSite","@id":"https:\/\/fineacts.co\/#website","url":"https:\/\/fineacts.co\/","name":"Fine Acts – A Global Creative Studio for Social Impact","description":"We believe in the power of art and play. We operate across issues and borders. We make people care and act.","publisher":{"@id":"https:\/\/fineacts.co\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/fineacts.co\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/fineacts.co\/#organization","name":"Fine Acts","url":"https:\/\/fineacts.co\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/fineacts.co\/#\/schema\/logo\/image\/","url":"https:\/\/fineacts.co\/wp-content\/uploads\/2026\/10\/fine-acts-logo.png","contentUrl":"https:\/\/fineacts.co\/wp-content\/uploads\/2026\/10\/fine-acts-logo.png","width":512,"height":512,"caption":"Fine Acts"},"image":{"@id":"https:\/\/fineacts.co\/#\/schema\/logo\/image\/"},"sameAs":["... (line truncated to 2000 chars)"}]}</script>
+</body>
+</html>

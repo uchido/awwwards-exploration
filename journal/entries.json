@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-14",
+    "slug": "2026-12-14-fine-acts",
+    "title": "Fine Acts Clone — WordPress + GSAP Breakdown",
+    "site_name": "Fine Acts",
+    "site_url": "https://fineacts.co/",
+    "awwwards_url": "https://www.awwwards.com/sites/fine-acts",
+    "excerpt": "A faithful, self-contained static clone of the Fine Acts website (Awwwards Site of the Day).",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "5 min",
+    "tags": [
+      "wordpress",
+      "gsap",
+      "lottie",
+      "clip-path",
+      "cursor"
+    ],
+    "stack": [
+      "WordPress",
+      "GSAP",
+      "ScrollTrigger",
+      "Lottie"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-14-fine-acts/screenshots/clone.png",
+    "content_path": "2026-12-14-fine-acts.html"
+  },
+  {
     "date": "2026-12-13",
     "slug": "2026-12-13-ethiack",
     "title": "Ethiack Clone — Nuxt 3 + WebGL Breakdown",
