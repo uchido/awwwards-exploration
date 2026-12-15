@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-15",
+    "slug": "2026-12-15-yogi-suria-one-thread",
+    "title": "One Thread Clone — WebGL + GSAP Breakdown",
+    "site_name": "One Thread",
+    "site_url": "https://ysuriadesign.co/",
+    "awwwards_url": "https://www.awwwards.com/sites/yogi-suria-one-thread",
+    "excerpt": "A faithful, self-contained static clone of the Awwwards Site of the Day — Yogi Suria — One Thread (ysuriadesign.co/).",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "6 min",
+    "tags": [
+      "webgl",
+      "gsap",
+      "cursor",
+      "parallax",
+      "page-transition"
+    ],
+    "stack": [
+      "WebGL",
+      "GSAP",
+      "ScrollTrigger",
+      "Canvas"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-15-yogi-suria-one-thread/screenshots/clone.png",
+    "content_path": "2026-12-15-yogi-suria-one-thread.html"
+  },
+  {
     "date": "2026-12-14",
     "slug": "2026-12-14-fine-acts",
     "title": "Fine Acts Clone — WordPress + GSAP Breakdown",

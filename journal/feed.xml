@@ -5,8 +5,266 @@
     <link>https://uchido.github.io/awwwards-exploration/journal/</link>
     <description>Full technical analyses and clone READMEs from a daily Awwwards Site of the Day cloning practice — stack, layout, typography, colour palettes and GSAP animation breakdowns.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 02:58:08 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 02:55:25 GMT</lastBuildDate>
     <atom:link href="https://uchido.github.io/awwwards-exploration/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>One Thread Clone — WebGL + GSAP Breakdown</title>
+      <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-15-yogi-suria-one-thread.html</link>
+      <guid>https://uchido.github.io/awwwards-exploration/journal/2026-12-15-yogi-suria-one-thread.html</guid>
+      <description>A faithful, self-contained static clone of the Awwwards Site of the Day — Yogi Suria — One Thread (ysuriadesign.co/).</description>
+      <content:encoded>
+      &lt;div class="actions"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-15-yogi-suria-one-thread/"&gt;Open the live clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://ysuriadesign.co/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/yogi-suria-one-thread" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;dl class="meta-card"&gt;
+        &lt;div&gt;&lt;dt&gt;Original site&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://ysuriadesign.co/" target="_blank" rel="noopener"&gt;ysuriadesign.co/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Awwwards&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.awwwards.com/sites/yogi-suria-one-thread" target="_blank" rel="noopener"&gt;awwwards.com/sites/yogi-suria-one-thread&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Clone&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-15-yogi-suria-one-thread/"&gt;2026-12-15-yogi-suria-one-thread/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Published&lt;/dt&gt;&lt;dd&gt;2026-12-15&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Stack&lt;/dt&gt;&lt;dd&gt;&lt;span class="tag"&gt;WebGL&lt;/span&gt; &lt;span class="tag"&gt;GSAP&lt;/span&gt; &lt;span class="tag"&gt;ScrollTrigger&lt;/span&gt; &lt;span class="tag"&gt;Canvas&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-15-yogi-suria-one-thread/analysis.md"&gt;analysis.md&lt;/a&gt; · &lt;a href="../2026-12-15-yogi-suria-one-thread/README.md"&gt;README.md&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;nav class="toc"&gt;&lt;p class="toc-title"&gt;On this page&lt;/p&gt;&lt;ul class="toc-list"&gt;&lt;li&gt;&lt;a href="#stack"&gt;Stack&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#layout-system"&gt;Layout System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography"&gt;Typography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-palette"&gt;Color Palette&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animation-techniques-gsap-scrolltrigger"&gt;Animation Techniques (GSAP + ScrollTrigger)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+
+      &lt;section class="doc" id="technical-analysis"&gt;
+        &lt;p class="doc-label"&gt;Technical analysis&lt;/p&gt;
+&lt;h2 id="technical-analysis-yogi-suria-one-thread-awwwards-site-of-the-day"&gt;Technical Analysis: Yogi Suria — "One Thread" (Awwwards Site of the Day)&lt;/h2&gt;
+&lt;h3 id="stack"&gt;Stack&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML5&lt;/strong&gt; with semantic structure and ARIA labels&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS3&lt;/strong&gt; using CSS custom properties (variables) for theming, &lt;code&gt;clamp()&lt;/code&gt; for fluid typography, and &lt;code&gt;color-mix()&lt;/code&gt; for color blending&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vanilla JavaScript&lt;/strong&gt; for core interactions, with &lt;strong&gt;GSAP 3&lt;/strong&gt; and &lt;strong&gt;ScrollTrigger&lt;/strong&gt; loaded from CDN for scroll-based animations&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WebGL 2&lt;/strong&gt; for the central 3D thread scene (&lt;code&gt;scene.js&lt;/code&gt;) — custom shader-based rendering with ribbon, dust, monoliths, panels, dune terrain, portal, cables, and post-processing FBO pipeline&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data-driven architecture&lt;/strong&gt;: chapter data, project data, origins, yaws, keys, and env configs stored in &lt;code&gt;data.js&lt;/code&gt; and consumed by &lt;code&gt;scene.js&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="layout-system"&gt;Layout System&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Fixed-positioned body&lt;/strong&gt; with &lt;code&gt;inset: 0&lt;/code&gt;; all content laid out absolutely relative to &lt;code&gt;#ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS custom properties&lt;/strong&gt; (&lt;code&gt;--gutter&lt;/code&gt;, &lt;code&gt;--ink&lt;/code&gt;, &lt;code&gt;--accent&lt;/code&gt;, etc.) defined on &lt;code&gt;:root&lt;/code&gt;, with &lt;code&gt;.light&lt;/code&gt; variant for day mode&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Grid-based layout&lt;/strong&gt; using &lt;code&gt;display: grid&lt;/code&gt; with &lt;code&gt;clamp()&lt;/code&gt;-based gutters (&lt;code&gt;--gutter: clamp(16px, 3.2vw, 48px)&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Key layout patterns&lt;/strong&gt;:&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;header.top&lt;/code&gt;: grid with 3 columns (mark/counter/actions)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;section.chapter&lt;/code&gt;: absolute positioned with &lt;code&gt;left&lt;/code&gt;/&lt;code&gt;bottom&lt;/code&gt; margins&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;section.finale&lt;/code&gt;: absolute, full-viewport flex column&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;nav.rail&lt;/code&gt;: absolute right side with vertical fill&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;footer.ft-bar&lt;/code&gt;: grid with left/right split, progressive reveal on scroll&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Media queries&lt;/strong&gt; for: reduced motion, pointer coarse (touch), max-width 720px/700px, landscape orientation under 520px height&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;pointer-events:none&lt;/code&gt; on &lt;code&gt;#ui&lt;/code&gt;; interactive elements (&lt;code&gt;a&lt;/code&gt;, &lt;code&gt;button&lt;/code&gt;) set &lt;code&gt;pointer-events:auto&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="typography"&gt;Typography&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Primary font&lt;/strong&gt;: Geist (variable font), loaded via &lt;code&gt;@font-face&lt;/code&gt; from &lt;code&gt;assets/fonts/geist-latin-var.woff&lt;/code&gt; with &lt;code&gt;font-weight: 200 500&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font stacks&lt;/strong&gt;:&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--f-display: "Geist", "Helvetica Neue", sans-serif&lt;/code&gt; (headings, titles)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--f-serif: var(--f-display)&lt;/code&gt; (serif fallback, actually sans)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--f-mono: var(--f-display)&lt;/code&gt; (monospace alias)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Size scales using &lt;code&gt;clamp()&lt;/code&gt;&lt;/strong&gt;:&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;clamp(16px, 3.2vw, 48px)&lt;/code&gt; — gutter&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;clamp(26px, 3.3vw, 52px)&lt;/code&gt; — intro title&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;clamp(34px, 5vw, 80px)&lt;/code&gt; — chapter title&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;clamp(38px, 6vw, 96px)&lt;/code&gt; — finale title&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;clamp(15px, 1.15vw, 17px)&lt;/code&gt; — modal description&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Letter-spacing&lt;/strong&gt;: tight control (&lt;code&gt;-.01em&lt;/code&gt; to &lt;code&gt;+.06em&lt;/code&gt;) for optical compensation&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Text shadow&lt;/strong&gt;: &lt;code&gt;0 0 24px #0000008c&lt;/code&gt; on chapter/intro/finale/telemetry for depth against dark background&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="color-palette"&gt;Color Palette&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Variable&lt;/th&gt;
+&lt;th&gt;Value&lt;/th&gt;
+&lt;th&gt;Usage&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--ink&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#f2eee7&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Primary text on dark background&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--ink-2&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#f2eee79e&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Secondary text, muted&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--ink-3&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#f2eee747&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Tertiary text, very muted&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--line&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#f2eee72e&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Underlines, rules, dividers&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--accent&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#ff3a26&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Accent color (highlights, pulses, links on hover)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--bg&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#000&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Page background&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;body.light&lt;/code&gt; variant swaps &lt;code&gt;--ink&lt;/code&gt; to &lt;code&gt;#141312&lt;/code&gt; with adjusted &lt;code&gt;--ink-2&lt;/code&gt;/&lt;code&gt;--ink-3&lt;/code&gt;/&lt;code&gt;--line&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Accent used sparingly for emphasis: chapter numbers, cursor ring, loader bar, pulse animations, footer rule reveal&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;color-mix()&lt;/code&gt; used for pill backgrounds and hover states (e.g., &lt;code&gt;color-mix(in srgb, var(--ink) 6%, transparent)&lt;/code&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="animation-techniques-gsap-scrolltrigger"&gt;Animation Techniques (GSAP + ScrollTrigger)&lt;/h3&gt;
+&lt;p&gt;The site relies heavily on GSAP for all animations. Key patterns:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;ScrollTrigger&lt;/strong&gt; drives scene progression: chapters fade in/out as sections enter/leave the viewport&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Chapter title reveal&lt;/strong&gt;: &lt;code&gt;ch-title .ch-char&lt;/code&gt; elements stagger in with &lt;code&gt;y: '.35em', opacity: 0, filter: 'blur(10px)'&lt;/code&gt;, delayed by &lt;code&gt;index * 28ms&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rule animation&lt;/strong&gt;: &lt;code&gt;ch-rule&lt;/code&gt; width animates from 0 to full width on chapter entry&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Chapter line&lt;/strong&gt;: &lt;code&gt;ch-line&lt;/code&gt; fades out/in and translates Y on scroll&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Stats stagger&lt;/strong&gt;: &lt;code&gt;ch-stats div&lt;/code&gt; fade/scale in with &lt;code&gt;calc(.45s + var(j) * .12s)&lt;/code&gt; delay per item&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Footer progressive reveal&lt;/strong&gt;: &lt;code&gt;.ft-bar &amp;gt; *&lt;/code&gt; fade + translate Y with &lt;code&gt;transition-delay&lt;/code&gt; sequence (80ms, 160ms)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Loader&lt;/strong&gt;: &lt;code&gt;.loader-bar i&lt;/code&gt; scales from 0; &lt;code&gt;.loader-k&lt;/code&gt; and &lt;code&gt;.loader-p&lt;/code&gt; fade in&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cursor&lt;/strong&gt;: follows pointer with &lt;code&gt;pointer-events:none&lt;/code&gt;; &lt;code&gt;.c-ring&lt;/code&gt; expands on hover (&lt;code&gt;width: 48px, height: 48px&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Work modal&lt;/strong&gt;: slides in from scaled-down position (&lt;code&gt;transform: translateY(18px) scale(.985)&lt;/code&gt;) to full state&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sound bars animation&lt;/strong&gt; on &lt;code&gt;.sound-btn.on&lt;/code&gt;: infinite keyframes animating &lt;code&gt;background-size&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Now pulse&lt;/strong&gt; on &lt;code&gt;.intro-now i&lt;/code&gt;: &lt;code&gt;2.4s ease-in-out infinite&lt;/code&gt; fade&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Footer-on class&lt;/strong&gt;: adds &lt;code&gt;opacity: 0!important&lt;/code&gt; to chapter/rail/telemetry/finale/basic elements when scrolled past&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="notable-implementation-details"&gt;Notable Implementation Details&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Data-driven chapters&lt;/strong&gt; (&lt;code&gt;data.js&lt;/code&gt;): 6 chapters with IDs, titles, lines, and stats. Each chapter has associated project data (P2P.org, Kelp DAO, etc.) with colors, cover images, and media.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WebGL 2 scene&lt;/strong&gt; (&lt;code&gt;scene.js&lt;/code&gt;): A single glowing thread runs through six chapter worlds. The camera follows the thread along a Catmull-Rom curve driven by scroll progress. Features:&lt;/li&gt;
+&lt;li&gt;Custom shaders for sky, ribbon thread (core + glow), dust particles, solid objects, lines, panels, dune terrain, portal, and radial glow&lt;/li&gt;
+&lt;li&gt;Landmarks (monoliths, glass frame, work panels) positioned via yaw/rotations around origins&lt;/li&gt;
+&lt;li&gt;FBO-based post-processing: vignette, grain, chromatic aberration, flash exposure&lt;/li&gt;
+&lt;li&gt;Fog, noise, and per-chapter environment settings (sky colors, nebula, fog density)&lt;/li&gt;
+&lt;li&gt;Cursor interaction point on the threshold dune (chapter 4)&lt;/li&gt;
+&lt;li&gt;Seasonal/finale camera positions for the final segment ( chapters 51+ )&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Chapter/environment mapping&lt;/strong&gt;: &lt;code&gt;floorsByEnv[]&lt;/code&gt;, &lt;code&gt;envA/&lt;/code&gt;/&lt;code&gt;envB&lt;/code&gt; lerp objects for smooth transitions between chapters&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Keyframe data&lt;/strong&gt; (&lt;code&gt;keys[]&lt;/code&gt;): scroll keyframes with &lt;code&gt;u&lt;/code&gt; (curve position) and &lt;code&gt;f&lt;/code&gt; (fraction), driving camera Chase logic&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Chase function&lt;/strong&gt;: calculates camera position/look/up from curve point + offset vectors, with exponential damping (&lt;code&gt;1 - Math.exp(-7 * dt)&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pointer energy system&lt;/strong&gt; (&lt;code&gt;scroll.js&lt;/code&gt;): pointer movement feeds an &lt;code&gt;energy&lt;/code&gt; value that influences scene behavior; &lt;code&gt;ndc&lt;/code&gt; (normalized device position) dampened for mild parallax on camera forward/up vectors&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mobile/coarse pointer&lt;/strong&gt; adaptations: cursor visible, link cursor styles, simplified modals&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-jump&lt;/code&gt; attributes&lt;/strong&gt; on navigation elements: allow jumping back to chapter 0 (home)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;aria-hidden&lt;/code&gt;/&lt;code&gt;role&lt;/code&gt; patterns&lt;/strong&gt;: WebGL canvas, scroll div, and decorative elements marked &lt;code&gt;aria-hidden&lt;/code&gt;; main content has proper ARIA labels&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;viewpoint-fit: cover&lt;/code&gt;&lt;/strong&gt; meta tag and &lt;code&gt;html{overflow-x:hidden}&lt;/code&gt; to prevent horizontal scrolling&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;cursor: none&lt;/code&gt;&lt;/strong&gt; on body with custom cursor overlay; &lt;code&gt;cursor: auto&lt;/code&gt; on coarse pointer devices&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Loader + enter sound/mute&lt;/strong&gt;: &lt;code&gt;.loader.done&lt;/code&gt; fades out; enter buttons toggle sound state&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-enter&lt;/code&gt; buttons&lt;/strong&gt; on loader: &lt;code&gt;sound&lt;/code&gt; or &lt;code&gt;mute&lt;/code&gt; mode for page entry&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;section class="doc" id="readme"&gt;
+        &lt;p class="doc-label"&gt;Clone README&lt;/p&gt;
+&lt;h2 id="one-thread-static-clone"&gt;One Thread — Static Clone&lt;/h2&gt;
+&lt;h3 id="what-this-is"&gt;What this is&lt;/h3&gt;
+&lt;p&gt;A faithful, self-contained static clone of the &lt;strong&gt;Awwwards Site of the Day&lt;/strong&gt; — &lt;em&gt;Yogi Suria — One Thread&lt;/em&gt; (https://ysuriadesign.co/), as featured on &lt;a href="https://www.awwwards.com/sites/yogi-suria-one-thread"&gt;Awwwards&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The original site is a single-page, scroll-driven experience combining:
+- A WebGL 3D scene running through six "chapter" worlds
+- GSAP + ScrollTrigger-powered scroll reveals and animations
+- Custom cursor, loader, footer, and modal interactions
+- A data-driven portfolio of projects (P2P.org, Kelp DAO, etc.)&lt;/p&gt;
+&lt;p&gt;This clone replicates the visual design, typography, color palette, and scroll-based interactions using only static assets, vanilla JS, and GSAP from CDN. No build step, no build server, no external APIs required.&lt;/p&gt;
+&lt;h3 id="original-site-credit"&gt;Original Site Credit&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Designer&lt;/strong&gt;: Yogi Suria (https://ysuriadesign.co/)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Featured on&lt;/strong&gt;: Awwwards (https://www.awwwards.com/sites/yogi-suria-one-thread)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Original URL&lt;/strong&gt;: https://ysuriadesign.co/&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="how-to-open"&gt;How to Open&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Ensure you are in the clone directory:
+   &lt;code&gt;bash
+   cd /home/ubuntu/awwwards-exploration/2026-12-15-yogi-suria-one-thread&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Open &lt;code&gt;index.html&lt;/code&gt; in a modern browser:
+   &lt;code&gt;bash
+   open index.html&lt;/code&gt;
+   Or double-click the file in your file manager.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The page requires a browser that supports:
+- &lt;strong&gt;WebGL 2&lt;/strong&gt; (for the central 3D thread scene — will show as a black canvas if unsupported)
+- &lt;strong&gt;ES6 modules&lt;/strong&gt; (for the imported CSS/JS)
+- &lt;strong&gt;Pointer events&lt;/strong&gt; (mouse or touch)&lt;/p&gt;
+&lt;h3 id="faithfully-reproduced"&gt;Faithfully Reproduced&lt;/h3&gt;
+&lt;p&gt;The following elements have been replicated to match the original:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML structure&lt;/strong&gt;: All sections, footer, modal, loader, cursor, and Awwwards badge replicated from &lt;code&gt;source.html&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS custom properties&lt;/strong&gt;: &lt;code&gt;--ink&lt;/code&gt;, &lt;code&gt;--ink-2&lt;/code&gt;, &lt;code&gt;--ink-3&lt;/code&gt;, &lt;code&gt;--line&lt;/code&gt;, &lt;code&gt;--accent&lt;/code&gt;, &lt;code&gt;--bg&lt;/code&gt;, &lt;code&gt;--gutter&lt;/code&gt;, &lt;code&gt;--f-display&lt;/code&gt; all preserved with original values&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Geist variable font&lt;/strong&gt;: loaded from &lt;code&gt;assets/fonts/geist-latin-var.woff&lt;/code&gt; with identical weight range (200 500)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Color palette&lt;/strong&gt;: Exact hex values (&lt;code&gt;#f2eee7&lt;/code&gt;, &lt;code&gt;#ff3a26&lt;/code&gt;, etc.) and &lt;code&gt;color-mix()&lt;/code&gt; usage&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Typography scales&lt;/strong&gt;: &lt;code&gt;clamp()&lt;/code&gt; values matching original sizes exactly&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Layout system&lt;/strong&gt;: Grid-based layout with &lt;code&gt;clamp()&lt;/code&gt; gutters, absolute positioning, and responsive media queries&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP + ScrollTrigger scroll animations&lt;/strong&gt;: Chapter title char reveals, rule/wipe animations, stats stagger, footer progressive reveal, loader, cursor hover, sound bars pulse, now pulse&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Interactive elements&lt;/strong&gt;: Sound toggle, index navigation, work modal open/close, escape to close, pointer-following cursor&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data-driven chapter system&lt;/strong&gt;: 6 chapters with titles, lines, and stats from &lt;code&gt;data.js&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Loader animation&lt;/strong&gt;: Sequenced fade/scale reveals matching original timing&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive breakpoints&lt;/strong&gt;: max-width 720px/700px, pointer coarse, reduced motion, landscape under 520px&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ARIA labels&lt;/strong&gt;: &lt;code&gt;aria-hidden&lt;/code&gt;, &lt;code&gt;role="dialog"&lt;/code&gt;, &lt;code&gt;aria-label&lt;/code&gt;, &lt;code&gt;aria-expanded&lt;/code&gt; all preserved&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards nominee badge&lt;/strong&gt;: fixed position, right side, linked to original Awwwards page&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="approximated-simplified"&gt;Approximated / Simplified&lt;/h3&gt;
+&lt;p&gt;The following elements are approximated or simplified from the original:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;WebGL 3D scene&lt;/strong&gt; (&lt;code&gt;#gl&lt;/code&gt; canvas): The original uses a custom WebGL 2 application with hundreds of shaders, geometry, and data-driven scenes. This clone includes the canvas element but does &lt;strong&gt;not&lt;/strong&gt; reproduce the full WebGL runtime. The canvas will display as a black area. The GSAP/ScrollTrigger-driven horizontal/vertical page transitions and section reveals are functional, but the WebGL content itself is not replicated.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Video/media assets&lt;/strong&gt;: Original project cover images and videos are referenced from the original domain. This clone references existing local assets where possible; some media may be placeholders.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Exact pixel-perfect positioning&lt;/strong&gt;: Some minute positioning differences may exist due to the clone being built for a different screen context; the overall visual style and composition match closely.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP 3 vs original custom animation stack&lt;/strong&gt;: The original uses a bespoke WebGL + GSAP mix; this clone uses GSAP 3 from CDN with ScrollTrigger for the non-GL scroll animations. The chapter reveal animations match the original's timing and easing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Server-side features&lt;/strong&gt;: The original may include dynamic elements (sound state persistence, analytics, etc.) that are not replicated in this static version.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="directory-structure"&gt;Directory Structure&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;/ (root)
+  index.html          — main page (required)
+  css/
+    base.css          — vars, reset, typography, core styles
+    layout.css        — section layouts (top, chapter, footer, rail, etc.)
+    components.css    — loader, cursor, modal, footer, modals
+    responsive.css    — media queries and narrow-view overrides
+  js/
+    main.js           — GSAP + ScrollTrigger animations &amp;amp; interactions
+    data.js           — chapter/project data (OT_DATA)
+    scene.js          — WebGL 2 scene (not fully cloned; canvas included)
+    scroll.js         — scroll state + pointer energy management
+  assets/
+    fonts/
+      geist-latin-var.woff   — variable font
+    media/
+      profile.jpg            — designer portrait
+      audio/
+        come-n-go.mp3
+        disrespectful.mp3
+      jumper/
+        advanced-v2-loop.mp4
+        advanced-v2.mp4
+        base-loop.mp4
+        base.mp4
+      work/
+        1-p2p/               — P2P.org project assets
+        2-redstone/          — Redstone project assets
+        3-kelp/              — Kelp DAO project assets
+    vendor/
+      gsap.min.js            — GSAP 3 from CDN backup
+      ScrollTrigger.min.js   — ScrollTrigger from CDN backup
+  analysis.md         — technical breakdown (this doc)
+  README.md           — this file
+&lt;/code&gt;&lt;/pre&gt;
+      &lt;/section&gt;
+
+      &lt;div class="actions actions-bottom"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-15-yogi-suria-one-thread/"&gt;View the clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://ysuriadesign.co/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/yogi-suria-one-thread" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+    </content:encoded>
+      <category>webgl</category>
+      <category>gsap</category>
+      <category>cursor</category>
+      <category>parallax</category>
+      <category>page-transition</category>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Fine Acts Clone — WordPress + GSAP Breakdown</title>
       <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-14-fine-acts.html</link>

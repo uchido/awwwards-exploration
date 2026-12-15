@@ -1,0 +1,51 @@
+@font-face{
+  font-family:Geist;
+  src:url(../assets/fonts/geist-latin-var.woff)format("woff");
+  font-weight:200 500;
+  font-style:normal;
+  font-display:swap
+}
+:root{
+  --ink:#f2eee7;
+  --ink-2:#f2eee79e;
+  --ink-3:#f2eee747;
+  --line:#f2eee72e;
+  --accent:#ff3a26;
+  --bg:#000;
+  --f-display:"Geist", "Helvetica Neue", sans-serif;
+  --f-serif:var(--f-display);
+  --f-mono:var(--f-display);
+  --gutter:clamp(16px, 3.2vw, 48px);
+  --ease:cubic-bezier(.2, .7, .1, 1)
+}
+body.light{
+  --ink:#141312;
+  --ink-2:#14131299;
+  --ink-3:#1413124d;
+  --line:#14131233
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--f-display);
+  -webkit-font-smoothing:antialiased;
+  cursor:none;
+  transition:color .8s var(--ease);
+  overflow-x:hidden
+}
+@media (pointer:coarse){body{cursor:auto}#cursor{display:none}}
+#gl{z-index:0;width:100vw;height:100vh;display:block;position:fixed;inset:0}
+#scroll{z-index:-1;width:1px;position:relative}
+.mono{font-family:var(--f-mono);letter-spacing:.01em;text-transform:none;font-size:12px;font-weight:400}
+.serif{font-family:var(--f-serif)}
+#ui{z-index:2;pointer-events:none;color:var(--ink);position:fixed;inset:0}
+#ui a,#ui button{pointer-events:auto;color:inherit;background:0 0;border:0}
+body.light .intro,body.light .chapter,body.light .finale{text-shadow:0 0 24px #fff9}
+html.clean #ui,html.clean #cursor{display:none}
+html.modal-open,html.modal-open body{overflow:hidden}
+html.modal-open #ui{opacity:0;transition:opacity .4s}
+html.gate,html.gate body{overflow:hidden}
+html{scrollbar-width:none}
+html::-webkit-scrollbar{width:0;height:0;display:none}
