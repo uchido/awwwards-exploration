@@ -1,5 +1,31 @@
 [
   {
+    "date": "2026-12-17",
+    "slug": "2026-12-17-no-mercy-michel",
+    "title": "No Mercy Michel Clone — WebGL + GSAP Breakdown",
+    "site_name": "No Mercy Michel",
+    "site_url": "https://no.merci-michel.com",
+    "awwwards_url": "https://www.awwwards.com/sites/no-mercy-michel",
+    "excerpt": "This is a faithful, self-contained static clone of the No Mercy Michel \"Site of the Day\" originally published on Awwwards.",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "6 min",
+    "tags": [
+      "webgl",
+      "gsap",
+      "preloader",
+      "page-transition"
+    ],
+    "stack": [
+      "WebGL",
+      "GSAP",
+      "ScrollTrigger",
+      "Preloader"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-17-no-mercy-michel/screenshots/clone.png",
+    "content_path": "2026-12-17-no-mercy-michel.html"
+  },
+  {
     "date": "2026-12-15",
     "slug": "2026-12-15-yogi-suria-one-thread",
     "title": "One Thread Clone — WebGL + GSAP Breakdown",

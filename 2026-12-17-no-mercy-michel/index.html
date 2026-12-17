@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <title>No Mercy Michel</title>
+  <meta name="title" content="No Mercy Michel">
+  <meta name="description" content="You thought we were nice people...Step into the arena and fight! Spoiler: you'll lose.">
+  <meta name="HandheldFriendly" content="true">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="application-name" content="No Mercy Michel">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-title" content="No Mercy Michel">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://no.merci-michel.com/">
+  <meta property="og:title" content="No Mercy Michel">
+  <meta property="og:description" content="You thought we were nice people...Step into the arena and fight! Spoiler: you'll lose.">
+  <link rel="preload" href="assets/fonts/Cetary.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/UnitedSansCondensedHeavy.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/UnitedSansRegularBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/UnitedSansRegularHeavy.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/preloader.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/cursors.css">
+</head>
+<body>
+
+  <!-- ============ 3D SCENE (WebGL substitute) ============ -->
+  <div class="webgl-wrapper" aria-hidden="true">
+    <div class="scene" id="scene">
+      <div class="scene__sky"></div>
+      <div class="scene__glow"></div>
+      <div class="scene__bokeh">
+        <i style="--x:8%;--y:26%;--s:90px;--d:0s"></i>
+        <i style="--x:16%;--y:52%;--s:150px;--d:-4s"></i>
+        <i style="--x:26%;--y:18%;--s:60px;--d:-8s"></i>
+        <i style="--x:34%;--y:40%;--s:44px;--d:-2s"></i>
+        <i style="--x:70%;--y:22%;--s:70px;--d:-6s"></i>
+        <i style="--x:82%;--y:38%;--s:130px;--d:-11s"></i>
+        <i style="--x:90%;--y:16%;--s:52px;--d:-3s"></i>
+        <i style="--x:60%;--y:12%;--s:38px;--d:-9s"></i>
+        <i style="--x:46%;--y:30%;--s:26px;--d:-5s"></i>
+        <i style="--x:12%;--y:12%;--s:44px;--d:-13s"></i>
+      </div>
+      <div class="scene__beam"></div>
+      <div class="scene__ring">
+        <svg class="ring-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1a86d0"/>
+              <stop offset=".35" stop-color="#0f66ad"/>
+              <stop offset="1" stop-color="#032c62"/>
+            </linearGradient>
+            <radialGradient id="floorPool" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#8fe6ff" stop-opacity=".85"/>
+              <stop offset=".55" stop-color="#3fb6ef" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#3fb6ef" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ropeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#123f74"/>
+              <stop offset=".35" stop-color="#082d5c"/>
+              <stop offset="1" stop-color="#041c40"/>
+            </linearGradient>
+            <linearGradient id="postGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#0d4f92"/>
+              <stop offset=".45" stop-color="#2f8fd6"/>
+              <stop offset="1" stop-color="#0a3c74"/>
+            </linearGradient>
+          </defs>
+          <!-- floor -->
+          <rect x="0" y="700" width="1920" height="380" fill="url(#floorGrad)"/>
+          <ellipse cx="960" cy="960" rx="620" ry="190" fill="url(#floorPool)"/>
+          <!-- ropes -->
+          <g class="ropes">
+            <path d="M-20 452 Q 960 512 1940 452" stroke="url(#ropeGrad)" stroke-width="15" fill="none"/>
+            <path d="M-20 548 Q 960 606 1940 548" stroke="url(#ropeGrad)" stroke-width="15" fill="none"/>
+            <path d="M-20 646 Q 960 700 1940 646" stroke="url(#ropeGrad)" stroke-width="15" fill="none"/>
+            <path d="M-20 447 Q 960 507 1940 447" stroke="#3f7fb8" stroke-opacity=".55" stroke-width="3" fill="none"/>
+            <path d="M-20 543 Q 960 601 1940 543" stroke="#3f7fb8" stroke-opacity=".55" stroke-width="3" fill="none"/>
+            <path d="M-20 641 Q 960 695 1940 641" stroke="#3f7fb8" stroke-opacity=".55" stroke-width="3" fill="none"/>
+          </g>
+          <!-- corner posts -->
+          <g class="post post--left">
+            <rect x="300" y="380" width="66" height="420" rx="30" fill="url(#postGrad)"/>
+            <ellipse cx="333" cy="452" rx="46" ry="26" fill="#2f8fd6"/>
+            <ellipse cx="333" cy="548" rx="46" ry="26" fill="#2a83c8"/>
+            <ellipse cx="333" cy="646" rx="46" ry="26" fill="#2477ba"/>
+          </g>
+          <g class="post post--right">
+            <rect x="1548" y="380" width="66" height="420" rx="30" fill="url(#postGrad)"/>
+            <ellipse cx="1581" cy="452" rx="46" ry="26" fill="#2f8fd6"/>
+            <ellipse cx="1581" cy="548" rx="46" ry="26" fill="#2a83c8"/>
+            <ellipse cx="1581" cy="646" rx="46" ry="26" fill="#2477ba"/>
+          </g>
+          <!-- towel over the right rope -->
+          <g class="towel">
+            <path d="M1430 560 h96 v150 q-48 18 -96 0 Z" fill="#dfe7ee"/>
+            <path d="M1430 560 h96 v26 h-96 Z" fill="#c3ced9"/>
+            <path d="M1442 640 h72" stroke="#b9c5d1" stroke-width="6" fill="none"/>
+          </g>
+          <!-- stool -->
+          <g class="stool">
+            <ellipse cx="1470" cy="806" rx="74" ry="26" fill="#7a4a2c"/>
+            <ellipse cx="1470" cy="796" rx="74" ry="26" fill="#9c6038"/>
+            <rect x="1456" y="806" width="28" height="86" rx="10" fill="#5f3720"/>
+            <rect x="1404" y="836" width="132" height="16" rx="8" fill="#6b4227"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- ============ TITLE ============ -->
+      <div class="scene__title" id="title">
+        <div class="title-stars" aria-hidden="true">
+          <svg class="gold-star" style="--i:0" viewBox="0 0 100 96"><use href="#goldStar"/></svg>
+          <svg class="gold-star" style="--i:1" viewBox="0 0 100 96"><use href="#goldStar"/></svg>
+          <svg class="gold-star gold-star--r" style="--i:2" viewBox="0 0 100 96"><use href="#goldStar"/></svg>
+          <svg class="gold-star gold-star--r" style="--i:3" viewBox="0 0 100 96"><use href="#goldStar"/></svg>
+        </div>
+        <div class="title-plaque">
+          <svg viewBox="0 0 1000 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="plaqueTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c9d3dd"/>
+                <stop offset=".5" stop-color="#9fabb9"/>
+                <stop offset="1" stop-color="#7c8a99"/>
+              </linearGradient>
+              <linearGradient id="plaqueSide" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#6b7684"/>
+                <stop offset="1" stop-color="#4a5462"/>
+              </linearGradient>
+            </defs>
+            <path d="M14 96 Q500 -34 986 96 L972 176 Q500 46 28 176 Z" fill="url(#plaqueSide)"/>
+            <path d="M14 86 Q500 -44 986 86 L974 158 Q500 28 26 158 Z" fill="url(#plaqueTop)"/>
+          </svg>
+        </div>
+        <div class="title-no"><span>N</span><span>O</span></div>
+        <div class="title-mercy" id="mercy">
+          <span>M</span><span>E</span><span>R</span><span>C</span><span>Y</span>
+        </div>
+        <div class="title-neon">Michel</div>
+      </div>
+
+      <!-- ============ ARMS ============ -->
+      <div class="scene__arms">
+        <svg class="arms-svg" viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="darkSkin" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7d4a33"/>
+              <stop offset=".45" stop-color="#5d3423"/>
+              <stop offset="1" stop-color="#3f2015"/>
+            </linearGradient>
+            <linearGradient id="lightSkin" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffe0c9"/>
+              <stop offset=".5" stop-color="#f4bfa0"/>
+              <stop offset="1" stop-color="#dd9d7e"/>
+            </linearGradient>
+            <linearGradient id="bandana" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e8514f"/>
+              <stop offset="1" stop-color="#a32225"/>
+            </linearGradient>
+            <radialGradient id="handHi" cx=".35" cy=".3" r=".8">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- LEFT / dark arm : forearm rising from lower-left -->
+          <g class="arm arm--left">
+            <path d="M40 470
+                     C 120 430, 250 415, 340 405
+                     C 420 396, 470 380, 520 350
+                     C 560 326, 600 300, 640 292
+                     C 690 282, 730 300, 742 336
+                     C 754 372, 736 412, 700 442
+                     C 660 476, 600 500, 540 516
+                     C 460 538, 380 566, 320 596
+                     C 250 630, 150 646, 60 640
+                     L -40 640 Z"
+                 fill="url(#darkSkin)"/>
+            <!-- elbow bulge -->
+            <ellipse cx="210" cy="520" rx="190" ry="130" fill="url(#darkSkin)"/>
+            <!-- bandana -->
+            <path d="M300 404 C 360 392, 430 378, 476 356 L 512 404 C 460 434, 386 456, 322 466 Z"
+                  fill="url(#bandana)"/>
+            <path d="M318 466 C 300 500, 296 534, 312 566 L 262 566 C 244 526, 252 486, 274 456 Z"
+                  fill="url(#bandana)"/>
+            <!-- chain bracelet -->
+            <g class="chain" stroke="#e9edf2" stroke-width="7" fill="none" opacity=".95">
+              <path d="M470 344 q 40 26 84 30" stroke-dasharray="14 10"/>
+              <path d="M478 372 q 42 26 86 28" stroke-dasharray="14 10" opacity=".75"/>
+            </g>
+            <!-- bandage -->
+            <rect x="556" y="392" width="96" height="52" rx="24" transform="rotate(18 604 418)" fill="#f0c98a"/>
+            <rect x="556" y="392" width="96" height="52" rx="24" transform="rotate(18 604 418)"
+                  fill="none" stroke="#d9a95f" stroke-width="3"/>
+            <!-- tattoos -->
+            <g class="tat" fill="none" stroke="#2b1610" stroke-width="5" stroke-linecap="round" opacity=".85">
+              <path d="M150 470 q 40 -34 84 -6"/>
+              <ellipse cx="152" cy="496" rx="30" ry="20"/>
+              <path d="M250 560 l 60 -34 l 60 34 l -60 34 Z"/>
+              <path d="M262 596 h 96"/>
+              <path d="M300 640 v 40 M340 640 v 40"/>
+            </g>
+            <text x="128" y="452" class="tat-text" transform="rotate(-8 128 452)">NO</text>
+            <text x="128" y="484" class="tat-text" transform="rotate(-8 128 484)">REGRETS</text>
+            <text x="286" y="556" class="tat-text" transform="rotate(-8 286 556)">R.I.P</text>
+            <!-- fist (top of left arm, gripping) -->
+            <g class="fist fist--left">
+              <path d="M604 268
+                       C 660 254, 726 268, 748 312
+                       C 770 356, 754 408, 712 436
+                       C 668 466, 604 468, 566 442
+                       C 528 416, 520 366, 540 322
+                       C 556 288, 578 276, 604 268 Z"
+                fill="url(#darkSkin)"/>
+              <path d="M566 300 q 60 -26 130 -6" stroke="#2f170f" stroke-width="6" fill="none" opacity=".55"/>
+              <path d="M556 344 q 66 -24 146 -2" stroke="#2f170f" stroke-width="6" fill="none" opacity=".45"/>
+              <ellipse cx="640" cy="330" rx="110" ry="80" fill="url(#handHi)"/>
+              <!-- purple nails -->
+              <path d="M700 262 q 34 -6 46 22 q -26 16 -50 6 Z" fill="#b06fd6"/>
+              <path d="M656 254 q 30 -14 50 8 q -22 22 -50 14 Z" fill="#c07fe4"/>
+            </g>
+          </g>
+
+          <!-- RIGHT / light arm : forearm rising from lower-right -->
+          <g class="arm arm--right">
+            <path d="M1160 470
+                     C 1080 430, 950 415, 860 405
+                     C 780 396, 730 380, 680 350
+                     C 640 326, 600 300, 560 292
+                     C 510 282, 470 300, 458 336
+                     C 446 372, 464 412, 500 442
+                     C 540 476, 600 500, 660 516
+                     C 740 538, 820 566, 880 596
+                     C 950 630, 1050 646, 1140 640
+                     L 1240 640 Z"
+                 fill="url(#lightSkin)"/>
+            <ellipse cx="990" cy="520" rx="190" ry="130" fill="url(#lightSkin)"/>
+            <!-- fist (right hand gripping) -->
+            <g class="fist fist--right">
+              <path d="M596 268
+                       C 540 254, 474 268, 452 312
+                       C 430 356, 446 408, 488 436
+                       C 532 466, 596 468, 634 442
+                       C 672 416, 680 366, 660 322
+                       C 644 288, 622 276, 596 268 Z"
+                fill="url(#lightSkin)"/>
+              <path d="M634 300 q -60 -26 -130 -6" stroke="#c98f6d" stroke-width="6" fill="none" opacity=".55"/>
+              <path d="M644 344 q -66 -24 -146 -2" stroke="#c98f6d" stroke-width="6" fill="none" opacity=".45"/>
+              <ellipse cx="560" cy="330" rx="110" ry="80" fill="url(#handHi)"/>
+            </g>
+            <!-- tattoos -->
+            <g class="tat" fill="none" stroke="#241a16" stroke-width="5" stroke-linecap="round" opacity=".8">
+              <path d="M1060 448 v 56 M1060 448 q -22 8 -22 30 M1060 448 q 22 8 22 30"/>
+              <path d="M1046 462 h 28"/>
+              <path d="M1000 540 q 26 -30 52 0 q -26 26 -52 0"/>
+              <path d="M880 486 q 26 -22 52 0 q -24 30 -52 6"/>
+            </g>
+            <text x="854" y="600" class="tat-text tat-text--big" transform="rotate(6 854 600)">I'M</text>
+            <text x="820" y="662" class="tat-text tat-text--big" transform="rotate(6 820 662)">TIRED</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="scene__vignette"></div>
+      <div class="scene__grain"></div>
+    </div>
+  </div>
+
+  <!-- ============ PRELOADER ============ -->
+  <aside id="preloader">
+    <div class="preloader-loader">
+      <svg width="294" height="61" viewBox="0 0 294 61" fill="none" xmlns="http://www.w3.org/2000/svg" class="preloader-logo">
+        <use href="assets/svg/logo-full.svg#root"></use>
+        <g class="logo-paths">
+          <path d="M293.665 52.9347H0V60.4497H293.665V52.9347Z" fill="white"/>
+          <path d="M293.665 0H0V7.51496H293.665V0Z" fill="white"/>
+          <path d="M286.088 18.7717C286.088 16.6493 287.723 15.0457 289.814 15.0457C291.905 15.0457 293.54 16.7122 293.54 18.7717C293.54 20.8312 291.874 22.4977 289.814 22.4977C287.755 22.4977 286.088 20.7683 286.088 18.7717ZM287.079 18.7717C287.079 20.4539 288.242 21.6173 289.814 21.6173C291.386 21.6173 292.55 20.391 292.55 18.7717C292.55 17.1524 291.355 15.9261 289.814 15.9261C288.273 15.9261 287.079 17.1995 287.079 18.7717ZM289.374 20.6268H288.336V16.9794H290.27C290.978 16.9794 291.559 17.3253 291.559 18.1743C291.559 18.7402 291.261 19.149 290.773 19.3534L291.591 20.6111H290.427L289.751 19.5263H289.374V20.6111V20.6268ZM289.374 18.5988H290.207C290.412 18.5988 290.569 18.4415 290.569 18.2372C290.569 18.0171 290.427 17.8598 290.191 17.8598H289.374V18.5988Z" fill="white"/>
+          <path d="M0 45.4196V14.5422C2.09098 15.91 12.9861 23.1105 14.4011 24.0539C15.8632 23.0477 27.2928 15.627 28.8807 14.5422V45.4196H21.2714V29.1162C20.1395 29.8866 15.3129 32.8894 14.3853 33.4397C13.3791 32.8423 8.64692 29.7923 7.5464 29.1162V45.4196H0Z" fill="white"/>
+          <path d="M34.9966 45.4199V15.0457H56.1265V22.5606H42.6373V26.5225H52.3376V33.9903H42.6373V37.905H56.1265V45.4199H34.9966Z" fill="white"/>
+          <path d="M61.0479 45.4199V15.0457H73.8925C79.4894 15.0457 84.4103 19.6049 84.4103 25.7521C84.4103 30.1699 81.8162 33.5343 78.2631 34.9493C79.0334 36.1284 84.3631 44.4295 85.0077 45.4199H75.6218C75.0716 44.5081 70.6538 37.449 69.9306 36.3171H68.7515V45.4199H61.0479ZM68.7515 28.9279H73.4837C75.1187 28.9279 76.628 27.4658 76.628 25.7364C76.628 23.9127 75.2131 22.4977 73.4837 22.4977H68.7515V28.9122V28.9279Z" fill="white"/>
+          <path d="M102.678 23.3312C102.081 22.6867 100.807 21.5075 99.1253 21.5075C96.3425 21.5075 94.5188 23.6457 94.5188 26.2398C94.5188 28.8338 96.5626 30.9248 99.1253 30.9248C100.635 30.9248 101.955 30.0607 102.536 29.1416L102.583 30.6264H109.678V21.6843H102.694L102.678 23.3312ZM99.2367 28.5177C97.6893 28.5177 96.6929 27.5636 96.6929 26.2555C96.6929 24.9473 97.6736 23.9774 99.1889 23.9774C100.704 23.9774 101.653 24.8525 101.653 26.1915C101.653 27.5305 100.688 28.5177 99.2367 28.5177Z" fill="white"/>
+          <path d="M111.656 45.4199V15.0457H119.533V45.4199H111.656Z" fill="white"/>
+          <path d="M137.251 34.9487H123.998V26.9307H137.251V34.9487Z" fill="white"/>
+          <path d="M141.811 45.4196V14.5422C143.902 15.91 154.797 23.1105 156.212 24.0539C157.674 23.0477 169.103 15.627 170.691 14.5422V45.4196H163.082V29.1162C161.95 29.8866 157.123 32.8894 156.212 33.4397C155.205 32.8423 150.473 29.7923 149.373 29.1162V45.4196H141.811Z" fill="white"/>
+          <path d="M177.01 45.4199V15.0457H184.887V45.4199H177.01Z" fill="white"/>
+          <path d="M204.933 23.3312C204.335 22.6867 203.062 21.5075 201.379 21.5075C198.597 21.5075 196.773 23.6457 196.773 26.2398C196.773 28.8338 198.817 30.9248 201.379 30.9248C202.889 30.9248 204.209 30.0607 204.791 29.1416L204.837 30.6264H211.933V21.6843H204.949L204.933 23.3312ZM201.491 28.5177C199.943 28.5177 198.947 27.5636 198.947 26.2555C198.947 24.9473 199.927 23.9774 201.443 23.9774C202.958 23.9774 203.907 24.8525 203.907 26.1915C203.907 27.5305 202.942 28.5177 201.491 28.5177Z" fill="white"/>
+          <path d="M221.472 34.0846V45.4199H213.674V15.0457H221.472V26.4753H231.942V15.0457H239.74V45.4199H231.942V34.0846H221.472Z" fill="white"/>
+          <path d="M245.84 45.4199V15.0457H266.986V22.5606H253.497V26.5225H263.197V33.9903H253.497V37.905H266.986V45.4199H245.84Z" fill="white"/>
+          <path d="M271.891 45.4199V15.0457H279.689V38.9583H286.386V30.3114H293.666V45.4356H271.891V45.4199Z" fill="white"/>
+        </g>
+      </svg>
+      <div class="preloader-spinner"></div>
+    </div>
+    <div class="preloader-text"></div>
+    <div class="preloader-end-text"></div>
+    <figure class="preloader-background"></figure>
+    <button class="preloader-button" type="button" aria-label="Enter the arena">
+      <span class="cta-wrapper">
+        <span class="cta-inner">
+          <svg width="23" height="21" viewBox="0 0 23 21" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-star">
+            <path d="M11.0245 0.463525C11.1741 0.00286954 11.8259 0.00287006 11.9755 0.463525L14.1942 7.2918C14.2611 7.49781 14.4531 7.63729 14.6697 7.63729H21.8494C22.3337 7.63729 22.5351 8.25709 22.1433 8.5418L16.3348 12.7619C16.1595 12.8892 16.0862 13.1149 16.1531 13.3209L18.3718 20.1492C18.5215 20.6098 17.9942 20.9929 17.6024 20.7082L11.7939 16.4881C11.6186 16.3608 11.3814 16.3608 11.2061 16.4881L5.39763 20.7082C5.00578 20.9929 4.47854 20.6098 4.62821 20.1492L6.84685 13.3209C6.91379 13.1149 6.84046 12.8892 6.66522 12.7619L0.856742 8.5418C0.464885 8.25709 0.666274 7.63729 1.15064 7.63729H8.3303C8.54692 7.63729 8.73889 7.49781 8.80583 7.2918L11.0245 0.463525Z" fill="white"/>
+          </svg>
+          <span class="text-wrapper">
+            <span class="button-text text">entre dans</span>
+            <span class="button-text-bottom text-bottom">l'arene'</span>
+          </span>
+          <svg width="23" height="21" viewBox="0 0 23 21" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-star icon-star-reverse">
+            <path d="M11.0245 0.463525C11.1741 0.00286954 11.8259 0.00287006 11.9755 0.463525L14.1942 7.2918C14.2611 7.49781 14.4531 7.63729 14.6697 7.63729H21.8494C22.3337 7.63729 22.5351 8.25709 22.1433 8.5418L16.3348 12.7619C16.1595 12.8892 16.0862 13.1149 16.1531 13.3209L18.3718 20.1492C18.5215 20.6098 17.9942 20.9929 17.6024 20.7082L11.7939 16.4881C11.6186 16.3608 11.3814 16.3608 5.39763 20.7082C5.00578 20.9929 4.47854 20.6098 4.62821 20.1492L6.84685 13.3209C6.91379 13.1149 6.84046 12.8892 6.66522 12.7619L0.856742 8.5418C0.464885 8.25709 0.666274 7.63729 1.15064 7.63729H8.3303C8.54692 7.63729 8.73889 7.49781 8.80583 7.2918L11.0245 0.463525Z" fill="white"/>
+          </svg>
+        </span>
+        <span class="reflect"></span>
+      </span>
+    </button>
+  </aside>
+
+  <!-- ============ APP ============ -->
+  <div id="app">
+    <div class="ui">
+
+      <!-- HEADER -->
+      <div class="header">
+        <aside class="banner" id="banner">
+          <button class="open-popin" type="button" aria-label="open-popin"></button>
+          <div class="banner__click">
+            <div class="click-text">
+              <span class="text-top">click</span>
+              <span class="text-bottom"><strong>here!</strong></span>
+            </div>
+          </div>
+          <div class="banner__anim">
+            <div class="container" id="bannerMarquee"></div>
+          </div>
+        </aside>
+
+        <a class="mm-link" id="mmLink" href="https://www.merci-michel.com/" target="_blank" rel="noreferrer">
+          <span class="mm-link__inner mm-link__top">
+            <svg viewBox="0 0 294 61" class="icon-merci-michel" xmlns="http://www.w3.org/2000/svg"><g fill="#fff"><path d="M293.665 52.9347H0V60.4497H293.665V52.9347Z"/><path d="M293.665 0H0V7.51496H293.665V0Z"/><path d="M286.088 18.7717C286.088 16.6493 287.723 15.0457 289.814 15.0457C291.905 15.0457 293.54 16.7122 293.54 18.7717C293.54 20.8312 291.874 22.4977 289.814 22.4977C287.755 22.4977 286.088 20.7683 286.088 18.7717ZM287.079 18.7717C287.079 20.4539 288.242 21.6173 289.814 21.6173C291.386 21.6173 292.55 20.391 292.55 18.7717C292.55 17.1524 291.355 15.9261 289.814 15.9261C288.273 15.9261 287.079 17.1995 287.079 18.7717ZM289.374 20.6268H288.336V16.9794H290.27C290.978 16.9794 291.559 17.3253 291.559 18.1743C291.559 18.7402 291.261 19.149 290.773 19.3534L291.591 20.6111H290.427L289.751 19.5263H289.374V20.6111V20.6268ZM289.374 18.5988H290.207C290.412 18.5988 290.569 18.4415 290.569 18.2372C290.569 18.0171 290.427 17.8598 290.191 17.8598H289.374V18.5988Z"/><path d="M0 45.4196V14.5422C2.09098 15.91 12.9861 23.1105 14.4011 24.0539C15.8632 23.0477 27.2928 15.627 28.8807 14.5422V45.4196H21.2714V29.1162C20.1395 29.8866 15.3129 32.8894 14.3853 33.4397C13.3791 32.8423 8.64692 29.7923 7.5464 29.1162V45.4196H0Z"/><path d="M34.9966 45.4199V15.0457H56.1265V22.5606H42.6373V26.5225H52.3376V33.9903H42.6373V37.905H56.1265V45.4199H34.9966Z"/><path d="M61.0479 45.4199V15.0457H73.8925C79.4894 15.0457 84.4103 19.6049 84.4103 25.7521C84.4103 30.1699 81.8162 33.5343 78.2631 34.9493C79.0334 36.1284 84.3631 44.4295 85.0077 45.4199H75.6218C75.0716 44.5081 70.6538 37.449 69.9306 36.3171H68.7515V45.4199H61.0479ZM68.7515 28.9279H73.4837C75.1187 28.9279 76.628 27.4658 76.628 25.7364C76.628 23.9127 75.2131 22.4977 73.4837 22.4977H68.7515V28.9122V28.9279Z"/><path d="M102.678 23.3312C102.081 22.6867 100.807 21.5075 99.1253 21.5075C96.3425 21.5075 94.5188 23.6457 94.5188 26.2398C94.5188 28.8338 96.5626 30.9248 99.1253 30.9248C100.635 30.9248 101.955 30.0607 102.536 29.1416L102.583 30.6264H109.678V21... (truncated for brevity)</g></svg>
+          </span>
+          <span class="mm-link__inner mm-link__bottom">
+            <p>by</p>
+            <svg viewBox="0 0 294 61" class="icon-merci-michel" xmlns="http://www.w3.org/2000/svg"><g fill="#000"><path d="M293.665 52.9347H0V60.4497H293.665V52.9347Z"/><path d="M293.665 0H0V7.51496H293.665V0Z"/><path d="M286.088 18.7717C286.088 16.6493 287.723 15.0457 289.814 15.0457C291.905 15.0457 293.54 16.7122 293.54 18.7717C293.54 20.8312 291.874 22.4977 289.814 22.4977C287.755 22.4977 286.088 20.7683 286.088 18.7717ZM287.079 18.7717C287.079 20.4539 288.242 21.6173 289.814 21.6173C291.386 21.6173 292.55 20.391 292.55 18.7717C292.55 17.1524 291.355 15.9261 289.814 15.9261C288.273 15.9261 287.079 17.1995 287.079 18.7717ZM289.374 20.6268H288.336V16.9794H290.27C290.978 16.9794 291.559 17.3253 291.559 18.1743C291.559 18.7402 291.261 19.149 290.773 19.3534L291.591 20.6111H290.427L289.751 19.5263H289.374V20.6111V20.6268ZM289.374 18.5988H290.207C290.412 18.5988 290.569 18.4415 290.569 18.2372C290.569 18.0171 290.427 17.8598 290.191 17.8598H289.374V18.5988Z"/><path d="M0 45.4196V14.5422C2.09098 15.91 12.9861 23.1105 14.4011 24.0539C15.8632 23.0477 27.2928 15.627 28.8807 14.5422V45.4196H21.2714V29.1162C20.1395 29.8866 15.3129 32.8894 14.3853 33.4397C13.3791 32.8423 8.64692 29.7923 7.5464 29.1162V45.4196H0Z"/><path d="M34.9966 45.4199V15.0457H56.1265V22.5606H42.6373V26.5225H52.3376V33.9903H42.6373V37.905H56.1265V45.4199H34.9966Z"/><path d="M61.0479 45.4199V15.0457H73.8925C79.4894 15.0457 84.4103 19.6049 84.4103 25.7521C84.4103 30.1699 81.8162 33.5343 78.2631 34.9493C79.0334 36.1284 84.3631 44.4295 85.0077 45.4199H75.6218C75.0716 44.5081 70.6538 37.449 69.9306 36.3171H68.7515V45.4199H61.0479ZM68.7515 28.9279H73.4837C75.1187 28.9279 76.628 27.4658 76.628 25.7364C76.628 23.9127 75.2131 22.4977 73.4837 22.4977H68.7515V28.9122V28.9279Z"/><path d="M102.678 23.3312C102.081 22.6867 100.807 21.5075 99.1253 21.5075C96.3425 21.5075 94.5188 23.6457 94.5188 26.2398C94.5188 28.8338 96.5626 30.9248 99.1253 30.9248C100.635 30.9248 101.955 30.0607 102.536 29.1416L102.583 30.6264H109.678V21... (truncated for brevity)</g></svg>
+          </span>
+        </a>
+
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="Sound">
+          <figure class="sound-btn__icon">
+            <img class="img" src="assets/sound-btn-on.png" alt="Sound Button">
+          </figure>
+        </button>
+      </div>
+
+      <!-- HOME -->
+      <section class="page page-home" id="pageHome">
+        <div class="clipped-area" id="clippedArea">
+          <button class="leaderboard-open-button" id="lbOpen" type="button">
+            <div class="open-button-banner-anim">
+              <div class="container" id="lbMarquee"></div>
+            </div>
+            <div class="leaderboard-title">
+              <span class="leaderboard-title__top">Top 10</span>
+              <h3 class="leaderboard-title__bottom">
+                <span>Winstreak</span>
+                <svg class="leaderboard-title__highlight" viewBox="0 0 127 8" xmlns="http://www.w3.org/2000/svg"><path d="M0.5 6.81564C38.0891 3.48446 115.921 -1.80622 126.534 3.68043" stroke-width="0.862212" stroke-linecap="round" fill="none"/></svg>
+              </h3>
+            </div>
+          </button>
+          <div class="background"></div>
+          <button class="leaderboard-close-button" id="lbClose" type="button" aria-label="close"></button>
+          <div class="leaderboard" id="leaderboard">
+            <div class="container">
+              <div class="leaderboard-title-wrapper">
+                <div class="leaderboard-title">
+                  <span class="leaderboard-title__top">Leaderboard</span>
+                  <h3 class="leaderboard-title__bottom">
+                    <span>Winstreaks</span>
+                    <svg class="leaderboard-title__highlight" viewBox="0 0 127 8" xmlns="http://www.w3.org/2000/svg"><path d="M0.5 6.81564C38.0891 3.48446 115.921 -1.80622 126.534 3.68043" stroke-width="0.862212" stroke-linecap="round" fill="none"/></svg>
+                  </h3>
+                </div>
+              </div>
+              <div class="players" id="players"></div>
+            </div>
+          </div>
+        </div>
+
+        <form id="homeForm" action="" novalidate>
+          <div class="input-wrapper" id="inputWrapper">
+            <input id="nickname" type="text" placeholder="Your nickname" maxlength="10" pattern="\w{1,10}" autocomplete="off" spellcheck="false">
+            <button class="cta is-circle" id="fightBtn" type="submit">
+              <span class="cta-wrapper">
+                <span class="cta-inner">
+                  <span class="text-wrapper"><span class="text">fight</span></span>
+                  <span class="reflect"></span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="error" id="formError" hidden><p>It takes a name to be a champion</p></div>
+        </form>
+      </section>
+
+      <!-- LOBBY -->
+      <section class="page page-lobby" id="pageLobby" hidden>
+        <p class="instruction instruction-left" id="instLeft"></p>
+        <div class="name-wrapper">
+          <div class="name" id="lobbyName">
+            <div class="alias-wrapper"><span class="alias" id="lobbyAlias" data-text=""></span></div>
+            <span class="nickname" id="lobbyNick"></span>
+          </div>
+        </div>
+        <p class="instruction instruction-right" id="instRight"></p>
+      </section>
+
+      <!-- GAME -->
+      <section class="page page-game" id="pageGame" hidden>
+        <div class="players">
+          <div class="player-info left-side" id="sideLeft">
+            <div class="name large">
+              <div class="alias-wrapper"><span class="alias" id="gLAlias" data-text=""></span></div>
+              <span class="nickname" id="gLNick"></span>
+            </div>
+            <div class="player-score">
+              <div class="player-score-inner">
+                <div class="dot" id="rdL1"><div class="dot-inner"></div></div>
+                <div class="dot" id="rdL2"><div class="dot-inner"></div></div>
+              </div>
+            </div>
+            <div class="cps align-left">
+              <div class="cps-container-inner">
+                <span class="cps-value" id="cpsL">0</span>
+                <span class="cps-title">cps</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="player-info right-side" id="sideRight">
+            <div class="name large right">
+              <div class="alias-wrapper"><span class="alias" id="GRAlias" data-text=""></span></div>
+              <span class="nickname" id="GRNick"></span>
+            </div>
+            <div class="player-score">
+              <div class="player-score-inner">
+                <div class="dot" id="rdR1"><div class="dot-inner"></div></div>
+                <div class="dot" id="rdR2"><div class="dot-inner"></div></div>
+              </div>
+            </div>
+            <div class="cps align-right">
+              <div class="cps-container-inner">
+                <span class="cps-value" id="cpsR">0</span>
+                <span class="cps-title">cps</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="versus" id="versus">
+          <div class="versus-inner">
+            <div class="versus-text"><p>VS</p></div>
+            <img class="icon-versus-outter" src="assets/svg/versus-outter.svg" alt="">
+          </div>
+        </div>
+
+        <div class="round-call" id="roundCall">ROUND 1</div>
+        <p class="tuto-text" id="tutoText"></p>
+
+        <div class="gauge" id="gauge">
+          <div class="gauge__track"><div class="gauge__marker" id="gaugeMarker"></div></div>
+        </div>
+
+        <div class="tap-zone" id="tapZone"></div>
+      </section>
+
+      <!-- END WIN -->
+      <section class="page page-end-win" id="pageWin" hidden>
+        <section class="wrapper">
+          <h1 id="winTitle">Victory</h1>
+          <p class="caption" id="winCaption"></p>
+        </section>
+        <div class="winstreak-secondary"><span class="winstreak-text" id="winStreak">0</span></div>
+        <div class="retry-wrapper" id="winRetry">
+          <p class="neon-wanna">Wanna play again?</p>
+          <div class="answers">
+            <button class="neon-play-again" type="button" data-retry="yes">Yes</button>
+            <button class="neon-play-again" type="button" data-retry="no">No</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- END LOSE -->
+      <section class="page page-end-lose" id="pageLose" hidden>
+        <section class="wrapper">
+          <h1 id="loseTitle">You suck</h1>
+          <p class="caption" id="loseCaption"></p>
+        </section>
+        <div class="winstreak-secondary"><span class="winstreak-text" id="loseStreak">0</span></div>
+        <div class="retry-wrapper" id="loseRetry">
+          <p class="neon-wanna">Wanna play again?</p>
+          <div class="answers">
+            <button class="neon-play-again" type="button" data-retry="yes">Yes</button>
+            <button class="neon-play-again" type="button" data-retry="no">No</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STICKER POPIN -->
+      <aside class="popin-wrapper" id="popin" hidden>
+        <div class="popin-background" id="popinBg"></div>
+        <div class="popin">
+          <button class="close" id="popinClose" type="button" aria-label="close"></button>
+          <div class="inner">
+            <div class="stickers">
+              <svg viewBox="0 0 96 96" class="sticker-icon" xmlns="http://www.w3.org/2000/svg"><path d="M95.1063 48.0141C95.1153 52.0285 89.3495 55.2433 88.3681 58.9447C87.3523 62.7779 90.7342 68.4237 88.8012 71.7819C86.8408 75.1887 80.238 75.1 77.487 77.8674C74.7361 80.6348 74.8503 87.2331 71.4523 89.2088C68.1028 91.1568 62.4419 87.8011 58.6133 88.8333C54.914 89.8313 51.7251 95.6115 47.713 95.6205C43.701 95.6295 40.4448 90.0755 36.4342 89.1042C32.6577 88.1781 26.9538 91.6607 23.6062 89.7373C20.1797 87.7665 20.2942 81.1679 17.5403 78.3981C14.7864 75.6283 8.18395 75.7447 6.25978 72.3402C4.31255 68.9118 7.72695 63.2472 6.72902 59.4496C5.74887 55.6701 0 52.4558 0.00901914 48.4444C0.0180383 44.433 5.67159 41.2254 6.64934 37.4441C7.62585 33.6636 4.12501 27.9986 6.05257 24.5805C7.98197 21.1624 14.5847 21.2776 17.3383 18.5074C20.0919 15.7372 19.9781 9.13848 23.3829 7.16572C26.7178 5.21465 32.3826 8.57845 36.2088 7.54619C39.911 6.54687 43.1014 0.770448 47.1122 0.761442C51.1241 0.752436 54.3807 6.30785 58.3912 7.27872C62.1681 8.20528 67.8716 4.72194 71.2195 6.64561C74.6456 8.61594 74.5315 15.2142 77.285 17.984C80.0385 20.7537 86.6405 20.6377 88.5644 24.0425C90.5123 27.4707 87.0975 33.1355 88.0952 36.9329C89.0759 40.7132 94.8251 43.9268 94.8161 47.9382Z" fill="#f89953"/></svg>
+            </div>
+            <h2 class="title">Free stickers</h2>
+            <p class="description">Subscribe to our newsletter and try to win Merci-Michel's stickers</p>
+            <form class="mc-field-group" id="mcForm" action="" novalidate>
+              <input class="input email" id="mcEmail" type="email" placeholder="E-mail" autocomplete="email">
+              <button class="cta-want" type="submit"><span class="cta-text">I want them</span></button>
+            </form>
+            <div class="content" id="mcDone" hidden><strong>Thanks!</strong><br>You'll hear from us if you win!</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- COOKIE CONSENT -->
+      <div class="cookie-consent" id="cookie" hidden>
+        <div class="cookie-consent__inner">
+          <p class="cookie-consent__description"><strong>COOKIES!!</strong> We use cookies to optimise site functionality and give you the best possible experience.</p>
+          <div class="cookie-consent__buttons">
+            <button class="cookie-consent__cta cookie-consent__cta--decline" type="button" data-cookie="discard"><span class="cta__text">Discard</span></button>
+            <button class="cookie-consent__cta cookie-consent__cta--accept" type="button" data-cookie="accept"><span class="cta__text">Accept</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rotate-device" id="rotate" hidden>
+        <div class="rotate-background"></div>
+        <div class="rotate-wrapper">
+          <div class="icon-wrapper"><div class="icon-rotate"></div></div>
+          <p>Rotate<br>your<br>device</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- gold star sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe98a"/>
+        <stop offset=".55" stop-color="#fdd055"/>
+        <stop offset="1" stop-color="#e8a72c"/>
+      </linearGradient>
+      <symbol id="goldStar" viewBox="0 0 100 96">
+        <path d="M50 2 L62 34 L96 37 L70 59 L78 93 L50 74 L22 93 L30 59 L4 37 L38 34 Z"
+              fill="url(#goldGrad)" stroke="#b97c15" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M50 14 L58 36 L82 38 L63 54 L69 78 L50 64 L31 78 L37 54 L18 38 L42 36 Z"
+              fill="#fff" fill-opacity=".18"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

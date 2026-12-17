@@ -1,0 +1,16 @@
+/* cursors.css — cursor variables and overrides */
+
+/* --cursor-auto: default */
+--cursor-auto: auto;
+
+/* --cursor-pointer: hand */
+--cursor-pointer: pointer;
+
+/* --cursor-pointerActive: hand active */
+--cursor-pointerActive: pointer;
+
+/* --cursor-on: used on tap-zone */
+--cursor-on: crosshair;
+
+/* --cursor-off: used on tap-zone pressed */
+--cursor-off: not-allowed;

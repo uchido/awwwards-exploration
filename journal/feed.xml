@@ -5,8 +5,295 @@
     <link>https://uchido.github.io/awwwards-exploration/journal/</link>
     <description>Full technical analyses and clone READMEs from a daily Awwwards Site of the Day cloning practice — stack, layout, typography, colour palettes and GSAP animation breakdowns.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 02:55:25 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 03:01:24 GMT</lastBuildDate>
     <atom:link href="https://uchido.github.io/awwwards-exploration/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>No Mercy Michel Clone — WebGL + GSAP Breakdown</title>
+      <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-17-no-mercy-michel.html</link>
+      <guid>https://uchido.github.io/awwwards-exploration/journal/2026-12-17-no-mercy-michel.html</guid>
+      <description>This is a faithful, self-contained static clone of the No Mercy Michel &quot;Site of the Day&quot; originally published on Awwwards.</description>
+      <content:encoded>
+      &lt;div class="actions"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-17-no-mercy-michel/"&gt;Open the live clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://no.merci-michel.com" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/no-mercy-michel" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;dl class="meta-card"&gt;
+        &lt;div&gt;&lt;dt&gt;Original site&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://no.merci-michel.com" target="_blank" rel="noopener"&gt;no.merci-michel.com&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Awwwards&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.awwwards.com/sites/no-mercy-michel" target="_blank" rel="noopener"&gt;awwwards.com/sites/no-mercy-michel&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Clone&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-17-no-mercy-michel/"&gt;2026-12-17-no-mercy-michel/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Published&lt;/dt&gt;&lt;dd&gt;2026-12-17&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Stack&lt;/dt&gt;&lt;dd&gt;&lt;span class="tag"&gt;WebGL&lt;/span&gt; &lt;span class="tag"&gt;GSAP&lt;/span&gt; &lt;span class="tag"&gt;ScrollTrigger&lt;/span&gt; &lt;span class="tag"&gt;Preloader&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-17-no-mercy-michel/analysis.md"&gt;analysis.md&lt;/a&gt; · &lt;a href="../2026-12-17-no-mercy-michel/README.md"&gt;README.md&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;nav class="toc"&gt;&lt;p class="toc-title"&gt;On this page&lt;/p&gt;&lt;ul class="toc-list"&gt;&lt;li&gt;&lt;a href="#technical-stack"&gt;Technical Stack&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#layout-system"&gt;Layout System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography"&gt;Typography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-palette"&gt;Color Palette&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animation-techniques-gsap-usage"&gt;Animation Techniques (GSAP Usage)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+
+      &lt;section class="doc" id="technical-analysis"&gt;
+        &lt;p class="doc-label"&gt;Technical analysis&lt;/p&gt;
+&lt;h2 id="analysis-no-mercy-michel-nomerci-michelcom"&gt;Analysis: No Mercy Michel (no.merci-michel.com)&lt;/h2&gt;
+&lt;h3 id="technical-stack"&gt;Technical Stack&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML5&lt;/strong&gt; with CSS custom properties (CSS variables) for theming and responsive typography&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS3&lt;/strong&gt; with &lt;code&gt;@font-face&lt;/code&gt; for custom fonts (Cetary, UnitedSansRegular, UnitedSansCondensed)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP 3&lt;/strong&gt; + &lt;strong&gt;ScrollTrigger&lt;/strong&gt; for all animations and interactions (loaded from CDN)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SVG&lt;/strong&gt; for all illustrated elements (arms, stars, UI icons) — no raster image assets for graphics&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vanilla JavaScript&lt;/strong&gt; for interaction logic (no build step, no framework)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Google Tag Manager&lt;/strong&gt; and &lt;strong&gt;Served&lt;/strong&gt; analytics scripts (from external domains)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive design&lt;/strong&gt; using CSS clamp() and vw-based fluid typography with breakpoints at 640px, 1024px, 1350px, 1920px&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="layout-system"&gt;Layout System&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Fixed positioning&lt;/strong&gt;: The entire page is laid out using &lt;code&gt;position: fixed&lt;/code&gt; with &lt;code&gt;top: 0; right: 0; bottom: 0; left: 0&lt;/code&gt;. The &lt;code&gt;.ui&lt;/code&gt; container uses &lt;code&gt;max-width: 100vw&lt;/code&gt; and internal padding/margin variables (&lt;code&gt;--margin: 20px&lt;/code&gt; base, responsive).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS variable-based typography&lt;/strong&gt;: Root &lt;code&gt;:root&lt;/code&gt; defines &lt;code&gt;--base-text&lt;/code&gt; using clamp() formulas that respond to viewport width. The &lt;code&gt;--mainSize&lt;/code&gt; variable controls the base font size which flows through &lt;code&gt;.ui&lt;/code&gt; and into component &lt;code&gt;font-size: var(--mainSize)&lt;/code&gt; declarations.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Flexbox layout&lt;/strong&gt;: All major sections (pages, header, players, leaderboard) use &lt;code&gt;display: flex&lt;/code&gt; with &lt;code&gt;flex-flow: column nowrap&lt;/code&gt; for vertical stacking.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Screen-size breakpoints&lt;/strong&gt;: &lt;/li&gt;
+&lt;li&gt;Mobile: &lt;code&gt;&amp;lt; 641px&lt;/code&gt; — simplified layout, hidden scrollbar, no marquee banner header&lt;/li&gt;
+&lt;li&gt;Tablet: &lt;code&gt;641px - 1024px&lt;/code&gt; — modified &lt;code&gt;--mainSize&lt;/code&gt; formula, show sound button&lt;/li&gt;
+&lt;li&gt;Desktop: &lt;code&gt;1025px - 1350px&lt;/code&gt; — slightly larger text scale&lt;/li&gt;
+&lt;li&gt;Large: &lt;code&gt;1350px - 1920px&lt;/code&gt; — full-size text&lt;/li&gt;
+&lt;li&gt;Extra-large: &lt;code&gt;1921px+&lt;/code&gt; — fixed 30px/80px sizes&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="typography"&gt;Typography&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Font families&lt;/strong&gt; (downloaded and self-hosted):&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cetary&lt;/strong&gt; — decorative display font, used for logo, neon title, CTA text, alias labels, popin text&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;UnitedSansRegular&lt;/strong&gt; (bold 700, heavy 900) — body text, instructions, player names, scores&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;UnitedSansCondensedHeavy&lt;/strong&gt; (900) — condensed titles: "NO", "MERCY", leaderboard titles, form labels&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font sizes&lt;/strong&gt; are primarily vw-based with pixel fallbacks via clamp():&lt;/li&gt;
+&lt;li&gt;Base text: &lt;code&gt;calc(22px * var(--h-demult, 1))&lt;/code&gt; with fluid responsive ranges&lt;/li&gt;
+&lt;li&gt;Heading sizes: &lt;code&gt;clamp(64px, 12vw, 220px)&lt;/code&gt; for end-screen titles&lt;/li&gt;
+&lt;li&gt;CTA buttons: &lt;code&gt;calc(195px * var(--h-demult, 1))&lt;/code&gt; sized with vw fallback&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Text styling&lt;/strong&gt;: &lt;code&gt;text-transform: uppercase&lt;/code&gt;, &lt;code&gt;letter-spacing&lt;/code&gt; applied extensively, &lt;code&gt;background-clip: text&lt;/code&gt; with gradient fills for neon effects, &lt;code&gt;text-shadow&lt;/code&gt; for depth and neon glow&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="color-palette"&gt;Color Palette&lt;/h3&gt;
+&lt;p&gt;Primary colors extracted from the original site's CSS and SVG:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Color&lt;/th&gt;
+&lt;th&gt;Usage&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#3ea0f1&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Page background (html)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#0b2c4a&lt;/code&gt; / &lt;code&gt;#051828&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Preloader background gradient&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#0a457f&lt;/code&gt; / &lt;code&gt;#063462&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Sky gradient colors&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#45b9ef&lt;/code&gt; / &lt;code&gt;#33a5e3&lt;/code&gt; / &lt;code&gt;#2793d6&lt;/code&gt; / &lt;code&gt;#1f7ec6&lt;/code&gt; / &lt;code&gt;#1769b3&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Cyan/blue sky gradient&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#f89953&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Orange — CTA buttons, leaderboard highlights, stickers, gauge track&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#fbb17a&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Light orange — banner background, CTA gradients&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#fbb95c&lt;/code&gt; / &lt;code&gt;#ffc079&lt;/code&gt; / &lt;code&gt;#fb9040&lt;/code&gt; / &lt;code&gt;#ffc98c&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Gold/orange gradient for titles, plaques&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#e75f1c&lt;/code&gt; / &lt;code&gt;#e3561a&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Dark orange/red gradients&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#59a7d3&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Blue — banner hover/click background&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#469dce&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Light blue — banner click color, star fill&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#7a412e&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Dark brown — CTA primary background&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#efae74&lt;/code&gt; / &lt;code&gt;#fa7d3d&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;CTA hover/gradient colors&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#db0202&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Error red for form input&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#555&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Primary text color&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#fff&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;White (on dark backgrounds)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#000&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Black (for logo link)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#00f0f0&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Cyan accent (alias text overlay)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#f89953&lt;/code&gt; / &lt;code&gt;#fbb17a&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Orange gradients (banner, CTA, stickers)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;#469dce&lt;/code&gt; / &lt;code&gt;#459ccc&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Blues (banner, stars, highlights)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="animation-techniques-gsap-usage"&gt;Animation Techniques (GSAP Usage)&lt;/h3&gt;
+&lt;p&gt;All animations are handled by GSAP 3 with the following patterns:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Timeline animations&lt;/strong&gt;: &lt;code&gt;gsap.fromTo()&lt;/code&gt;, &lt;code&gt;gsap.from()&lt;/code&gt;, &lt;code&gt;gsap.to()&lt;/code&gt; with custom easing (&lt;code&gt;cubic-bezier&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Repeat/-1&lt;/strong&gt;: Infinite repeating animations (banner marquee, star pulse, spinner, arm idle)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Stagger&lt;/strong&gt;: &lt;code&gt;gsap.fromTo()&lt;/code&gt; with &lt;code&gt;transition-delay&lt;/code&gt; patterns for sequential element animation&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ScrollTrigger&lt;/strong&gt;: Registered but the clone is static (no scrolling needed since pages are full-height fixed)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hover interactions&lt;/strong&gt;: &lt;code&gt;banner:hover .banner__click&lt;/code&gt; triggers CSS animation &lt;code&gt;shake&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Class toggles&lt;/strong&gt;: &lt;code&gt;visible&lt;/code&gt; class toggles trigger entrance animations (fade, slide, scale)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Timeline-based sequencing&lt;/strong&gt;: &lt;code&gt;transition-delay&lt;/code&gt; values (125ms, .2s, .275s, etc.) for sticker popin, text words&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS custom properties&lt;/strong&gt;: Animation variables like &lt;code&gt;--popin-width&lt;/code&gt;, &lt;code&gt;--h-demult&lt;/code&gt; drive responsive animation values&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Keyframe animations&lt;/strong&gt;: &lt;code&gt;starPulse&lt;/code&gt;, &lt;code&gt;neonFlicker&lt;/code&gt;, &lt;code&gt;bokehFloat&lt;/code&gt;, &lt;code&gt;grainShift&lt;/code&gt;, &lt;code&gt;armIdleL/R&lt;/code&gt;, &lt;code&gt;appearName&lt;/code&gt;, &lt;code&gt;reflection&lt;/code&gt;, &lt;code&gt;appearCTAPreload&lt;/code&gt;, &lt;code&gt;removeCTAPreload&lt;/code&gt;, &lt;code&gt;dot-1&lt;/code&gt;, &lt;code&gt;spinner&lt;/code&gt;, &lt;code&gt;shake&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Notable GSAP patterns:
+- &lt;code&gt;gsap.to('.preloader-spinner', { rotation: 360, duration: 1, repeat: -1, ease: 'none' })&lt;/code&gt; — continuous rotation
+- &lt;code&gt;gsap.fromTo(element, {opacity: 0, x: 0}, {opacity: 1, x: '-50%', duration: 4, ease: 'linear', repeat: -1})&lt;/code&gt; — marquee loop
+- &lt;code&gt;gsap.fromTo(button, {opacity: 0, rotation: -10, scale: 3}, {opacity: 1, rotation: 0, scale: 1, ease: 'cubic-bezier(.65, 0, .1, 1.35)' })&lt;/code&gt; — CTA entrance
+- &lt;code&gt;text-shadow&lt;/code&gt; animation with varying opacity across keyframes for neon flicker effect&lt;/p&gt;
+&lt;h3 id="notable-implementation-details"&gt;Notable Implementation Details&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Preloader-first experience&lt;/strong&gt;: The preloader must complete before any page content is visible. It includes a logo spinner, text word fading, and a CTA button that animates in after the loader disappears.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Marquee banner&lt;/strong&gt;: The orange "Loser" banner has a CSS-only keyframe animation (&lt;code&gt;animBanner&lt;/code&gt;) that shifts text left continuously. On hover, the banner shakes and the click area enlarges/color-changes.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Three.js-inspired CSS scene&lt;/strong&gt;: The WebGL substitute uses pure CSS/SVG with gradients, radial fills, and filter effects to recreate the 3D arena look (sky, glow, beam, bokeh, ring with ropes, posts, stool, towel).&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;SVG-based illustrated assets&lt;/strong&gt;: All graphics (arms, tattoos, stars, UI icons) are inline SVG with CSS styling. Gradients and filters are defined in &lt;code&gt;&amp;lt;defs&amp;gt;&lt;/code&gt; and referenced via &lt;code&gt;fill="url(#gradId)"&lt;/code&gt;. This means no image downloads are needed for the main visual elements.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Responsive font-scaling&lt;/strong&gt;: The entire typographic scale responds to viewport width via CSS custom properties and &lt;code&gt;clamp()&lt;/code&gt; functions, with a &lt;code&gt;--h-demult&lt;/code&gt; multiplier that can be adjusted externally.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Hidden scrollbar&lt;/strong&gt;: &lt;code&gt;scrollbar-width: none&lt;/code&gt; and &lt;code&gt;::-webkit-scrollbar { display: none }&lt;/code&gt; are used throughout to maintain the fixed-fullscreen aesthetic.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Touch-friendly&lt;/strong&gt;: &lt;code&gt;touch-action: manipulation&lt;/code&gt; on body, &lt;code&gt;cursor: none&lt;/code&gt; on &lt;code&gt;.webgl-wrapper&lt;/code&gt;, &lt;code&gt;-webkit-touch-callout: none&lt;/code&gt; on html.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Cookie consent bar&lt;/strong&gt;: Fixed at bottom, appears after 1s delay, with accept/decline buttons that animate in via &lt;code&gt;transform: translateY()&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Mobile rotate device hint&lt;/strong&gt;: Media query checks &lt;code&gt;orientation: portrait&lt;/code&gt; and displays a "Rotate your device" hint with spinning arrow icon.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;GSAP + ScrollTrigger loaded from CDN&lt;/strong&gt;: &lt;code&gt;&amp;lt;script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"&amp;gt;&amp;lt;/script&amp;gt;&lt;/code&gt; and &lt;code&gt;&amp;lt;script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"&amp;gt;&amp;lt;/script&amp;gt;&lt;/code&gt; at the bottom of &lt;code&gt;&amp;lt;body&amp;gt;&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+      &lt;/section&gt;
+
+      &lt;section class="doc" id="readme"&gt;
+        &lt;p class="doc-label"&gt;Clone README&lt;/p&gt;
+&lt;h2 id="no-mercy-michel-static-clone"&gt;No Mercy Michel — Static Clone&lt;/h2&gt;
+&lt;h3 id="what-this-clone-is"&gt;What This Clone Is&lt;/h3&gt;
+&lt;p&gt;This is a faithful, self-contained static clone of the &lt;strong&gt;No Mercy Michel&lt;/strong&gt; "Site of the Day" originally published on Awwwards (https://www.awwwards.com/sites/no-mercy-michel) and the live site (https://no.merci-michel.com).&lt;/p&gt;
+&lt;p&gt;The clone replicates the full interactive experience as a static HTML/CSS/JS page that works by simply opening &lt;code&gt;index.html&lt;/code&gt; in a browser — no build step, no external APIs, no node_modules required.&lt;/p&gt;
+&lt;h3 id="original-site-credit"&gt;Original Site Credit&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Original site&lt;/strong&gt;: https://no.merci-michel.com&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards page&lt;/strong&gt;: https://www.awwwards.com/sites/no-mercy-michel&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Designer/Studio&lt;/strong&gt;: Merci-Michel&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fonts used&lt;/strong&gt;: Cetary, UnitedSansCondensed, UnitedSansRegular (downloaded and self-hosted)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="structure"&gt;Structure&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;.
+├── index.html          — main rebuilt page
+├── css/
+│   ├── base.css        — fonts, variables, layout frame, WebGL scene substitute
+│   ├── reset.css       — normalized reset mirroring the original
+│   ├── preloader.css   — preloader animation and metrics
+│   ├── home.css        — header, banner, form, leaderboard
+│   ├── components.css  — name display, sticker popin, cookie consent, rotate hint
+│   ├── game.css        — lobby, versus, game screen, end screens
+│   └── cursors.css     — cursor variable overrides
+├── js/
+│   └── main.js         — GSAP + ScrollTrigger interactions, page logic
+└── assets/
+    ├── fonts/          — Cetary.woff2, UnitedSansCondensedHeavy.woff2,
+    │                   UnitedSansRegularBold.woff2, UnitedSansRegularHeavy.woff2
+    ├── svg/            — logo-full, logo, merci-michel, stars, arrows,
+    │                   versus-outter, and other SVG assets
+    ├── sound-btn-on.png
+    ├── sound-btn-off.png
+    └── images/         (empty — no raster image assets needed for core experience)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id="how-to-open"&gt;How to Open&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Open &lt;code&gt;index.html&lt;/code&gt; in any modern browser (Chrome, Firefox, Safari, Edge).&lt;/li&gt;
+&lt;li&gt;The page will show a preloader, then transition into the arena experience.&lt;/li&gt;
+&lt;li&gt;Click "Entre dans l'arene'" on the preloader button to begin.&lt;/li&gt;
+&lt;li&gt;Enter a nickname (max 10 characters) and click "Fight" to start the game.&lt;/li&gt;
+&lt;li&gt;Navigate through the lobby, versus screen, arm-wrestle game, and end screens.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="faithfully-reproduced-vs-approximated"&gt;Faithfully Reproduced vs Approximated&lt;/h3&gt;
+&lt;h4 id="faithfully-reproduced-pixel-close-match"&gt;Faithfully reproduced (pixel-close match):&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML structure&lt;/strong&gt;: All pages (preloader, home, lobby, game, end-win, end-lose), header with banner, mm-link, sound button, popin/sticker form, cookie consent, rotate device hint&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS typography&lt;/strong&gt;: All font-face rules, variable formulas, clamp() responsive sizes, gradient text fills, text-shadow effects&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS colors&lt;/strong&gt;: Full color palette extracted from the original (oranges, blues, browns, blacks, cyans)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WebGL scene substitute&lt;/strong&gt;: CSS/SVG recreation of the three.js arena (sky gradient, glow, beam, bokeh stars, ring with ropes/posts/towel/stool, title plaque, neon "Michel" text, animated arms with tattoos)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SVG assets&lt;/strong&gt;: All logo, star, arrow, versus, and sticker SVG graphics&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP animations&lt;/strong&gt;: Preloader spinner, marquee banner, CTA entrance, star pulse, neon flicker, arm idle, shake on hover&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Interactions&lt;/strong&gt;: Preloader dismiss, banner toggle, mm-link hover toggle, sound button mute, cookie consent, popin open/close, page transitions (home↔lobby↔game), leaderboard open/close, form submission&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive breakpoints&lt;/strong&gt;: Same viewport width breakpoints (641px, 1024px, 1350px, 1921px) with modified typography scale&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cursor variables&lt;/strong&gt;: &lt;code&gt;--cursor-auto&lt;/code&gt;, &lt;code&gt;--cursor-pointer&lt;/code&gt;, &lt;code&gt;--cursor-on&lt;/code&gt;, &lt;code&gt;--cursor-off&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="approximated-close-visual-match-not-exact"&gt;Approximated (close visual match, not exact):&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Exact pixel positions&lt;/strong&gt;: Some absolute positions and dimensions use &lt;code&gt;clamp()&lt;/code&gt; formulas that will differ slightly from the original at non-standard viewport widths, but match at the declared breakpoints&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WebGL three.js port&lt;/strong&gt;: The CSS scene is a close visual approximation using SVG/CSS — it does not use WebGL or three.js and cannot exactly replicate the 3D lighting/positioning, but captures the overall composition and color scheme&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP ScrollTrigger&lt;/strong&gt;: Loaded from CDN and registered, but not actively used in the static clone (the original site used ScrollTrigger with genuine three.js/WebGL scrolling)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Server-side scripts&lt;/strong&gt;: The original uses &lt;code&gt;https://u.served.page/script.js&lt;/code&gt; for analytics/consent and has a language-redirect &lt;code&gt;&amp;lt;script&amp;gt;&lt;/code&gt; — these are external services that cannot be fully replicated statically; the clone includes the HTML structure but the scripts will run with limited functionality&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Form submission&lt;/strong&gt;: The original form submissions go to external endpoints; the clone's form has &lt;code&gt;action=""&lt;/code&gt; and &lt;code&gt;novalidate&lt;/code&gt; for local-only use&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Marquee animation&lt;/strong&gt;: The CSS &lt;code&gt;animBanner&lt;/code&gt; keyframe shifts text by -50% while the original may use a slightly different transform or three.js motion, but the visual result is very similar&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="assets-downloaded"&gt;Assets Downloaded&lt;/h3&gt;
+&lt;p&gt;Fonts were downloaded using a browser User-Agent header and placed in &lt;code&gt;assets/fonts/&lt;/code&gt;:
+- Cetary.woff2
+- UnitedSansCondensedHeavy.woff2
+- UnitedSansRegularBold.woff2
+- UnitedSansRegularHeavy.woff2&lt;/p&gt;
+&lt;p&gt;SVG assets from the original site are in &lt;code&gt;assets/svg/&lt;/code&gt;.
+Sound button PNGs are in &lt;code&gt;assets/&lt;/code&gt;.&lt;/p&gt;
+      &lt;/section&gt;
+
+      &lt;div class="actions actions-bottom"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-17-no-mercy-michel/"&gt;View the clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://no.merci-michel.com" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/no-mercy-michel" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+    </content:encoded>
+      <category>webgl</category>
+      <category>gsap</category>
+      <category>preloader</category>
+      <category>page-transition</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>One Thread Clone — WebGL + GSAP Breakdown</title>
       <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-15-yogi-suria-one-thread.html</link>
