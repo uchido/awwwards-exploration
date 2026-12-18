@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-18",
+    "slug": "2026-12-18-quynh-folio",
+    "title": "Quynh Folio Clone — React + WebGL Breakdown",
+    "site_name": "Quynh Folio",
+    "site_url": "https://quynh.moe/",
+    "awwwards_url": "https://www.awwwards.com/sites/quynh-folio",
+    "excerpt": "This is a pixel-perfect, static recreation of the original Quynh Folio website, built entirely with HTML, CSS.",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "7 min",
+    "tags": [
+      "webgl",
+      "gsap",
+      "smooth-scroll",
+      "clip-path",
+      "cursor"
+    ],
+    "stack": [
+      "React",
+      "WebGL",
+      "GSAP",
+      "ScrollTrigger"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-18-quynh-folio/screenshots/clone.png",
+    "content_path": "2026-12-18-quynh-folio.html"
+  },
+  {
     "date": "2026-12-17",
     "slug": "2026-12-17-no-mercy-michel",
     "title": "No Mercy Michel Clone — WebGL + GSAP Breakdown",

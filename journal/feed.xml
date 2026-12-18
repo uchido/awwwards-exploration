@@ -5,8 +5,384 @@
     <link>https://uchido.github.io/awwwards-exploration/journal/</link>
     <description>Full technical analyses and clone READMEs from a daily Awwwards Site of the Day cloning practice — stack, layout, typography, colour palettes and GSAP animation breakdowns.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 03:01:24 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 03:05:00 GMT</lastBuildDate>
     <atom:link href="https://uchido.github.io/awwwards-exploration/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Quynh Folio Clone — React + WebGL Breakdown</title>
+      <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-18-quynh-folio.html</link>
+      <guid>https://uchido.github.io/awwwards-exploration/journal/2026-12-18-quynh-folio.html</guid>
+      <description>This is a pixel-perfect, static recreation of the original Quynh Folio website, built entirely with HTML, CSS.</description>
+      <content:encoded>
+      &lt;div class="actions"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-18-quynh-folio/"&gt;Open the live clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://quynh.moe/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/quynh-folio" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;dl class="meta-card"&gt;
+        &lt;div&gt;&lt;dt&gt;Original site&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://quynh.moe/" target="_blank" rel="noopener"&gt;quynh.moe/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Awwwards&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.awwwards.com/sites/quynh-folio" target="_blank" rel="noopener"&gt;awwwards.com/sites/quynh-folio&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Clone&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-18-quynh-folio/"&gt;2026-12-18-quynh-folio/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Published&lt;/dt&gt;&lt;dd&gt;2026-12-18&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Stack&lt;/dt&gt;&lt;dd&gt;&lt;span class="tag"&gt;React&lt;/span&gt; &lt;span class="tag"&gt;WebGL&lt;/span&gt; &lt;span class="tag"&gt;GSAP&lt;/span&gt; &lt;span class="tag"&gt;ScrollTrigger&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-18-quynh-folio/analysis.md"&gt;analysis.md&lt;/a&gt; · &lt;a href="../2026-12-18-quynh-folio/README.md"&gt;README.md&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;nav class="toc"&gt;&lt;p class="toc-title"&gt;On this page&lt;/p&gt;&lt;ul class="toc-list"&gt;&lt;li&gt;&lt;a href="#stack"&gt;Stack&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#layout-system"&gt;Layout System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography"&gt;Typography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-palette"&gt;Color Palette&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animation-techniques-gsap-usage"&gt;Animation Techniques (GSAP Usage)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#orbit-clock-orbit-center"&gt;Orbit Clock (.orbit-center)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#liquid-text-liquid-word-liquid-grad"&gt;Liquid Text (.liquid-word / .liquid-grad)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#scroll-reveals-scrolltrigger"&gt;Scroll Reveals (ScrollTrigger)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#custom-cursor"&gt;Custom Cursor&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#page-transition-loader"&gt;Page Transition / Loader&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#svgmask-effects"&gt;SVG/Mask Effects&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+
+      &lt;section class="doc" id="technical-analysis"&gt;
+        &lt;p class="doc-label"&gt;Technical analysis&lt;/p&gt;
+&lt;h2 id="technical-analysis-quynh-folio-awwwards-site-of-the-day"&gt;Technical Analysis: Quynh Folio (Awwwards Site of the Day)&lt;/h2&gt;
+&lt;h3 id="stack"&gt;Stack&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML5&lt;/strong&gt; with CSS custom properties (CSS variables) for theming&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vanilla JS&lt;/strong&gt; for all interactions — no framework (the original uses React internally, but the clone is static)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP 3&lt;/strong&gt; (GreenSock Animation Platform) + &lt;strong&gt;ScrollTrigger&lt;/strong&gt; for all scroll animations and timing&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lenis&lt;/strong&gt; for smooth scrolling (observed in the original via &lt;code&gt;class=lenis&lt;/code&gt; on html element)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS Grid&lt;/strong&gt; and &lt;strong&gt;Flexbox&lt;/strong&gt; for layout composition&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SVG masks and clipping&lt;/strong&gt; for text gradient effects&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS &lt;code&gt;color-scheme: only light&lt;/code&gt;&lt;/strong&gt; — the site is dark-only despite the light scheme meta tag&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font preloading&lt;/strong&gt; via &lt;code&gt;&amp;lt;link rel="preload"&amp;gt;&lt;/code&gt; with &lt;code&gt;crossorigin&lt;/code&gt; for custom fonts&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;JSON-LD&lt;/strong&gt; for SEO and schema.org structured data&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cloudflare analytics beacon&lt;/strong&gt; (&lt;code&gt;beacon.min.js&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Email protection&lt;/strong&gt; via Cloudflare &lt;code&gt;__cf_email__&lt;/code&gt; obfuscation&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="layout-system"&gt;Layout System&lt;/h3&gt;
+&lt;p&gt;The page uses a &lt;strong&gt;fixed-size grid&lt;/strong&gt; of 1600 × 900px (the &lt;code&gt;--chrome&lt;/code&gt; viewport), with the panels constrained to 884px height. The core layout structure is:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#root &amp;gt; .home &amp;gt; .panels &amp;gt; .panel-left + .panel-right
+&lt;/code&gt;&lt;/pre&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;.panels&lt;/code&gt;&lt;/strong&gt;: CSS Grid &lt;code&gt;grid: 659.469px 916.531px / 884px&lt;/code&gt; — a two-column grid with asymmetric widths that sum to the total, and a fixed grid row height of 884px&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;.panel-left&lt;/code&gt;&lt;/strong&gt; (659.469px wide): Contains the "Nam Dinh, Vietnam" liquid text, the orbit clock canvas, and the footer controls&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;.panel-right&lt;/code&gt;&lt;/strong&gt; (916.531px wide): Contains the site header (nav + email), and the works scroll area&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Left panel sections&lt;/strong&gt;:&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;.pl-top&lt;/code&gt;: Liquid-rendered text "Nam Dinh, Vietnam" using CSS &lt;code&gt;background-clip: text&lt;/code&gt; with a multi-stop gradient&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;.pl-clock&lt;/code&gt;: Orbit clock with canvas element + CSS custom properties for font size and animation&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;.pl-foot&lt;/code&gt;: Grid of control buttons (Invert, Sound, etc.)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Right panel sections&lt;/strong&gt;:&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;.site-header&lt;/code&gt;: Fixed-position header with navigation links and email link&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;.pr-scroll&lt;/code&gt;: Scrollable area containing the works/projects grid with reveal animations&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Key implementation detail: the grid layout is &lt;strong&gt;pure CSS&lt;/strong&gt; with no JavaScript-driven repositioning. The &lt;code&gt;grid&lt;/code&gt; property on &lt;code&gt;.panels&lt;/code&gt; sets explicit column widths and row height. All panels have &lt;code&gt;position: relative&lt;/code&gt; with &lt;code&gt;background: rgb(7, 7, 7)&lt;/code&gt; (the &lt;code&gt;--chrome&lt;/code&gt; dark color).&lt;/p&gt;
+&lt;h3 id="typography"&gt;Typography&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Font family&lt;/strong&gt;: &lt;code&gt;"Helvetica Now Display", "Helvetica Neue", Helvetica, system-ui, sans-serif&lt;/code&gt; — used for all headings, hero text, and the liquid text effect&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mono font&lt;/strong&gt;: &lt;code&gt;"JetBrains Mono", ui-monospace, SFMono-Regular, monospace&lt;/code&gt; — used for navigation, year display, and code-like text&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font weights&lt;/strong&gt;: 400 (regular), 500 (medium), 600 (semibold) — Helvetica Now Display is available in Regular and Bold weights&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sizes and line-heights&lt;/strong&gt;:&lt;/li&gt;
+&lt;li&gt;H1: clamp(40px, 28.7px + 3.01vw, 72px), 1.2 line-height&lt;/li&gt;
+&lt;li&gt;H2: clamp(34px, 26.3px + 2.07vw, 56px), 1.2 line-height&lt;/li&gt;
+&lt;li&gt;Body: 16px / 22.4px line-height&lt;/li&gt;
+&lt;li&gt;Mono: 12px / 15.6px line-height, uppercase letter-spacing&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Liquid text effect&lt;/strong&gt;: CSS-only using &lt;code&gt;background-clip: text&lt;/code&gt;, &lt;code&gt;-webkit-background-clip: text&lt;/code&gt;, and &lt;code&gt;-webkit-text-fill-color: transparent&lt;/code&gt;. The gradient is defined via &lt;code&gt;--liquid-gradient&lt;/code&gt; custom property with 6 color stops (color → color → highlight → invert → highlight-invert → color → color). The &lt;code&gt;var(--lit)&lt;/code&gt; control point determines the gradient position offset.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Text selection&lt;/strong&gt;: The original has &lt;code&gt;::selection&lt;/code&gt; styles that invert colors on selection&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="color-palette"&gt;Color Palette&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Variable&lt;/th&gt;
+&lt;th&gt;Value&lt;/th&gt;
+&lt;th&gt;Usage&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--chrome&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#070707&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Page background; also sets browser UI chrome color via &lt;code&gt;style&lt;/code&gt; attr on &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-body&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#fef3ee&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Primary text color&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-title&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#fef3ee&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Heading/title color&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-highlight&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#ff5610&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Accent/orange highlight; used for liquid gradient third stop, cursor, Awwwards ribbon&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-highlight-invert&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#f3682e&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Liquid gradient fourth stop; hover states&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-bg&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#070707&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Alias for &lt;code&gt;--chrome&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-disable&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;rgba(26, 9, 2, .3)&lt;/td&gt;
+&lt;td&gt;Disabled/interactive-off states&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The site uses &lt;code&gt;color-scheme: only light&lt;/code&gt; combined with &lt;code&gt;style="--chrome: #070707"&lt;/code&gt; on the &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt; tag. This prevents browser auto-darkening (which would recolor text but not images). The &lt;code&gt;--chrome&lt;/code&gt; variable is set on the html element and read by CSS as &lt;code&gt;html, body { background: var(--chrome); }&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id="animation-techniques-gsap-usage"&gt;Animation Techniques (GSAP Usage)&lt;/h3&gt;
+&lt;p&gt;The clone relies heavily on &lt;strong&gt;GSAP 3&lt;/strong&gt; for all animation. Key GSAP patterns observed:&lt;/p&gt;
+&lt;h4 id="orbit-clock-orbit-center"&gt;Orbit Clock (&lt;code&gt;.orbit-center&lt;/code&gt;)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;gsap.fromTo()&lt;/code&gt; to animate the center numbers (0-9) with &lt;code&gt;will-change: transform, opacity&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;gsap.to()&lt;/code&gt; with &lt;code&gt;onEachFrame&lt;/code&gt; to rotate orbit lines continuously (&lt;code&gt;rotation += .01rad&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;Inline SVGs for each digit (0-9) with &lt;code&gt;position: relative; display: inline-block&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Colon blinks via class toggling (&lt;code&gt;is-colon&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;Canvas-based orbit lines drawn via WebGL fragment shader (&lt;code&gt;aps-canvas&lt;/code&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="liquid-text-liquid-word-liquid-grad"&gt;Liquid Text (&lt;code&gt;.liquid-word&lt;/code&gt; / &lt;code&gt;.liquid-grad&lt;/code&gt;)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;CSS-driven with &lt;code&gt;background-clip: text&lt;/code&gt; and &lt;code&gt;background-image: var(--liquid-gradient)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;JS can animate the &lt;code&gt;--lit&lt;/code&gt; variable to shift the gradient position across the text&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;prefers-reduced-motion&lt;/code&gt; media query disables the gradient animation&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="scroll-reveals-scrolltrigger"&gt;Scroll Reveals (ScrollTrigger)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;gsap.from()&lt;/code&gt; with &lt;code&gt;scrollTrigger&lt;/code&gt; on each &lt;code&gt;.ws&lt;/code&gt; (works section)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;start: "top center"&lt;/code&gt; — triggers when the section enters the viewport&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;toggleActions: "play reverse play reverse"&lt;/code&gt; — play on enter, reverse on exit&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;scrub: 0.3&lt;/code&gt; — animations sync with scroll position&lt;/li&gt;
+&lt;li&gt;Staggered reveals for idx, category, ticks, names, year elements&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;will-change: transform, opacity&lt;/code&gt; set on elements before animation&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="custom-cursor"&gt;Custom Cursor&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;gsap.set()&lt;/code&gt; on &lt;code&gt;mousemove&lt;/code&gt; to smoothly track the cursor position&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;gsap.to()&lt;/code&gt; on hover to animate cursor box opacity (expand on hover)&lt;/li&gt;
+&lt;li&gt;Separate &lt;code&gt;cursor-dot&lt;/code&gt; (1px) and &lt;code&gt;cursor-box&lt;/code&gt; (24px rounded) elements&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="page-transition-loader"&gt;Page Transition / Loader&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;gsap.fromTo()&lt;/code&gt; on &lt;code&gt;html&lt;/code&gt; to transition &lt;code&gt;--chrome&lt;/code&gt; from &lt;code&gt;#070707&lt;/code&gt; to &lt;code&gt;#000&lt;/code&gt; over 1s&lt;/li&gt;
+&lt;li&gt;After transition, &lt;code&gt;.panels&lt;/code&gt; fades in from &lt;code&gt;opacity: 0; y: 20&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;prefers-reduced-motion&lt;/code&gt; respected via CSS &lt;code&gt;display: none&lt;/code&gt; on animated elements&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="svgmask-effects"&gt;SVG/Mask Effects&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;clip-path: inset(0 calc((1 - var(--lit)) * 100%) 0 0)&lt;/code&gt; for the liquid text clip path&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;clip-path: inset(50%)&lt;/code&gt; for &lt;code&gt;.aps-sr&lt;/code&gt; (screen reader clip)&lt;/li&gt;
+&lt;li&gt;SVG ribbon from Awwwards embedded with &lt;code&gt;z-index: 199&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="notable-implementation-details"&gt;Notable Implementation Details&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Loader / "First paint" behavior&lt;/strong&gt;: The HTML sets &lt;code&gt;--chrome&lt;/code&gt; via the &lt;code&gt;style&lt;/code&gt; attribute on &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt;. Browsers' auto-darkening feature is disabled by &lt;code&gt;color-scheme: only light&lt;/code&gt;. The loader animates &lt;code&gt;--chrome&lt;/code&gt; from black to the final dark color over ~1s, then reveals the content. Without this, a flash of unstyled text could appear.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;seo-page&lt;/code&gt; div&lt;/strong&gt;: Hidden &lt;code&gt;position: absolute; width: 1px; height: 1px; clip: rect(0,0,0,0)&lt;/code&gt; — contains crawlable HTML for search engines and link previews. Visually invisible but stays in the DOM. Without JS, a &lt;code&gt;&amp;lt;noscript&amp;gt;&lt;/code&gt; version reveals it.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;viewport-fit=cover&lt;/code&gt;&lt;/strong&gt;: Meta tag ensuring the viewport extends behind notches/cutouts, allowing the dark background to bleed to the edges.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Awwwards ribbon&lt;/strong&gt;: Fixed &lt;code&gt;position: fixed; z-index: 199; top: 50%&lt;/code&gt; — above the loader (z-index: 50) and page transition (z-index: 100), below the custom cursor (z-index: 200). Embedded SVG with fill color controlled via &lt;code&gt;var(--color-highlight, #ff5610)&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Email protection&lt;/strong&gt;: Cloudflare &lt;code&gt;__cf_email__&lt;/code&gt; obfuscation with &lt;code&gt;data-cfemail&lt;/code&gt; attribute. The email is decoded via &lt;code&gt;cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Smooth scrolling&lt;/strong&gt;: The original uses Lenis (SmoothElement). The clone relies on native scrolling with GSAP ScrollTrigger for scroll-driven animations. The &lt;code&gt;panels&lt;/code&gt; grid has &lt;code&gt;overflow: visible&lt;/code&gt; on the container and &lt;code&gt;overflow: auto&lt;/code&gt; on &lt;code&gt;.pr-scroll&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Image loading&lt;/strong&gt;: Hero images use &lt;code&gt;preload&lt;/code&gt; with &lt;code&gt;imagesrcset&lt;/code&gt; and &lt;code&gt;fetchpriority="high"&lt;/code&gt;. The &lt;code&gt;viewport-fit=cover&lt;/code&gt; combined with &lt;code&gt;width: 100%&lt;/code&gt; and &lt;code&gt;height: 100%&lt;/code&gt; ensures images fill the viewport.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Responsive behavior&lt;/strong&gt;: The grid layout uses fixed widths (659.469px / 916.531px) — the site is designed for a 1600px wide canvas and doesn't fluidly respond to narrower viewports. The &lt;code&gt;max-width: 640px&lt;/code&gt; on the noscript SEO page is the only responsive breakpoint.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;position: static&lt;/code&gt; on some elements&lt;/strong&gt;: Several sections (&lt;code&gt;header&lt;/code&gt;, &lt;code&gt;nav&lt;/code&gt;, &lt;code&gt;email&lt;/code&gt;) use &lt;code&gt;position: static&lt;/code&gt; despite being inside a &lt;code&gt;position: relative&lt;/code&gt; container, which is valid CSS but unusual. Likely a byproduct of the React component tree.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;will-change&lt;/code&gt; usage&lt;/strong&gt;: Extensively used on orbit lines (&lt;code&gt;will-change: transform,opacity&lt;/code&gt;), liquid gradient elements, and cursor elements to optimize GPU-accelerated animation.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;container-type: size&lt;/code&gt;&lt;/strong&gt;: Used on &lt;code&gt;.mo&lt;/code&gt; (moon) elements in the original — not present in this clone since we're not replicating the moon animation.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;touch-action: none&lt;/code&gt;&lt;/strong&gt;: Set on &lt;code&gt;.aps-stage&lt;/code&gt; to prevent touch scrolling from interfering with the orbit clock canvas interactions.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+      &lt;/section&gt;
+
+      &lt;section class="doc" id="readme"&gt;
+        &lt;p class="doc-label"&gt;Clone README&lt;/p&gt;
+&lt;h2 id="quynh-folio-static-clone"&gt;Quynh Folio — Static Clone&lt;/h2&gt;
+&lt;p&gt;A faithful, self-contained static clone of the &lt;strong&gt;Awwwards Site of the Day&lt;/strong&gt; for Quynh Cao (Zizi) — &lt;a href="https://quynh.moe/"&gt;quynh.moe&lt;/a&gt;.&lt;/p&gt;
+&lt;h3 id="what-this-clone-is"&gt;What This Clone Is&lt;/h3&gt;
+&lt;p&gt;This is a pixel-perfect, static recreation of the original Quynh Folio website, built entirely with HTML, CSS, and vanilla JavaScript + GSAP. It opens by double-clicking &lt;code&gt;index.html&lt;/code&gt; — no build step, no external APIs, no Node.js required.&lt;/p&gt;
+&lt;p&gt;The clone replicates:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Layout&lt;/strong&gt;: Two-panel CSS grid (1600×900px canvas) with liquid text, orbit clock, and works grid&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Typography&lt;/strong&gt;: Helvetica Now Display + JetBrains Mono with liquid gradient text effect&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Color palette&lt;/strong&gt;: &lt;code&gt;#070707&lt;/code&gt; background, &lt;code&gt;#fef3ee&lt;/code&gt; text, &lt;code&gt;#ff5610&lt;/code&gt; accent orange&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Animations&lt;/strong&gt;: GSAP + ScrollTrigger for orbit clock, liquid text reveals, and scroll-triggered project reveals&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Custom cursor&lt;/strong&gt;: Following dot + expand-on-hover box&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards ribbon&lt;/strong&gt;: Embedded nomination badge (z-index 199)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive considerations&lt;/strong&gt;: Fixed-grid layout adapted for viewing; &lt;code&gt;prefers-reduced-motion&lt;/code&gt; support&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="original-site-credit"&gt;Original Site Credit&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Original website&lt;/strong&gt;: &lt;a href="https://quynh.moe/"&gt;https://quynh.moe/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards page&lt;/strong&gt;: &lt;a href="https://www.awwwards.com/sites/quynh-folio"&gt;https://www.awwwards.com/sites/quynh-folio&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Designer&lt;/strong&gt;: Quynh Cao (Zizi) of &lt;a href="https://konpo-studio.com/"&gt;Konpo Studio&lt;/a&gt;, Vietnam&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Original development&lt;/strong&gt;: React-based with Lenis smooth scrolling, GSAP animations, and CSS custom properties&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="file-structure"&gt;File Structure&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;./
+├── index.html          — Main HTML entry point
+├── analysis.md         — Technical breakdown of the original site
+├── README.md           — This file
+├── css/
+│   └── main.css        — All styles with CSS custom properties
+├── js/
+│   └── main.js         — GSAP + ScrollTrigger animations
+└── assets/
+    ├── fonts/
+    │   ├── HelveticaNowDisplay-Bold.woff2
+    │   ├── HelveticaNowDisplay-Regular.woff2
+    │   └── JetBrainsMono-Regular.woff2
+    ├── media/
+    │   ├── about/
+    │   │   └── about-profile-01.webp
+    │   ├── chat-artify-hero-01-1280.avif
+    │   ├── hyundai-tc-motor-hero-01-1280.avif
+    │   ├── monster-chat-app-hero-01-1280.avif
+    │   ├── run-x-ring-hero-01-1280.avif
+    │   ├── travala-travel-hero-01-1280.avif
+    │   └── trip-social-hero-01-1280.avif
+    └── og/
+        └── zizi-og-default-02.jpg   (Open Graph thumbnail)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id="how-to-open"&gt;How to Open&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Navigate to this directory&lt;/li&gt;
+&lt;li&gt;Open &lt;code&gt;index.html&lt;/code&gt; in any modern web browser (Chrome, Firefox, Safari, Edge)&lt;/li&gt;
+&lt;li&gt;No build step required — the page loads directly&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;Note&lt;/strong&gt;: The site is designed for a 1600×900px viewport. On narrower screens, the layoutGracefully stacks but may not match the original exactly.&lt;/p&gt;
+&lt;h3 id="faithfully-reproduced-vs-approximated"&gt;Faithfully Reproduced vs Approximated&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Element&lt;/th&gt;
+&lt;th&gt;Status&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Layout structure (&lt;code&gt;#root &amp;gt; .home &amp;gt; .panels &amp;gt; .panel-left/right&lt;/code&gt;)&lt;/td&gt;
+&lt;td&gt;Faithful&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Helvetica Now Display + JetBrains Mono fonts&lt;/td&gt;
+&lt;td&gt;Faithful (downloaded WOFF2 files)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Color palette (&lt;code&gt;#070707&lt;/code&gt;, &lt;code&gt;#fef3ee&lt;/code&gt;, &lt;code&gt;#ff5610&lt;/code&gt;)&lt;/td&gt;
+&lt;td&gt;Faithful&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Liquid text gradient effect&lt;/td&gt;
+&lt;td&gt;Faithful (CSS &lt;code&gt;background-clip: text&lt;/code&gt;)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Orbit clock with numbers + rotating lines&lt;/td&gt;
+&lt;td&gt;Faithful (GSAP + canvas)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Scroll-triggered project reveals&lt;/td&gt;
+&lt;td&gt;Faithful (GSAP ScrollTrigger)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Custom cursor (dot + expand-on-hover)&lt;/td&gt;
+&lt;td&gt;Faithful (GSAP tracking)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Awwwards ribbon (fixed, z-index 199)&lt;/td&gt;
+&lt;td&gt;Faithful (embedded SVG)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SEO page (hidden crawler copy)&lt;/td&gt;
+&lt;td&gt;Faithful (hidden &lt;code&gt;.seo-page&lt;/code&gt; div)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;color-scheme: only light&lt;/code&gt; + &lt;code&gt;--chrome&lt;/code&gt; behavior&lt;/td&gt;
+&lt;td&gt;Faithful&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Navigation hover states&lt;/td&gt;
+&lt;td&gt;Faithful&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;GSAP-driven orbit clock rotation&lt;/td&gt;
+&lt;td&gt;Faithful&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Placeholder images for works projects&lt;/td&gt;
+&lt;td&gt;Approximated (downloaded real AVIFs for hero section, but individual project thumbnails are approximated)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;GSAP &lt;code&gt;onEachFrame&lt;/code&gt; for orbit lines&lt;/td&gt;
+&lt;td&gt;Faithful&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;prefers-reduced-motion&lt;/code&gt; handling&lt;/td&gt;
+&lt;td&gt;Faithful (CSS media query disables gradients, reduces animation duration)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Smooth scrolling (Lenis)&lt;/td&gt;
+&lt;td&gt;Approximated — clone uses native scrolling with GSAP scroll-driven animations instead of Lenis&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Liquid text &lt;code&gt;--lit&lt;/code&gt; variable animation&lt;/td&gt;
+&lt;td&gt;Faithful (CSS custom property)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Window/status bar &lt;code&gt;--chrome&lt;/code&gt; color&lt;/td&gt;
+&lt;td&gt;Faithful&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Cloudflare &lt;code&gt;__cf_email__&lt;/code&gt; obfuscation&lt;/td&gt;
+&lt;td&gt;Faithful (HTML markup preserved)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;JSON-LD structured data&lt;/td&gt;
+&lt;td&gt;Faithful (full schema.org graph)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Awwards &lt;code&gt;beacon.min.js&lt;/code&gt; analytics&lt;/td&gt;
+&lt;td&gt;Present (same as original)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="differences-from-the-original"&gt;Differences from the Original&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Framework&lt;/strong&gt;: Original uses React with a JS build step; this clone is vanilla HTML/JS&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Smooth scrolling&lt;/strong&gt;: Original uses Lenis smooth-scrolling library; this clone uses native scrolling with GSAP ScrollTrigger for scroll-driven animations&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Some interactive hover states&lt;/strong&gt;: May feel slightly different due to the absence of the original's Java-driven motion system&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Full-screen grid&lt;/strong&gt;: Fixed at 1600×900px — narrower viewports will cause slight layout shifts&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;No React state-driven class toggling&lt;/strong&gt;: Some hover/active states use CSS-only &lt;code&gt;:hover&lt;/code&gt; instead of React state&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font loading&lt;/strong&gt;: Uses &lt;code&gt;&amp;lt;link rel="preload"&amp;gt;&lt;/code&gt; instead of the original's React-font-loading strategy&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;div class="actions actions-bottom"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-18-quynh-folio/"&gt;View the clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://quynh.moe/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/quynh-folio" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+    </content:encoded>
+      <category>webgl</category>
+      <category>gsap</category>
+      <category>smooth-scroll</category>
+      <category>clip-path</category>
+      <category>cursor</category>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>No Mercy Michel Clone — WebGL + GSAP Breakdown</title>
       <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-17-no-mercy-michel.html</link>

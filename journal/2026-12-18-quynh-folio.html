@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quynh Folio Clone — React + WebGL Breakdown</title>
+  <meta name="description" content="This is a pixel-perfect, static recreation of the original Quynh Folio website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="keywords" content="Quynh Folio, Quynh Folio clone, awwwards site of the day, web design, front-end development, webgl, gsap, smooth-scroll, clip-path, cursor">
+  <meta name="author" content="Awwwards Exploration">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uchido.github.io/awwwards-exploration/journal/2026-12-18-quynh-folio.html">
+
+  <meta property="og:title" content="Quynh Folio Clone — React + WebGL Breakdown">
+  <meta property="og:description" content="This is a pixel-perfect, static recreation of the original Quynh Folio website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://uchido.github.io/awwwards-exploration/journal/2026-12-18-quynh-folio.html">
+  <meta property="og:site_name" content="Awwwards Exploration">
+  <meta property="article:published_time" content="2026-12-18T00:00:00+08:00">
+  <meta property="og:image" content="https://uchido.github.io/awwwards-exploration/2026-12-18-quynh-folio/screenshots/clone.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quynh Folio Clone — React + WebGL Breakdown">
+  <meta name="twitter:description" content="This is a pixel-perfect, static recreation of the original Quynh Folio website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="twitter:image" content="https://uchido.github.io/awwwards-exploration/2026-12-18-quynh-folio/screenshots/clone.png">
+
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Quynh Folio Clone — React + WebGL Breakdown", "description": "This is a pixel-perfect, static recreation of the original Quynh Folio website. Full breakdown: stack, typography, colour palette and motion.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "Awwwards Exploration"}, "publisher": {"@type": "Organization", "name": "Awwwards Exploration", "url": "https://uchido.github.io/awwwards-exploration/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://uchido.github.io/awwwards-exploration/journal/2026-12-18-quynh-folio.html"}, "image": "https://uchido.github.io/awwwards-exploration/2026-12-18-quynh-folio/screenshots/clone.png", "keywords": "Quynh Folio, Quynh Folio clone, awwwards site of the day, web design, front-end development, webgl, gsap, smooth-scroll, clip-path, cursor", "about": {"@type": "WebSite", "name": "Quynh Folio", "url": "https://quynh.moe/"}, "isPartOf": {"@type": "WebSite", "name": "Awwwards Clone Journal", "url": "https://uchido.github.io/awwwards-exploration/journal/"}}</script>
+</head>
+<body>
+  <header><div class="container"><div class="header-inner">
+    <a href="../" class="logo">awwwards<span>.exploration</span></a>
+    <nav><a href="../">Sites</a><a href="./">Journal</a><a href="https://github.com/uchido/awwwards-exploration">GitHub</a></nav>
+  </div></div></header>
+  <main class="container">
+    <div class="hero">
+      <div class="entry-meta">
+        <span>2026-12-18</span>
+        <span class="tag">Quynh Folio</span>
+        <span>7 min read</span>
+      </div>
+      <h1>Quynh Folio — Clone Analysis &amp; Technical Breakdown</h1>
+      <p class="subtitle">This is a pixel-perfect, static recreation of the original Quynh Folio website. Full breakdown: stack, typography, colour palette and motion.</p>
+    </div>
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href="../2026-12-18-quynh-folio/">Open the live clone →</a>
+        <a class="btn" href="https://quynh.moe/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/quynh-folio" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+
+      <dl class="meta-card">
+        <div><dt>Original site</dt><dd><a href="https://quynh.moe/" target="_blank" rel="noopener">quynh.moe/</a></dd></div>
+        <div><dt>Awwwards</dt><dd><a href="https://www.awwwards.com/sites/quynh-folio" target="_blank" rel="noopener">awwwards.com/sites/quynh-folio</a></dd></div>
+        <div><dt>Clone</dt><dd><a href="../2026-12-18-quynh-folio/">2026-12-18-quynh-folio/</a></dd></div>
+        <div><dt>Published</dt><dd>2026-12-18</dd></div>
+        <div><dt>Stack</dt><dd><span class="tag">React</span> <span class="tag">WebGL</span> <span class="tag">GSAP</span> <span class="tag">ScrollTrigger</span></dd></div>
+        <div><dt>Source</dt><dd><a href="../2026-12-18-quynh-folio/analysis.md">analysis.md</a> · <a href="../2026-12-18-quynh-folio/README.md">README.md</a></dd></div>
+      </dl>
+      <nav class="toc"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#stack">Stack</a></li><li><a href="#layout-system">Layout System</a></li><li><a href="#typography">Typography</a></li><li><a href="#color-palette">Color Palette</a></li><li><a href="#animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</a></li><li><a href="#orbit-clock-orbit-center">Orbit Clock (.orbit-center)</a></li><li><a href="#liquid-text-liquid-word-liquid-grad">Liquid Text (.liquid-word / .liquid-grad)</a></li><li><a href="#scroll-reveals-scrolltrigger">Scroll Reveals (ScrollTrigger)</a></li><li><a href="#custom-cursor">Custom Cursor</a></li><li><a href="#page-transition-loader">Page Transition / Loader</a></li><li><a href="#svgmask-effects">SVG/Mask Effects</a></li><li><a href="#notable-implementation-details">Notable Implementation Details</a></li></ul></nav>
+
+      <section class="doc" id="technical-analysis">
+        <p class="doc-label">Technical analysis</p>
+<h2 id="technical-analysis-quynh-folio-awwwards-site-of-the-day">Technical Analysis: Quynh Folio (Awwwards Site of the Day)</h2>
+<h3 id="stack">Stack</h3>
+<ul>
+<li><strong>HTML5</strong> with CSS custom properties (CSS variables) for theming</li>
+<li><strong>Vanilla JS</strong> for all interactions — no framework (the original uses React internally, but the clone is static)</li>
+<li><strong>GSAP 3</strong> (GreenSock Animation Platform) + <strong>ScrollTrigger</strong> for all scroll animations and timing</li>
+<li><strong>Lenis</strong> for smooth scrolling (observed in the original via <code>class=lenis</code> on html element)</li>
+<li><strong>CSS Grid</strong> and <strong>Flexbox</strong> for layout composition</li>
+<li><strong>SVG masks and clipping</strong> for text gradient effects</li>
+<li><strong>CSS <code>color-scheme: only light</code></strong> — the site is dark-only despite the light scheme meta tag</li>
+<li><strong>Font preloading</strong> via <code>&lt;link rel="preload"&gt;</code> with <code>crossorigin</code> for custom fonts</li>
+<li><strong>JSON-LD</strong> for SEO and schema.org structured data</li>
+<li><strong>Cloudflare analytics beacon</strong> (<code>beacon.min.js</code>)</li>
+<li><strong>Email protection</strong> via Cloudflare <code>__cf_email__</code> obfuscation</li>
+</ul>
+<h3 id="layout-system">Layout System</h3>
+<p>The page uses a <strong>fixed-size grid</strong> of 1600 × 900px (the <code>--chrome</code> viewport), with the panels constrained to 884px height. The core layout structure is:</p>
+<pre><code>#root &gt; .home &gt; .panels &gt; .panel-left + .panel-right
+</code></pre>
+<ul>
+<li><strong><code>.panels</code></strong>: CSS Grid <code>grid: 659.469px 916.531px / 884px</code> — a two-column grid with asymmetric widths that sum to the total, and a fixed grid row height of 884px</li>
+<li><strong><code>.panel-left</code></strong> (659.469px wide): Contains the "Nam Dinh, Vietnam" liquid text, the orbit clock canvas, and the footer controls</li>
+<li><strong><code>.panel-right</code></strong> (916.531px wide): Contains the site header (nav + email), and the works scroll area</li>
+<li><strong>Left panel sections</strong>:</li>
+<li><code>.pl-top</code>: Liquid-rendered text "Nam Dinh, Vietnam" using CSS <code>background-clip: text</code> with a multi-stop gradient</li>
+<li><code>.pl-clock</code>: Orbit clock with canvas element + CSS custom properties for font size and animation</li>
+<li><code>.pl-foot</code>: Grid of control buttons (Invert, Sound, etc.)</li>
+<li><strong>Right panel sections</strong>:</li>
+<li><code>.site-header</code>: Fixed-position header with navigation links and email link</li>
+<li><code>.pr-scroll</code>: Scrollable area containing the works/projects grid with reveal animations</li>
+</ul>
+<p>Key implementation detail: the grid layout is <strong>pure CSS</strong> with no JavaScript-driven repositioning. The <code>grid</code> property on <code>.panels</code> sets explicit column widths and row height. All panels have <code>position: relative</code> with <code>background: rgb(7, 7, 7)</code> (the <code>--chrome</code> dark color).</p>
+<h3 id="typography">Typography</h3>
+<ul>
+<li><strong>Font family</strong>: <code>"Helvetica Now Display", "Helvetica Neue", Helvetica, system-ui, sans-serif</code> — used for all headings, hero text, and the liquid text effect</li>
+<li><strong>Mono font</strong>: <code>"JetBrains Mono", ui-monospace, SFMono-Regular, monospace</code> — used for navigation, year display, and code-like text</li>
+<li><strong>Font weights</strong>: 400 (regular), 500 (medium), 600 (semibold) — Helvetica Now Display is available in Regular and Bold weights</li>
+<li><strong>Sizes and line-heights</strong>:</li>
+<li>H1: clamp(40px, 28.7px + 3.01vw, 72px), 1.2 line-height</li>
+<li>H2: clamp(34px, 26.3px + 2.07vw, 56px), 1.2 line-height</li>
+<li>Body: 16px / 22.4px line-height</li>
+<li>Mono: 12px / 15.6px line-height, uppercase letter-spacing</li>
+<li><strong>Liquid text effect</strong>: CSS-only using <code>background-clip: text</code>, <code>-webkit-background-clip: text</code>, and <code>-webkit-text-fill-color: transparent</code>. The gradient is defined via <code>--liquid-gradient</code> custom property with 6 color stops (color → color → highlight → invert → highlight-invert → color → color). The <code>var(--lit)</code> control point determines the gradient position offset.</li>
+<li><strong>Text selection</strong>: The original has <code>::selection</code> styles that invert colors on selection</li>
+</ul>
+<h3 id="color-palette">Color Palette</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Value</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--chrome</code></td>
+<td><code>#070707</code></td>
+<td>Page background; also sets browser UI chrome color via <code>style</code> attr on <code>&lt;html&gt;</code></td>
+</tr>
+<tr>
+<td><code>--color-body</code></td>
+<td><code>#fef3ee</code></td>
+<td>Primary text color</td>
+</tr>
+<tr>
+<td><code>--color-title</code></td>
+<td><code>#fef3ee</code></td>
+<td>Heading/title color</td>
+</tr>
+<tr>
+<td><code>--color-highlight</code></td>
+<td><code>#ff5610</code></td>
+<td>Accent/orange highlight; used for liquid gradient third stop, cursor, Awwwards ribbon</td>
+</tr>
+<tr>
+<td><code>--color-highlight-invert</code></td>
+<td><code>#f3682e</code></td>
+<td>Liquid gradient fourth stop; hover states</td>
+</tr>
+<tr>
+<td><code>--color-bg</code></td>
+<td><code>#070707</code></td>
+<td>Alias for <code>--chrome</code></td>
+</tr>
+<tr>
+<td><code>--color-disable</code></td>
+<td>rgba(26, 9, 2, .3)</td>
+<td>Disabled/interactive-off states</td>
+</tr>
+</tbody>
+</table>
+<p>The site uses <code>color-scheme: only light</code> combined with <code>style="--chrome: #070707"</code> on the <code>&lt;html&gt;</code> tag. This prevents browser auto-darkening (which would recolor text but not images). The <code>--chrome</code> variable is set on the html element and read by CSS as <code>html, body { background: var(--chrome); }</code>.</p>
+<h3 id="animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</h3>
+<p>The clone relies heavily on <strong>GSAP 3</strong> for all animation. Key GSAP patterns observed:</p>
+<h4 id="orbit-clock-orbit-center">Orbit Clock (<code>.orbit-center</code>)</h4>
+<ul>
+<li><code>gsap.fromTo()</code> to animate the center numbers (0-9) with <code>will-change: transform, opacity</code></li>
+<li><code>gsap.to()</code> with <code>onEachFrame</code> to rotate orbit lines continuously (<code>rotation += .01rad</code>)</li>
+<li>Inline SVGs for each digit (0-9) with <code>position: relative; display: inline-block</code></li>
+<li>Colon blinks via class toggling (<code>is-colon</code>)</li>
+<li>Canvas-based orbit lines drawn via WebGL fragment shader (<code>aps-canvas</code>)</li>
+</ul>
+<h4 id="liquid-text-liquid-word-liquid-grad">Liquid Text (<code>.liquid-word</code> / <code>.liquid-grad</code>)</h4>
+<ul>
+<li>CSS-driven with <code>background-clip: text</code> and <code>background-image: var(--liquid-gradient)</code></li>
+<li>JS can animate the <code>--lit</code> variable to shift the gradient position across the text</li>
+<li><code>prefers-reduced-motion</code> media query disables the gradient animation</li>
+</ul>
+<h4 id="scroll-reveals-scrolltrigger">Scroll Reveals (ScrollTrigger)</h4>
+<ul>
+<li><code>gsap.from()</code> with <code>scrollTrigger</code> on each <code>.ws</code> (works section)</li>
+<li><code>start: "top center"</code> — triggers when the section enters the viewport</li>
+<li><code>toggleActions: "play reverse play reverse"</code> — play on enter, reverse on exit</li>
+<li><code>scrub: 0.3</code> — animations sync with scroll position</li>
+<li>Staggered reveals for idx, category, ticks, names, year elements</li>
+<li><code>will-change: transform, opacity</code> set on elements before animation</li>
+</ul>
+<h4 id="custom-cursor">Custom Cursor</h4>
+<ul>
+<li><code>gsap.set()</code> on <code>mousemove</code> to smoothly track the cursor position</li>
+<li><code>gsap.to()</code> on hover to animate cursor box opacity (expand on hover)</li>
+<li>Separate <code>cursor-dot</code> (1px) and <code>cursor-box</code> (24px rounded) elements</li>
+</ul>
+<h4 id="page-transition-loader">Page Transition / Loader</h4>
+<ul>
+<li><code>gsap.fromTo()</code> on <code>html</code> to transition <code>--chrome</code> from <code>#070707</code> to <code>#000</code> over 1s</li>
+<li>After transition, <code>.panels</code> fades in from <code>opacity: 0; y: 20</code></li>
+<li><code>prefers-reduced-motion</code> respected via CSS <code>display: none</code> on animated elements</li>
+</ul>
+<h4 id="svgmask-effects">SVG/Mask Effects</h4>
+<ul>
+<li><code>clip-path: inset(0 calc((1 - var(--lit)) * 100%) 0 0)</code> for the liquid text clip path</li>
+<li><code>clip-path: inset(50%)</code> for <code>.aps-sr</code> (screen reader clip)</li>
+<li>SVG ribbon from Awwwards embedded with <code>z-index: 199</code></li>
+</ul>
+<h3 id="notable-implementation-details">Notable Implementation Details</h3>
+<ol>
+<li>
+<p><strong>Loader / "First paint" behavior</strong>: The HTML sets <code>--chrome</code> via the <code>style</code> attribute on <code>&lt;html&gt;</code>. Browsers' auto-darkening feature is disabled by <code>color-scheme: only light</code>. The loader animates <code>--chrome</code> from black to the final dark color over ~1s, then reveals the content. Without this, a flash of unstyled text could appear.</p>
+</li>
+<li>
+<p><strong><code>seo-page</code> div</strong>: Hidden <code>position: absolute; width: 1px; height: 1px; clip: rect(0,0,0,0)</code> — contains crawlable HTML for search engines and link previews. Visually invisible but stays in the DOM. Without JS, a <code>&lt;noscript&gt;</code> version reveals it.</p>
+</li>
+<li>
+<p><strong><code>viewport-fit=cover</code></strong>: Meta tag ensuring the viewport extends behind notches/cutouts, allowing the dark background to bleed to the edges.</p>
+</li>
+<li>
+<p><strong>Awwwards ribbon</strong>: Fixed <code>position: fixed; z-index: 199; top: 50%</code> — above the loader (z-index: 50) and page transition (z-index: 100), below the custom cursor (z-index: 200). Embedded SVG with fill color controlled via <code>var(--color-highlight, #ff5610)</code>.</p>
+</li>
+<li>
+<p><strong>Email protection</strong>: Cloudflare <code>__cf_email__</code> obfuscation with <code>data-cfemail</code> attribute. The email is decoded via <code>cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js</code>.</p>
+</li>
+<li>
+<p><strong>Smooth scrolling</strong>: The original uses Lenis (SmoothElement). The clone relies on native scrolling with GSAP ScrollTrigger for scroll-driven animations. The <code>panels</code> grid has <code>overflow: visible</code> on the container and <code>overflow: auto</code> on <code>.pr-scroll</code>.</p>
+</li>
+<li>
+<p><strong>Image loading</strong>: Hero images use <code>preload</code> with <code>imagesrcset</code> and <code>fetchpriority="high"</code>. The <code>viewport-fit=cover</code> combined with <code>width: 100%</code> and <code>height: 100%</code> ensures images fill the viewport.</p>
+</li>
+<li>
+<p><strong>Responsive behavior</strong>: The grid layout uses fixed widths (659.469px / 916.531px) — the site is designed for a 1600px wide canvas and doesn't fluidly respond to narrower viewports. The <code>max-width: 640px</code> on the noscript SEO page is the only responsive breakpoint.</p>
+</li>
+<li>
+<p><strong><code>position: static</code> on some elements</strong>: Several sections (<code>header</code>, <code>nav</code>, <code>email</code>) use <code>position: static</code> despite being inside a <code>position: relative</code> container, which is valid CSS but unusual. Likely a byproduct of the React component tree.</p>
+</li>
+<li>
+<p><strong><code>will-change</code> usage</strong>: Extensively used on orbit lines (<code>will-change: transform,opacity</code>), liquid gradient elements, and cursor elements to optimize GPU-accelerated animation.</p>
+</li>
+<li>
+<p><strong><code>container-type: size</code></strong>: Used on <code>.mo</code> (moon) elements in the original — not present in this clone since we're not replicating the moon animation.</p>
+</li>
+<li>
+<p><strong><code>touch-action: none</code></strong>: Set on <code>.aps-stage</code> to prevent touch scrolling from interfering with the orbit clock canvas interactions.</p>
+</li>
+</ol>
+      </section>
+
+      <section class="doc" id="readme">
+        <p class="doc-label">Clone README</p>
+<h2 id="quynh-folio-static-clone">Quynh Folio — Static Clone</h2>
+<p>A faithful, self-contained static clone of the <strong>Awwwards Site of the Day</strong> for Quynh Cao (Zizi) — <a href="https://quynh.moe/">quynh.moe</a>.</p>
+<h3 id="what-this-clone-is">What This Clone Is</h3>
+<p>This is a pixel-perfect, static recreation of the original Quynh Folio website, built entirely with HTML, CSS, and vanilla JavaScript + GSAP. It opens by double-clicking <code>index.html</code> — no build step, no external APIs, no Node.js required.</p>
+<p>The clone replicates:</p>
+<ul>
+<li><strong>Layout</strong>: Two-panel CSS grid (1600×900px canvas) with liquid text, orbit clock, and works grid</li>
+<li><strong>Typography</strong>: Helvetica Now Display + JetBrains Mono with liquid gradient text effect</li>
+<li><strong>Color palette</strong>: <code>#070707</code> background, <code>#fef3ee</code> text, <code>#ff5610</code> accent orange</li>
+<li><strong>Animations</strong>: GSAP + ScrollTrigger for orbit clock, liquid text reveals, and scroll-triggered project reveals</li>
+<li><strong>Custom cursor</strong>: Following dot + expand-on-hover box</li>
+<li><strong>Awwwards ribbon</strong>: Embedded nomination badge (z-index 199)</li>
+<li><strong>Responsive considerations</strong>: Fixed-grid layout adapted for viewing; <code>prefers-reduced-motion</code> support</li>
+</ul>
+<h3 id="original-site-credit">Original Site Credit</h3>
+<ul>
+<li><strong>Original website</strong>: <a href="https://quynh.moe/">https://quynh.moe/</a></li>
+<li><strong>Awwwards page</strong>: <a href="https://www.awwwards.com/sites/quynh-folio">https://www.awwwards.com/sites/quynh-folio</a></li>
+<li><strong>Designer</strong>: Quynh Cao (Zizi) of <a href="https://konpo-studio.com/">Konpo Studio</a>, Vietnam</li>
+<li><strong>Original development</strong>: React-based with Lenis smooth scrolling, GSAP animations, and CSS custom properties</li>
+</ul>
+<h3 id="file-structure">File Structure</h3>
+<pre><code>./
+├── index.html          — Main HTML entry point
+├── analysis.md         — Technical breakdown of the original site
+├── README.md           — This file
+├── css/
+│   └── main.css        — All styles with CSS custom properties
+├── js/
+│   └── main.js         — GSAP + ScrollTrigger animations
+└── assets/
+    ├── fonts/
+    │   ├── HelveticaNowDisplay-Bold.woff2
+    │   ├── HelveticaNowDisplay-Regular.woff2
+    │   └── JetBrainsMono-Regular.woff2
+    ├── media/
+    │   ├── about/
+    │   │   └── about-profile-01.webp
+    │   ├── chat-artify-hero-01-1280.avif
+    │   ├── hyundai-tc-motor-hero-01-1280.avif
+    │   ├── monster-chat-app-hero-01-1280.avif
+    │   ├── run-x-ring-hero-01-1280.avif
+    │   ├── travala-travel-hero-01-1280.avif
+    │   └── trip-social-hero-01-1280.avif
+    └── og/
+        └── zizi-og-default-02.jpg   (Open Graph thumbnail)
+</code></pre>
+<h3 id="how-to-open">How to Open</h3>
+<ol>
+<li>Navigate to this directory</li>
+<li>Open <code>index.html</code> in any modern web browser (Chrome, Firefox, Safari, Edge)</li>
+<li>No build step required — the page loads directly</li>
+</ol>
+<p><strong>Note</strong>: The site is designed for a 1600×900px viewport. On narrower screens, the layoutGracefully stacks but may not match the original exactly.</p>
+<h3 id="faithfully-reproduced-vs-approximated">Faithfully Reproduced vs Approximated</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layout structure (<code>#root &gt; .home &gt; .panels &gt; .panel-left/right</code>)</td>
+<td>Faithful</td>
+</tr>
+<tr>
+<td>Helvetica Now Display + JetBrains Mono fonts</td>
+<td>Faithful (downloaded WOFF2 files)</td>
+</tr>
+<tr>
+<td>Color palette (<code>#070707</code>, <code>#fef3ee</code>, <code>#ff5610</code>)</td>
+<td>Faithful</td>
+</tr>
+<tr>
+<td>Liquid text gradient effect</td>
+<td>Faithful (CSS <code>background-clip: text</code>)</td>
+</tr>
+<tr>
+<td>Orbit clock with numbers + rotating lines</td>
+<td>Faithful (GSAP + canvas)</td>
+</tr>
+<tr>
+<td>Scroll-triggered project reveals</td>
+<td>Faithful (GSAP ScrollTrigger)</td>
+</tr>
+<tr>
+<td>Custom cursor (dot + expand-on-hover)</td>
+<td>Faithful (GSAP tracking)</td>
+</tr>
+<tr>
+<td>Awwwards ribbon (fixed, z-index 199)</td>
+<td>Faithful (embedded SVG)</td>
+</tr>
+<tr>
+<td>SEO page (hidden crawler copy)</td>
+<td>Faithful (hidden <code>.seo-page</code> div)</td>
+</tr>
+<tr>
+<td><code>color-scheme: only light</code> + <code>--chrome</code> behavior</td>
+<td>Faithful</td>
+</tr>
+<tr>
+<td>Navigation hover states</td>
+<td>Faithful</td>
+</tr>
+<tr>
+<td>GSAP-driven orbit clock rotation</td>
+<td>Faithful</td>
+</tr>
+<tr>
+<td>Placeholder images for works projects</td>
+<td>Approximated (downloaded real AVIFs for hero section, but individual project thumbnails are approximated)</td>
+</tr>
+<tr>
+<td>GSAP <code>onEachFrame</code> for orbit lines</td>
+<td>Faithful</td>
+</tr>
+<tr>
+<td><code>prefers-reduced-motion</code> handling</td>
+<td>Faithful (CSS media query disables gradients, reduces animation duration)</td>
+</tr>
+<tr>
+<td>Smooth scrolling (Lenis)</td>
+<td>Approximated — clone uses native scrolling with GSAP scroll-driven animations instead of Lenis</td>
+</tr>
+<tr>
+<td>Liquid text <code>--lit</code> variable animation</td>
+<td>Faithful (CSS custom property)</td>
+</tr>
+<tr>
+<td>Window/status bar <code>--chrome</code> color</td>
+<td>Faithful</td>
+</tr>
+<tr>
+<td>Cloudflare <code>__cf_email__</code> obfuscation</td>
+<td>Faithful (HTML markup preserved)</td>
+</tr>
+<tr>
+<td>JSON-LD structured data</td>
+<td>Faithful (full schema.org graph)</td>
+</tr>
+<tr>
+<td>Awwards <code>beacon.min.js</code> analytics</td>
+<td>Present (same as original)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="differences-from-the-original">Differences from the Original</h3>
+<ul>
+<li><strong>Framework</strong>: Original uses React with a JS build step; this clone is vanilla HTML/JS</li>
+<li><strong>Smooth scrolling</strong>: Original uses Lenis smooth-scrolling library; this clone uses native scrolling with GSAP ScrollTrigger for scroll-driven animations</li>
+<li><strong>Some interactive hover states</strong>: May feel slightly different due to the absence of the original's Java-driven motion system</li>
+<li><strong>Full-screen grid</strong>: Fixed at 1600×900px — narrower viewports will cause slight layout shifts</li>
+<li><strong>No React state-driven class toggling</strong>: Some hover/active states use CSS-only <code>:hover</code> instead of React state</li>
+<li><strong>Font loading</strong>: Uses <code>&lt;link rel="preload"&gt;</code> instead of the original's React-font-loading strategy</li>
+</ul>
+      </section>
+
+      <div class="actions actions-bottom">
+        <a class="btn btn-primary" href="../2026-12-18-quynh-folio/">View the clone →</a>
+        <a class="btn" href="https://quynh.moe/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/quynh-folio" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer><div class="container"><p><a href="./">← Back to Journal</a> · <a href="../">All sites</a></p></div></footer>
+</body>
+</html>

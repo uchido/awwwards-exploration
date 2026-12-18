@@ -1,0 +1,31 @@
+import { createRequire } from 'node:module';
+const require = createRequire('/home/ubuntu/.npm-global/lib/node_modules/agent-browser/package.json');
+const { chromium } = require('playwright-core');
+const EXE = '/home/ubuntu/.cache/ms-playwright/chromium-1217/chrome-linux/chrome';
+const OUT = new URL('.', import.meta.url).pathname;
+const browser = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox','--disable-dev-shm-usage'] });
+const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+await page.goto('https://quynh.moe/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await page.waitForFunction(() => !document.querySelector('.ls-root'), null, { timeout: 60000 }).catch(()=>{});
+const t0 = Date.now();
+const snap = async (name) => {
+  await page.screenshot({ path: `${OUT}st-${name}.png` });
+  const s = await page.evaluate(() => {
+    const g = (sel) => { const el = document.querySelector(sel); if (!el) return null; const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return { rect: [r.x,r.y,r.width,r.height].map(Math.round), op: cs.opacity, vis: cs.visibility, tr: cs.transform }; };
+    return { hero: g('.ws-hero'), heroIn: g('.ws-hero .ws-in'), thumb1: g('.ws-thumb[data-k="1"]'), thumbM1: g('.ws-thumb[data-k="-1"]'), info: g('.ws-info'), idx: g('.ws-idx .ws-slot-in'), t: performance.now()|0 };
+  });
+  console.log(name, JSON.stringify(s));
+};
+await snap('a-0');
+await page.waitForTimeout(800); await snap('b-800');
+await page.waitForTimeout(1500); await snap('c-2300');
+await page.waitForTimeout(3000); await snap('d-5300');
+await page.mouse.move(1100, 500);
+await page.waitForTimeout(600); await snap('e-hover');
+await page.mouse.wheel(0, 300);
+await page.waitForTimeout(300); await snap('f-trans300');
+await page.waitForTimeout(1500); await snap('g-trans1800');
+await page.waitForTimeout(4000); await snap('h-5800');
+await page.waitForTimeout(6000); await snap('i-11800');
+console.log('elapsed', Date.now()-t0);
+await browser.close();

@@ -1,0 +1,422 @@
+/* ======================
+   Core Variables
+   ====================== */
+:root {
+  --chrome: #070707;
+  --color-bg: #070707;
+  --color-body: #fef3ee;
+  --color-title: #fef3ee;
+  --color-highlight: #ff5610;
+  --color-highlight-invert: #f3682e;
+  --font-primary: "Helvetica Now Display", "Helvetica Neue", Helvetica, system-ui, sans-serif;
+  --font-body: "Helvetica Now Display", "Helvetica Neue", Helvetica, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --text-h1: clamp(40px, 28.7px + 3.01vw, 72px);
+  --text-h2: clamp(34px, 26.3px + 2.07vw, 56px);
+  --text-h3: clamp(28px, 23.8px + 1.13vw, 40px);
+  --text-14: 14px;
+  --text-12: 12px;
+  --lh-body: 1.4;
+  --lh-title: 1.2;
+  --lh-h1: 1.2;
+  --lh-h2: 1.2;
+  --lh-h3: 1.2;
+}
+
+/* ======================
+   Base / Reset
+   ====================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--chrome); color: var(--color-body); font-family: var(--font-body); line-height: var(--lh-body); }
+body { margin: 0; -webkit-text-size-adjust: 100; resize: none; }
+a { color: inherit; text-decoration: none; }
+img, picture, video { max-width: 100%; display: block; }
+svg { max-width: 100%; height: auto; }
+
+/* ======================
+   SEO page (hidden with JS)
+   ====================== */
+.seo-page {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ======================
+   Custom cursor
+   ====================== */
+.cursor {
+  position: fixed; width: 8px; height: 8px; background: var(--color-highlight);
+  border-radius: 50%; pointer-events: none; z-index: 200;
+  -webkit-transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+  transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+}
+.cursor-dot { position: fixed; width: 1px; height: 1px; background: var(--color-body); border-radius: 50%; pointer-events: none; z-index: 200; }
+.cursor-box { position: fixed; width: 24px; height: 24px; border: 2px solid var(--color-highlight); border-radius: 8px; pointer-events: none; z-index: 200; opacity: 0; }
+.cursor-label { position: fixed; pointer-events: none; z-index: 201; font-family: var(--font-mono); font-size: 12px; color: var(--color-body); white-space: nowrap; }
+
+/* ======================
+   Loader / Orbital clock
+   ====================== */
+.orbit-clock {
+  position: relative;
+  display: inline-block;
+  width: 595px;
+  height: 768px;
+}
+.orbit-sec {
+  position: absolute;
+  left: 0; top: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-body);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.orbit-center {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-primary);
+  font-weight: var(--weight-semibold);
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  color: var(--color-title);
+  white-space: nowrap;
+}
+.orbit-ch {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: .14em;
+  margin-bottom: -.14em;
+}
+.orbit-ch-in {
+  display: inline-block;
+  will-change: transform;
+}
+.orbit-ch-in.is-old {
+  position: absolute;
+  left: 0; top: 0;
+}
+.orbit-ch:last-child { margin-right: calc(-1 * var(--orbit-ls)); }
+.orbit-ch.is-colon { top: -.11em; }
+.orbit-lines {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+/* ======================
+   Liquid text effect
+   ====================== */
+.liquid {
+  --liquid-color: var(--color-title);
+  color: var(--color-title);
+  --liquid-gradient: linear-gradient( 95deg, var(--liquid-color) 0%, var(--liquid-color) 40%, var(--color-highlight) 47%, var(--color-highlight-invert) 52%, var(--liquid-color) 57%, var(--liquid-color) 64%, var(--liquid-color) 100% );
+}
+.liquid--body { --liquid-color: var(--color-body); color: var(--color-body); }
+.liquid-unit { display: inline; }
+.liquid-word {
+  --lit: 0;
+  position: relative;
+  display: inline-block;
+}
+.liquid-base { color: transparent; }
+.liquid-grad {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  color: transparent;
+  background-image: var(--liquid-gradient);
+  background-size: 320% 100%;
+  background-position: calc((1 - var(--lit)) * 100%) 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  clip-path: inset(0 calc((1 - var(--lit)) * 100%) 0 0);
+  will-change: clip-path, background-position;
+}
+.liquid-word.is-solid .liquid-grad { visibility: hidden; opacity: 0; }
+.liquid-word.is-solid .liquid-base { color: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  .liquid-base { color: currentColor; }
+  .liquid-grad { display: none; }
+}
+
+/* ======================
+   Home hover text effect
+   ====================== */
+.home-hover-text {
+  display: inline-grid; overflow: hidden; height: 1.15em; line-height: 1.15;
+}
+.home-hover-text__label { grid-area: 1 / 1; display: inline-flex; }
+.home-hover-text__mask { display: inline-block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.home-hover-text__char { display: inline-block; will-change: transform; }
+
+/* ======================
+   Orbit canvas wrapper
+   ====================== */
+.aps-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; touch-action: none; }
+.aps-canvas { position: absolute; left: 0; top: 0; display: block; }
+.aps-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ======================
+   Panel structure
+   ====================== */
+.home {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.panels {
+  display: grid;
+  grid-template-columns: 659.469px 916.531px;
+  grid-template-rows: 884px;
+  gap: 8px;
+  position: relative;
+  background: rgb(7, 7, 7);
+  padding: 8px;
+}
+.panel {
+  position: relative;
+  background: rgb(7, 7, 7);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.panel-left {
+  background: rgb(7, 7, 7);
+}
+.panel-right {
+  background: rgb(7, 7, 7);
+}
+
+/* ======================
+   Left panel contents
+   ====================== */
+.pl-top {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pl-top .liquid-word {
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22.4px;
+  letter-spacing: normal;
+}
+.pl-top .liquid-base { --lit: 0; }
+.pl-top .liquid-grad { background-size: 320% 100%; }
+
+.pl-clock {
+  padding: 0 32px 8px;
+  position: relative;
+}
+.pl-clock .orbit-clock {
+  margin: 0 auto;
+}
+.pl-foot {
+  padding: 0 32px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+/* ======================
+   Right panel / header
+   ====================== */
+.site-header {
+  padding: 32px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  position: relative;
+}
+.site-header-nav {
+  display: flex;
+  gap: 24px;
+}
+.site-header-nav a {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: uppercase;
+  text-transform: uppercase;
+  color: var(--color-body);
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+.site-header-nav a:hover { opacity: 0.6; }
+.site-header-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16.8px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  color: var(--color-body);
+}
+.site-header-email:hover { opacity: 0.6; }
+
+/* ======================
+   Works / projects scroll area
+   ====================== */
+.pr-scroll {
+  padding: 80px 32px 32px;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0);
+}
+.pr-scroll-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 160px;
+}
+.ws {
+  position: relative;
+  background: rgba(0, 0, 0, 0);
+  overflow: hidden;
+}
+.ws-stage {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+}
+.ws-hero {
+  position: absolute;
+  inset: 0;
+  background: rgb(0, 0, 0);
+  overflow: hidden;
+  visibility: hidden;
+}
+.ws-hero .ws-in {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  visibility: hidden;
+  transform: matrix(1, 0, 0, 1, 0, 0);
+}
+.ws-info {
+  position: relative;
+  background: rgba(0, 0, 0, 0);
+  overflow: visible;
+  flex: 1 1 auto;
+}
+.ws-idx {
+  position: absolute;
+  top: 442px;
+  right: 707px;
+  width: 14px;
+  height: 15px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15.6px;
+  letter-spacing: uppercase;
+  text-transform: uppercase;
+  color: color(srgb 0.996078 0.952941 0.933333 / 0.6);
+  padding: 0;
+  margin: -7.8px 0 0;
+  overflow: hidden;
+}
+.ws-idx .ws-slot-in {
+  position: relative;
+}
+.ws-cats {
+  position: absolute;
+  top: 450px;
+  left: 1083px;
+  width: auto;
+  overflow: visible;
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22.4px;
+  letter-spacing: normal;
+}
+.ws-ticks {
+  position: absolute;
+  top: 450px;
+  left: 1115px;
+  width: 36px;
+  height: 0;
+  overflow: visible;
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22.4px;
+  letter-spacing: normal;
+}
+.ws-names {
+  position: absolute;
+  top: 450px;
+  left: 1183px;
+  width: auto;
+  overflow: visible;
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22.4px;
+  letter-spacing: normal;
+}
+.ws-yr {
+  position: absolute;
+  top: 442px;
+  right: 1531px;
+  width: 28px;
+  height: 15px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15.6px;
+  letter-spacing: uppercase;
+  text-transform: uppercase;
+  color: color(srgb 0.996078 0.952941 0.933333 / 0.6);
+  padding: 0;
+  margin: -7.8px 0 0;
+  overflow: hidden;
+}
+.ws-slides {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+}
+.ws-slide {
+  position: absolute;
+  inset: 0;
+  background: rgb(0, 0, 0);
+  overflow: hidden;
+  transform: matrix(1, 0, 0, 1, 0, 0);
+}
+
+/* ======================
+   Mobile nav ( simplified )
+   ====================== */
+.mobile-nav { display: none; }
+.site-header-arrow {
+  display: inline-grid; width: 14px; height: 14px; overflow: hidden;
+}
+.site-header-arrow svg { width: 14px; height: 14px; transition: transform 0.42s cubic-bezier(.22,1,.36,1); will-change: transform; }
+.site-header-arrow-current { transform: translate(0); }
+.site-header-arrow-next { transform: translate(-110%, 110%); }
+
+/* ======================
+   Scrollbar
+   ====================== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--chrome); }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
