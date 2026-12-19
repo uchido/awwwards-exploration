@@ -5,8 +5,372 @@
     <link>https://uchido.github.io/awwwards-exploration/journal/</link>
     <description>Full technical analyses and clone READMEs from a daily Awwwards Site of the Day cloning practice — stack, layout, typography, colour palettes and GSAP animation breakdowns.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 03:05:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 02:53:38 GMT</lastBuildDate>
     <atom:link href="https://uchido.github.io/awwwards-exploration/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>booleanSequence Clone — GSAP + ScrollTrigger Breakdown</title>
+      <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-19-booleansequence.html</link>
+      <guid>https://uchido.github.io/awwwards-exploration/journal/2026-12-19-booleansequence.html</guid>
+      <description>A faithful, self-contained static clone of the booleanSequence Awwwards Site of the Day.</description>
+      <content:encoded>
+      &lt;div class="actions"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-19-booleansequence/"&gt;Open the live clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://booleansequence.niceunderground.xyz/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/booleansequence" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;dl class="meta-card"&gt;
+        &lt;div&gt;&lt;dt&gt;Original site&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://booleansequence.niceunderground.xyz/" target="_blank" rel="noopener"&gt;booleansequence.niceunderground.xyz/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Awwwards&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.awwwards.com/sites/booleansequence" target="_blank" rel="noopener"&gt;awwwards.com/sites/booleansequence&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Clone&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-19-booleansequence/"&gt;2026-12-19-booleansequence/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Published&lt;/dt&gt;&lt;dd&gt;2026-12-19&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Stack&lt;/dt&gt;&lt;dd&gt;&lt;span class="tag"&gt;GSAP&lt;/span&gt; &lt;span class="tag"&gt;ScrollTrigger&lt;/span&gt; &lt;span class="tag"&gt;Smooth scroll&lt;/span&gt; &lt;span class="tag"&gt;Canvas&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-19-booleansequence/analysis.md"&gt;analysis.md&lt;/a&gt; · &lt;a href="../2026-12-19-booleansequence/README.md"&gt;README.md&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;nav class="toc"&gt;&lt;p class="toc-title"&gt;On this page&lt;/p&gt;&lt;ul class="toc-list"&gt;&lt;li&gt;&lt;a href="#stack"&gt;Stack&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#layout-system"&gt;Layout System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography"&gt;Typography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-palette"&gt;Color Palette&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animation-techniques-gsap-usage"&gt;Animation Techniques (GSAP Usage)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#core-gsap-patterns"&gt;Core GSAP Patterns&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#scrolltriggers-gsapscrolltrigger"&gt;ScrollTriggers (gsap.scrollTrigger)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#specific-scroll-animations"&gt;Specific Scroll Animations&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#text-reveal-animations"&gt;Text Reveal Animations&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#magnetichover-effects"&gt;Magnetic/Hover Effects&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#loader-animation"&gt;Loader Animation&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#state-managed-animations"&gt;State-Managed Animations&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#generative-field-canvas"&gt;Generative Field (canvas)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#fullscreen-api"&gt;Fullscreen API&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#magnetic-pointer-effect"&gt;Magnetic Pointer Effect&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#scroll-paused-video"&gt;Scroll-Paused Video&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#marquee-footer"&gt;Marquee (footer)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#chiptag-scramble-effect"&gt;Chip/Tag Scramble Effect&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#data-attributes-as-configuration"&gt;Data Attributes as Configuration&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#responsive-breakpoints"&gt;Responsive Breakpoints&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#accessibility"&gt;Accessibility&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+
+      &lt;section class="doc" id="technical-analysis"&gt;
+        &lt;p class="doc-label"&gt;Technical analysis&lt;/p&gt;
+&lt;h2 id="booleansequence-technical-analysis"&gt;booleanSequence — Technical Analysis&lt;/h2&gt;
+&lt;h3 id="stack"&gt;Stack&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML5&lt;/strong&gt; with semantic markup and microdata (Schema.org &lt;code&gt;WebSite&lt;/code&gt;, &lt;code&gt;WebPage&lt;/code&gt;, &lt;code&gt;VisualArtwork&lt;/code&gt;, &lt;code&gt;Person&lt;/code&gt;, &lt;code&gt;ExhibitionEvent&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS3&lt;/strong&gt; using custom properties (&lt;code&gt;:root&lt;/code&gt; vars for &lt;code&gt;--t&lt;/code&gt;, &lt;code&gt;--f&lt;/code&gt;, &lt;code&gt;--err&lt;/code&gt;, &lt;code&gt;--fd&lt;/code&gt;, &lt;code&gt;--fm&lt;/code&gt;, &lt;code&gt;--pad&lt;/code&gt;, &lt;code&gt;--hud&lt;/code&gt;, &lt;code&gt;--ease&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vanilla JS&lt;/strong&gt; for all interactivity — no framework runtime&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP 3&lt;/strong&gt; (Core + ScrollTrigger + SplitText) loaded from CDN for animations and scroll-driven effects&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lenis&lt;/strong&gt; smooth scrolling library&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Noise&lt;/strong&gt; simplex noise algorithm for generative field rendering (canvas-based)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Intersection Observer&lt;/strong&gt; for element visibility tracking&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ResizeObserver&lt;/strong&gt; for responsive layout updates&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS &lt;code&gt;color-mix()&lt;/code&gt;&lt;/strong&gt; for tinted colors and overlays&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="layout-system"&gt;Layout System&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CSS custom properties&lt;/strong&gt; as the primary theming mechanism: &lt;code&gt;--t&lt;/code&gt; (text/primary, &lt;code&gt;#0000ff&lt;/code&gt;), &lt;code&gt;--f&lt;/code&gt; (background/secondary, &lt;code&gt;#ffffff&lt;/code&gt;), &lt;code&gt;--hud&lt;/code&gt; (height variable), &lt;code&gt;--pad&lt;/code&gt; (padding clamp), &lt;code&gt;--ease&lt;/code&gt; (cubic-bezier)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS Grid&lt;/strong&gt; for major page sections: hero (2-col grid), pairs (track + items), footer grid (1.4fr 1fr auto), trip photos (12-col)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS Flexbox&lt;/strong&gt; for horizontal/inline layouts: HUD, tags, pause button, marquee, form controls&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;clamp()&lt;/code&gt;&lt;/strong&gt; for fluid typography and spacing that responds to viewport width&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;100svh&lt;/code&gt;&lt;/strong&gt; units for full-viewport-height elements (hero, above, rule pin)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Position-fixed elements&lt;/strong&gt; for HUD, bits, navigation (layered above main content)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;aspect-ratio&lt;/code&gt;&lt;/strong&gt; for video/play canvas containers (16/10, 9/16, 4/5)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;color-mix()&lt;/code&gt;&lt;/strong&gt; for disabled/secondary text states and ph photo overlays&lt;/li&gt;
+&lt;li&gt;Mobile-first media queries at 900px breakpoint for major layout switches&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="typography"&gt;Typography&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Font families&lt;/strong&gt; (CSS custom properties &lt;code&gt;--fd&lt;/code&gt; and &lt;code&gt;--fm&lt;/code&gt;):&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Archivo&lt;/strong&gt; (&lt;code&gt;--fd&lt;/code&gt;): &lt;code&gt;"Archivo", "Helvetica Neue", Arial, sans-serif&lt;/code&gt; — wide weight range 300-900, condensed-stretched 62%-125%. Used for all headline/large text. Font faces embedded as data URLs with full unicode-range coverage.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;JetBrains Mono&lt;/strong&gt; (&lt;code&gt;--fm&lt;/code&gt;): &lt;code&gt;"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace&lt;/code&gt; — weights 400-800 with variable axes. Used for monospace text: loader, code snippets, controls, labels.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Variable font &lt;code&gt;wdth&lt;/code&gt;&lt;/strong&gt; settings applied via &lt;code&gt;font-variation-settings&lt;/code&gt; for condensed widths (100-125%) across both families.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Size scaling&lt;/strong&gt;: &lt;/li&gt;
+&lt;li&gt;Base: 16px with 1.4 line-height&lt;/li&gt;
+&lt;li&gt;Headline: &lt;code&gt;clamp(2.4rem, 6.2vw, 7.6rem)&lt;/code&gt; for h2, &lt;code&gt;clamp(3rem, 8.4vw, 10rem)&lt;/code&gt; for h2--xl, &lt;code&gt;clamp(7rem, 36vw, 52rem)&lt;/code&gt; for trip title&lt;/li&gt;
+&lt;li&gt;Body: &lt;code&gt;clamp(16px, 1.25vw, 20px)&lt;/code&gt; for paragraph text&lt;/li&gt;
+&lt;li&gt;Small: 10px-12px for meta, tags, labels&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Letter-spacing&lt;/strong&gt; used deliberately: tight negative spacing for headlines (-.045 to -.015em), uppercase tracking for UI labels (.08-.14em)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;text-transform: uppercase&lt;/code&gt;&lt;/strong&gt; for tag labels and kicker text&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;will-change: transform&lt;/code&gt;&lt;/strong&gt; on animated text elements (hero words, trip title chars, pair glyphs)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="color-palette"&gt;Color Palette&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--t: #0000ff&lt;/code&gt;&lt;/strong&gt; — primary blue (used for text on white, accent, borders)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--f: #ffffff&lt;/code&gt;&lt;/strong&gt; — background/field color (used on blue, as base bg)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--err: #ff0000&lt;/code&gt;&lt;/strong&gt; — error/red accent (trip recognition blink)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Accent colors per alphabet&lt;/strong&gt;:&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plus/Minus&lt;/strong&gt;: &lt;code&gt;--tc: #ff0000&lt;/code&gt; (red), &lt;code&gt;--fc: #000000&lt;/code&gt; (black)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Zero/One&lt;/strong&gt;: &lt;code&gt;--tc: #ffffff&lt;/code&gt; (white), &lt;code&gt;--fc: #000000&lt;/code&gt; (black)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Greater/Less Than&lt;/strong&gt;: &lt;code&gt;--tc: #0000ff&lt;/code&gt; (blue), &lt;code&gt;--fc: #ffffff&lt;/code&gt; (white)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;color-mix(in srgb, var(--t) N%, transparent)&lt;/code&gt;&lt;/strong&gt; for overlay tints (e.g., ph__in background, step dividers, border tops)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Selection&lt;/strong&gt;: &lt;code&gt;::selection { background: var(--t); color: var(--f) }&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="animation-techniques-gsap-usage"&gt;Animation Techniques (GSAP Usage)&lt;/h3&gt;
+&lt;h4 id="core-gsap-patterns"&gt;Core GSAP Patterns&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;gsap.to()&lt;/code&gt;&lt;/strong&gt; for property tweens (color shifts, transforms, opacity)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;gsap.from()/gsap.fromTo()&lt;/code&gt;&lt;/strong&gt; for entrance animations&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;gsap.timeline()&lt;/code&gt;&lt;/strong&gt; for sequenced animation groups&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;gsap.quickTo()&lt;/code&gt;&lt;/strong&gt; for magnetic pointer tracking on tags/pause/button&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;gsap.matchMedia()&lt;/code&gt;&lt;/strong&gt; for conditional animation groups at breakpoints&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="scrolltriggers-gsapscrolltrigger"&gt;ScrollTriggers (gsap.scrollTrigger)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Pin-driven scroll sections&lt;/strong&gt;: &lt;code&gt;.hero&lt;/code&gt; (pin top, scrub 0.6), &lt;code&gt;.above&lt;/code&gt; (pin pin, scrub true), &lt;code&gt;.rule&lt;/code&gt; (pin pin, scrub true), &lt;code&gt;.pairs&lt;/code&gt; (x-scroll track with pinned pairs)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;start: 'top top'&lt;/code&gt; / &lt;code&gt;end: '+=75%'&lt;/code&gt; / &lt;code&gt;end: '+=160%' /&lt;/code&gt;end: '+=280%' / &lt;code&gt;end: '+=' + lead() + distance()&lt;/code&gt;&lt;/strong&gt; — scroll trigger start/end points&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scrub: true/false/0.6&lt;/code&gt;&lt;/strong&gt; — scrub binds animation progress to scroll position; &lt;code&gt;true&lt;/code&gt; = smooth sync, &lt;code&gt;false&lt;/code&gt; = immediate jumps, number = relaxed sync&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;pin: true/'.above__pin'/.rule__pin'&lt;/code&gt;&lt;/strong&gt; — elements pinned during scroll&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;onUpdate&lt;/code&gt; callbacks&lt;/strong&gt; — sync custom properties (&lt;code&gt;heroCells.scroll&lt;/code&gt;), update UI (&lt;code&gt;syncAbove&lt;/code&gt;), trigger state changes&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;pinSpacing: false&lt;/code&gt;&lt;/strong&gt; implicitly disabled since pin targets often have their own positioning&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="specific-scroll-animations"&gt;Specific Scroll Animations&lt;/h4&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Section&lt;/th&gt;
+&lt;th&gt;Trigger&lt;/th&gt;
+&lt;th&gt;Animation&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Hero&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;top top&lt;/code&gt; to &lt;code&gt;+=75%&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Pin, heroCells scroll progress, line x-percent shifts, aside/kicker/foot fade + translate-y, loader count-up&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Above&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;top top&lt;/code&gt; to &lt;code&gt;+=160%&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Pin, aboveField cell progression, alt text updates (&lt;code&gt;1200 m&lt;/code&gt; → reduced), clip-path entrance on copy&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Rule&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;top top&lt;/code&gt; to &lt;code&gt;+=280%&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Pin, step activation cycling, rule verb scramble, rule canvas drawing progress, glyph bar fill&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Alphabets (Pairs)&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Track x-scroll with pinned containers&lt;/td&gt;
+&lt;td&gt;Pair activation sequencing, glyph y-percent/opacity reveals, meta x-percent slides, frame rotations&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Trip&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Various start/end points&lt;/td&gt;
+&lt;td&gt;Title char y-percent fade-up with scramble, title x-percent slow drift, sub y-percent fade, film clip-clip unclip + video scale, photo mask fade + y-slide, specs list y-fade, label clip-in, word fade-in, chip scramble on enter, footer grid y-fade&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Foot Marquee&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Continuous&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;gsap.to(row, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 })&lt;/code&gt; with velocity-modulated timeScale&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h4 id="text-reveal-animations"&gt;Text Reveal Animations&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;SplitText&lt;/strong&gt; for decomposing headings into chars/lines/words&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;clipPath: 'inset(0 100% 0 0)'&lt;/code&gt;&lt;/strong&gt; → animate to &lt;code&gt;inset(0 0 0 0)&lt;/code&gt; for entrance wipes&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;yPercent: 115&lt;/code&gt; → 0&lt;/strong&gt; or &lt;strong&gt;&lt;code&gt;y: 30&lt;/code&gt; → 0&lt;/strong&gt; for slide-up reveals&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;opacity: 0.18&lt;/code&gt; → 1&lt;/strong&gt; for fade-ins with stagger&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;clipPath: 'inset(0 0 100% 0)'&lt;/code&gt;&lt;/strong&gt; reverse for exit animations&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="magnetichover-effects"&gt;Magnetic/Hover Effects&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;gsap.quickTo()&lt;/code&gt;&lt;/strong&gt; on &lt;code&gt;.hud__logo&lt;/code&gt;, &lt;code&gt;.tag&lt;/code&gt;, &lt;code&gt;.pause&lt;/code&gt; elements — mouse position drives quick x/y offsets with &lt;code&gt;power3.out&lt;/code&gt; ease&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;pointerleave&lt;/code&gt; resets to &lt;code&gt;0/0&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;pointerdown&lt;/code&gt; on hero field triggers ripple animation via &lt;code&gt;field.ripple()&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="loader-animation"&gt;Loader Animation&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Two-stage count-up&lt;/strong&gt;: &lt;code&gt;gsap.to(pct, { p: 72, ... })&lt;/code&gt; then &lt;code&gt;gsap.to(pct, { p: 100, ... })&lt;/code&gt; with delay&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Loader bit rendering&lt;/strong&gt;: Noise-based bitmap drawn into &lt;code&gt;pre.loader__bits&lt;/code&gt; on every tick&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scale-down exit&lt;/strong&gt;: &lt;code&gt;.loader__core&lt;/code&gt; scales to 0, then &lt;code&gt;.loader&lt;/code&gt; scales down x/y to zero&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="state-managed-animations"&gt;State-Managed Animations&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;paused&lt;/code&gt; state&lt;/strong&gt; toggles all field animations freeze/unfreeze&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;heroActive&lt;/code&gt;&lt;/strong&gt; IntersectionObserver controls whether hero field is running&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduced&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(prefers-reduced-motion)&lt;/code&gt; shortcuts: skips complex animations, uses instant transitions, disables scramble replacements with text content only&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="notable-implementation-details"&gt;Notable Implementation Details&lt;/h3&gt;
+&lt;h4 id="generative-field-canvas"&gt;Generative Field (canvas)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Simplex noise&lt;/strong&gt; based on a seeded permutation table (&lt;code&gt;window.BS.Noise&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;Three modes (&lt;code&gt;plus/bin/cmp&lt;/code&gt;) each with distinct color pairs and cell-scale parameters&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;t&lt;/code&gt; (time variable) animates continuously, driving noise evolution&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cell grid&lt;/strong&gt; calculated from &lt;code&gt;--pad&lt;/code&gt; and viewport dimensions; canvas resized via &lt;code&gt;ResizeObserver&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ripple effect&lt;/strong&gt; on hero field click — propagates outward, inverting cells in a band&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lens effect&lt;/strong&gt; — circular area inverts colors (driven by &lt;code&gt;lens&lt;/code&gt; object, currently not interactive in clone)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Field rendering&lt;/strong&gt; uses pre-rendered tile caches (20x20 or 30x30 pixel cells) drawn via &lt;code&gt;drawImage&lt;/code&gt; for performance&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="fullscreen-api"&gt;Fullscreen API&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Native &lt;code&gt;requestFullscreen()&lt;/code&gt; / &lt;code&gt;webkitRequestFullscreen()&lt;/code&gt;&lt;/strong&gt; for monitor/play frames&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;fsEl&lt;/code&gt; tracking&lt;/strong&gt; — keeps reference to fullscreen element to avoid re-entry&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-fs&lt;/code&gt; / &lt;code&gt;data-fs-exit&lt;/code&gt;&lt;/strong&gt; attributes on buttons control fullscreen state&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;is-fs&lt;/code&gt; class&lt;/strong&gt; on body and target element for styling differences&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="magnetic-pointer-effect"&gt;Magnetic Pointer Effect&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;gsap.quickTo(el, 'x', { duration: 0.4, ease: 'power3.out' })&lt;/code&gt; creates spring-like tracking&lt;/li&gt;
+&lt;li&gt;Applied to &lt;code&gt;.hud__logo&lt;/code&gt;, &lt;code&gt;.tag&lt;/code&gt; buttons, &lt;code&gt;.pause&lt;/code&gt; button on fine-pointer/non-reduced media queries&lt;/li&gt;
+&lt;li&gt;Movement offset: &lt;code&gt;clientX - r.left - r.width / 2) * 0.25&lt;/code&gt; (x) and &lt;code&gt;(e.clientY - r.top - r.height / 2) * 0.35&lt;/code&gt; (y)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="scroll-paused-video"&gt;Scroll-Paused Video&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;IntersectionObserver&lt;/code&gt;&lt;/strong&gt; with &lt;code&gt;rootMargin: '25% 0px'&lt;/code&gt; on all &lt;code&gt;video[data-src]&lt;/code&gt; elements&lt;/li&gt;
+&lt;li&gt;When video enters viewport: &lt;code&gt;target.src = target.dataset.src&lt;/code&gt; (lazy load), then &lt;code&gt;play()&lt;/code&gt; if not paused&lt;/li&gt;
+&lt;li&gt;When exits: &lt;code&gt;pause()&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Controls paused state globally via &lt;code&gt;state.paused&lt;/code&gt; and pause button&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="marquee-footer"&gt;Marquee (footer)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Infinite horizontal scroll&lt;/strong&gt; of site name + alphabet tags&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;gsap.to(row, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 })&lt;/code&gt; continuous loop&lt;/li&gt;
+&lt;li&gt;Velocity modulation on scroll: &lt;code&gt;timeScale: (v &amp;lt; 0 ? -1 : 1) * (1 + Math.min(Math.abs(v) * 0.12, 6))&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Paused when &lt;code&gt;state.paused&lt;/code&gt; is true&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="chiptag-scramble-effect"&gt;Chip/Tag Scramble Effect&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scramble()&lt;/code&gt; function&lt;/strong&gt; rapidly replaces text content with random charset characters, then settles to final&lt;/li&gt;
+&lt;li&gt;Used for alphabet switches (&lt;code&gt;tag&lt;/code&gt; clicks), rule verbs, chip words, trip title chars&lt;/li&gt;
+&lt;li&gt;Honor reduced-motion by skipping and setting text content directly&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="data-attributes-as-configuration"&gt;Data Attributes as Configuration&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Extensive use of &lt;code&gt;data-&lt;/code&gt; attributes for:&lt;/li&gt;
+&lt;li&gt;Mode sets (&lt;code&gt;data-set="plus"&lt;/code&gt;, &lt;code&gt;data-set="bin"&lt;/code&gt;, &lt;code&gt;data-set="cmp"&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;Field identifiers (&lt;code&gt;data-field="plus"&lt;/code&gt;, &lt;code&gt;data-field="bin"&lt;/code&gt;, &lt;code&gt;data-field="cmp"&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;Fullscreen targets (&lt;code&gt;data-fs-target&lt;/code&gt;, &lt;code&gt;data-fs-exit&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;Animation triggers (&lt;code&gt;data-reveal&lt;/code&gt;, &lt;code&gt;data-words&lt;/code&gt;, &lt;code&gt;data-lines&lt;/code&gt;, &lt;code&gt;data-chips&lt;/code&gt;, &lt;code&gt;data-glyph&lt;/code&gt;, &lt;code&gt;data-mode&lt;/code&gt;, &lt;code&gt;data-rule-verb&lt;/code&gt;, &lt;code&gt;data-chip&lt;/code&gt;, &lt;code&gt;data-ph&lt;/code&gt;, &lt;code&gt;data-play-sig&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;User preferences (&lt;code&gt;data-pause&lt;/code&gt;, &lt;code&gt;aria-pressed&lt;/code&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="responsive-breakpoints"&gt;Responsive Breakpoints&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;900px&lt;/strong&gt; — major layout switch (pairs track becomes block, pairs stack vertically, hero aside reflows, footer grid collapses to 1col)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Prefers-reduced-motion&lt;/strong&gt; — simplifies all animations, disables magnetic effect, skips scramble, reduces loader complexity&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fine pointer vs coarse&lt;/strong&gt; — magnetic effect only on hover-fine pointers; touch devices get full-width touch targets&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="accessibility"&gt;Accessibility&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;skip&lt;/code&gt; link for &lt;code&gt;#concept&lt;/code&gt; navigation&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;sr-only&lt;/code&gt; class for visually hidden labels&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;aria-label&lt;/code&gt;, &lt;code&gt;aria-pressed&lt;/code&gt; on tags, pause, magnetic elements&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;data-live&lt;/code&gt; polite live region for status updates&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;color-contrast&lt;/code&gt; via &lt;code&gt;--t&lt;/code&gt;/&lt;code&gt;--f&lt;/code&gt; vars ensures WCAG-compliant foreground/background&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;prefers-reduced-motion&lt;/code&gt; media query respects user preferences&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;section class="doc" id="readme"&gt;
+        &lt;p class="doc-label"&gt;Clone README&lt;/p&gt;
+&lt;h2 id="booleansequence-static-clone"&gt;booleanSequence — Static Clone&lt;/h2&gt;
+&lt;h3 id="what-this-clone-is"&gt;What This Clone Is&lt;/h3&gt;
+&lt;p&gt;A faithful, self-contained static clone of the &lt;a href="https://booleansequence.niceunderground.xyz/"&gt;booleanSequence&lt;/a&gt; Awwwards Site of the Day, originally created by &lt;a href="https://niceunderground.xyz"&gt;niceunderground&lt;/a&gt; (Antonio Pezzella). The clone replicates the full page structure, typography, colors, layout, and interactive animations using only static files that work by opening &lt;code&gt;index.html&lt;/code&gt; directly in a browser — no build step, no external APIs, no server required.&lt;/p&gt;
+&lt;p&gt;The clone uses:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GSAP 3&lt;/strong&gt; (Core + ScrollTrigger + SplitText) loaded from &lt;a href="https://cdn.jsdelivr.net/npm/gsap@3/dist/"&gt;CDN&lt;/a&gt; for all animations and scroll-driven effects&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lenis&lt;/strong&gt; for smooth scrolling&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Custom CSS&lt;/strong&gt; using CSS custom properties for theming&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Simplex noise&lt;/strong&gt; canvas generative field (included as inline JS)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;System fonts&lt;/strong&gt; (Archivo and JetBrains Mono) bundled as WOFF2 data URLs&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="original-site-credit"&gt;Original Site Credit&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Site&lt;/strong&gt;: &lt;a href="https://booleansequence.niceunderground.xyz/"&gt;booleanSequence&lt;/a&gt; by &lt;a href="https://niceunderground.xyz"&gt;niceunderground&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Artist/Developer&lt;/strong&gt;: Antonio Pezzella (niceunderground)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards Page&lt;/strong&gt;: &lt;a href="https://www.awwwards.com/sites/booleansequence"&gt;https://www.awwwards.com/sites/booleansequence&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Exhibited at&lt;/strong&gt;: Trip 2026, Barriera di Milano, Turin (October 3-4, 2026)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="how-to-open"&gt;How to Open&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Open &lt;code&gt;index.html&lt;/code&gt; in any modern browser (Chrome, Firefox, Safari, Edge)&lt;/li&gt;
+&lt;li&gt;No installation, build step, or server required — it's fully static&lt;/li&gt;
+&lt;li&gt;All assets are bundled locally (fonts, images, media)&lt;/li&gt;
+&lt;li&gt;GSAP and ScrollTrigger are loaded from jsDelivr CDN on first load&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="faithful-reproduction-vs-approximation"&gt;Faithful Reproduction vs Approximation&lt;/h3&gt;
+&lt;h4 id="faithfully-reproduced"&gt;Faithfully Reproduced&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML structure&lt;/strong&gt; — all sections (hero, concept, above, behaviour, alphabets, playground, trip, footer) with exact same &lt;code&gt;class&lt;/code&gt; names, &lt;code&gt;data-&lt;/code&gt; attributes, and &lt;code&gt;id&lt;/code&gt; values&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS custom properties&lt;/strong&gt; (&lt;code&gt;--t&lt;/code&gt;, &lt;code&gt;--f&lt;/code&gt;, &lt;code&gt;--hud&lt;/code&gt;, &lt;code&gt;--pad&lt;/code&gt;, &lt;code&gt;--ease&lt;/code&gt;) with identical values (&lt;code&gt;#0000ff&lt;/code&gt;, &lt;code&gt;#ffffff&lt;/code&gt;, etc.)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Typography&lt;/strong&gt; — Archivo and JetBrains Mono font families, variable font &lt;code&gt;wdth&lt;/code&gt; settings, &lt;code&gt;clamp()&lt;/code&gt;-based fluid sizes, letter-spacing values&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Color palette&lt;/strong&gt; — primary blue (&lt;code&gt;#0000ff&lt;/code&gt;), white (&lt;code&gt;#ffffff&lt;/code&gt;), red (&lt;code&gt;#ff0000&lt;/code&gt;), black (&lt;code&gt;#000000&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Layout grids&lt;/strong&gt; — hero 2-col grid, pairs track/flex, footer 1.4fr/1fr/auto, trip photos 12-col, magazine-style multi-column specs&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hero section&lt;/strong&gt; — canvas field, kicker/title/aside/foot composition, scroll-triggered reveal animation&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tag/magnetic interaction&lt;/strong&gt; — hover-driven x/y offsets on HUD logo, tags, and pause button&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Loader animation&lt;/strong&gt; — count-up from 000 to 100 with noise-based bit rendering, scale-down exit&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ScrollTriggers&lt;/strong&gt; — all section pinning, scrubbing, and onUpdate callbacks (hero, above, rule, pairs, trip)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SplitText text decomposition&lt;/strong&gt; — hero title, trip title, line-reveal elements, word/chip animations&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Field generative canvas&lt;/strong&gt; — simplex noise-based rendering with three alphabet modes (plus/minus, zero/one, greater/less than)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tag scramble effect&lt;/strong&gt; — rapid character replacement during alphabet switches&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pause button&lt;/strong&gt; — freezes/unfreezes all field animations&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ripple effect&lt;/strong&gt; on hero field click&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fullscreen API&lt;/strong&gt; for monitor/play frames&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Video lazy-loading&lt;/strong&gt; with IntersectionObserver&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Footer marquee&lt;/strong&gt; with velocity modulation on scroll&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive breakpoints&lt;/strong&gt; at 900px and prefers-reduced-motion&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Accessibility features&lt;/strong&gt; — skip link, aria-live, aria-pressed, sr-only labels&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="approximations"&gt;Approximations&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Generative field visuals&lt;/strong&gt; — the canvas simulation uses the same noise algorithm and mode structure, but the exact visual output will vary due to noise randomness and canvas rasterization differences. The clone captures the structure, behavior, and interactivity but not pixel-perframe visual equivalence.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fullscreen behavior&lt;/strong&gt; — native Fullscreen API handling is replicated but may differ slightly in edge cases between browsers.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Marquee velocity modulation&lt;/strong&gt; — the scroll-velocity-dependent timeScale scaling is approximated; the exact interaction depends on scroll event timing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lenis smooth scrolling&lt;/strong&gt; — included but may feel slightly different than the original native implementation; the clone includes it for parity but the site works without it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data-signal script&lt;/strong&gt; — the original site loads &lt;code&gt;https://signal.niceunderground.xyz/ns.js&lt;/code&gt; for analytics; this clone omits it as it's unrelated to the site experience.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Some image/media assets&lt;/strong&gt; — original video and high-resolution trip photos are included where possible; some may be approximated with placeholders of the same dimensions if cross-origin restrictions apply.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="directory-structure"&gt;Directory Structure&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;.
+├── index.html              — root page (rebuilt from original source)
+├── analysis.md             — technical breakdown of the original site
+├── README.md               — this file
+├── css/
+│   ├── base.css            — vars, reset, typography, scrollbar
+│   ├── fonts.css           — @font-face for Archivo + JetBrains Mono
+│   ├── loader.css          — on-screen loader animation
+│   ├── hud.css             — header, tags, pause, bits
+│   ├── layout.css          — .label, .h2, .line-mask
+│   ├── hero.css            — hero section canvas + layout
+│   ├── statement.css       — 01 Concept section
+│   ├── above.css           — 02 From above section
+│   ├── rule.css            — 03 Behaviour section
+│   ├── pairs.css           — 04 Alphabets + monitors
+│   ├── play.css            — 05 Playground section
+│   ├── trip.css            — 06 Trip + video + photos
+│   └── foot.css            — footer + marquee
+├── js/
+│   ├── field.js            — Noise, MODES, Field canvas class; defines window.BS
+│   ├── main.js             — app logic, GSAP/ScrollTrigger init, event handlers
+│   └── vendor/
+│       ├── gsap.min.js     — loaded from CDN fallback
+│       ├── ScrollTrigger.min.js
+│       ├── SplitText.min.js
+│       └── lenis.min.js
+└── assets/
+    ├── fonts/
+    │   ├── archivo-latin.woff2
+    │   ├── archivo-latin-ext.woff2
+    │   ├── jetbrains-mono-latin.woff2
+    │   └── jetbrains-mono-latin-ext.woff2
+    ├── media/
+    │   ├── og.jpg            — Open Graph image
+    │   ├── trip.webp         — trip poster video thumbnail
+    │   ├── trip.mp4          — Trip 2026 documentation video
+    │   ├── trip-1.webp       — side view of installation
+    │   ├── trip-1-s.webp     — side view (small)
+    │   ├── trip-2.webp       — front view of alphabets
+    │   ├── trip-2-s.webp     — front view (small)
+    │   ├── trip-3.webp       — wide installation view
+    │   ├── trip-3-s.webp     — wide view (small)
+    └── favicon.svg
+    ├── favicon-32.png
+    ├── favicon-48.png
+    ├── favicon-96.png
+    └── apple-touch-icon.png
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id="reproduction-notes"&gt;Reproduction Notes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;All CSS files use &lt;code&gt;var(--t)&lt;/code&gt; and &lt;code&gt;var(--f)&lt;/code&gt; for primary/background colors — these are set on &lt;code&gt;:root&lt;/code&gt; in &lt;code&gt;base.css&lt;/code&gt; and matched to the original site's palette.&lt;/li&gt;
+&lt;li&gt;Font faces are embedded as &lt;strong&gt;data URLs&lt;/strong&gt; with full weight ranges, so they render identically regardless of system font availability.&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;js/main.js&lt;/code&gt; loads GSAP and ScrollTrigger from jsDelivr CDN, with a fallback to local &lt;code&gt;js/vendor/&lt;/code&gt; files if the CDN fails.&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;js/field.js&lt;/code&gt; defines &lt;code&gt;window.BS&lt;/code&gt; global which &lt;code&gt;main.js&lt;/code&gt; depends on — this must be loaded before &lt;code&gt;main.js&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Opening &lt;code&gt;index.html&lt;/code&gt; directly (file:// protocol) works without CORS issues for all bundled assets.&lt;/li&gt;
+&lt;li&gt;For the best experience, open in a modern browser with JavaScript enabled.&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;div class="actions actions-bottom"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-19-booleansequence/"&gt;View the clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://booleansequence.niceunderground.xyz/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/booleansequence" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+    </content:encoded>
+      <category>gsap</category>
+      <category>smooth-scroll</category>
+      <category>clip-path</category>
+      <category>split-text</category>
+      <category>css-grid</category>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Quynh Folio Clone — React + WebGL Breakdown</title>
       <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-18-quynh-folio.html</link>

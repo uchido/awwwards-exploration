@@ -1,0 +1,194 @@
+:root {
+  --t: #0000ff;
+  --f: #ffffff;
+  --err: #ff0000;
+  --fd: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --fm: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --pad: clamp(16px, 2.2vw, 40px);
+  --hud: clamp(30px, 2.4vw, 38px);
+  --ease: cubic-bezier(.7, 0, .2, 1);
+}
+
+*, *:before, *:after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--f);
+  color: var(--t);
+  font-family: var(--fd);
+  font-variation-settings: "wdth" 100;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-loading {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--t);
+  color: var(--f);
+}
+
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+.sbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  width: 10px;
+  background: var(--f);
+  border-left: 1px solid var(--t);
+  touch-action: none;
+  cursor: pointer;
+}
+
+.sbar[hidden],
+body.is-loading .sbar {
+  display: none;
+}
+
+.sbar i {
+  display: block;
+  width: 100%;
+  background: var(--t);
+  will-change: transform;
+}
+
+.sbar:hover i,
+.sbar.is-drag i {
+  background: var(--t);
+  box-shadow: inset 0 0 0 2px var(--f);
+}
+
+@media (hover: none) {
+  .sbar {
+    display: none;
+  }
+}
+
+img, video, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+h1, h2, h3, p, dl, dd, ol, figure {
+  margin: 0;
+}
+
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+em {
+  font-style: normal;
+}
+
+.mono {
+  font-family: var(--fm);
+  font-variation-settings: normal;
+  letter-spacing: 0;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: fixed;
+  left: var(--pad);
+  top: var(--pad);
+  z-index: 300;
+  padding: .8em 1.1em;
+  background: var(--t);
+  color: var(--f);
+  font: 700 14px/1 var(--fm);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--t);
+  outline-offset: 3px;
+}
+
+.hero :focus-visible,
+.hud :focus-visible {
+  box-shadow: 0 0 0 5px var(--f);
+}
+
+.only-touch {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .only-fine {
+    display: none;
+  }
+
+  .only-touch {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

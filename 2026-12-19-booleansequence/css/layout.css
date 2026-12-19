@@ -1,0 +1,37 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: .9em;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.label span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.4em;
+  height: 2.4em;
+  padding: 0 .4em;
+  background: var(--t);
+  color: var(--f);
+  letter-spacing: 0;
+}
+
+.h2 {
+  font-size: clamp(2.4rem, 6.2vw, 7.6rem);
+  line-height: .9;
+  font-weight: 800;
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -.045em;
+}
+
+.h2--xl {
+  font-size: clamp(3rem, 8.4vw, 10rem);
+}
+
+.line-mask {
+  overflow: clip;
+  padding-bottom: .18em;
+  margin-bottom: -.18em;
+}

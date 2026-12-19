@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-19",
+    "slug": "2026-12-19-booleansequence",
+    "title": "booleanSequence Clone — GSAP + ScrollTrigger Breakdown",
+    "site_name": "booleanSequence",
+    "site_url": "https://booleansequence.niceunderground.xyz/",
+    "awwwards_url": "https://www.awwwards.com/sites/booleansequence",
+    "excerpt": "A faithful, self-contained static clone of the booleanSequence Awwwards Site of the Day.",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "9 min",
+    "tags": [
+      "gsap",
+      "smooth-scroll",
+      "clip-path",
+      "split-text",
+      "css-grid"
+    ],
+    "stack": [
+      "GSAP",
+      "ScrollTrigger",
+      "Smooth scroll",
+      "Canvas"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-19-booleansequence/screenshots/clone.png",
+    "content_path": "2026-12-19-booleansequence.html"
+  },
+  {
     "date": "2026-12-18",
     "slug": "2026-12-18-quynh-folio",
     "title": "Quynh Folio Clone — React + WebGL Breakdown",

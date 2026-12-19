@@ -1,0 +1,67 @@
+.above {
+  position: relative;
+}
+
+.above__pin {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.above__field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.above__copy {
+  position: absolute;
+  left: var(--pad);
+  bottom: var(--pad);
+  width: min(760px, calc(100% - 2 * var(--pad)));
+  background: var(--f);
+  color: var(--t);
+  padding: clamp(20px, 2.6vw, 44px);
+}
+
+.above__copy .h2 {
+  margin-top: 22px;
+  font-size: clamp(2.1rem, 5vw, 6rem);
+}
+
+.above__txt {
+  margin-top: 1.1em;
+  max-width: 30em;
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.42;
+}
+
+.above__alt {
+  position: absolute;
+  right: calc(var(--pad) + 40px);
+  top: calc(var(--pad) + var(--hud) + 24px);
+  display: flex;
+  font-size: 12px;
+}
+
+.above__alt span {
+  background: var(--f);
+  color: var(--t);
+  padding: .5em .8em;
+}
+
+.above__alt span + span {
+  background: var(--t);
+  color: var(--f);
+  font-variant-numeric: tabular-nums;
+  min-width: 6.5em;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .above__alt {
+    right: var(--pad);
+  }
+}
