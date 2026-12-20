@@ -5,8 +5,343 @@
     <link>https://uchido.github.io/awwwards-exploration/journal/</link>
     <description>Full technical analyses and clone READMEs from a daily Awwwards Site of the Day cloning practice — stack, layout, typography, colour palettes and GSAP animation breakdowns.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 02:53:38 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 02:55:42 GMT</lastBuildDate>
     <atom:link href="https://uchido.github.io/awwwards-exploration/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Dwell | A new way home Clone — GSAP + ScrollTrigger Breakdown</title>
+      <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-20-dwell-a-new-way-home.html</link>
+      <guid>https://uchido.github.io/awwwards-exploration/journal/2026-12-20-dwell-a-new-way-home.html</guid>
+      <description>A faithful, self-contained static clone of the Dwell | A new way home Awwwards Site of the Day, rebuilt purely with HTML, CSS.</description>
+      <content:encoded>
+      &lt;div class="actions"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-20-dwell-a-new-way-home/"&gt;Open the live clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://dwell.au/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/dwell-a-new-way-home" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;dl class="meta-card"&gt;
+        &lt;div&gt;&lt;dt&gt;Original site&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://dwell.au/" target="_blank" rel="noopener"&gt;dwell.au/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Awwwards&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.awwwards.com/sites/dwell-a-new-way-home" target="_blank" rel="noopener"&gt;awwwards.com/sites/dwell-a-new-way-home&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Clone&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-20-dwell-a-new-way-home/"&gt;2026-12-20-dwell-a-new-way-home/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Published&lt;/dt&gt;&lt;dd&gt;2026-12-20&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Stack&lt;/dt&gt;&lt;dd&gt;&lt;span class="tag"&gt;GSAP&lt;/span&gt; &lt;span class="tag"&gt;ScrollTrigger&lt;/span&gt; &lt;span class="tag"&gt;Smooth scroll&lt;/span&gt; &lt;span class="tag"&gt;Canvas&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-20-dwell-a-new-way-home/analysis.md"&gt;analysis.md&lt;/a&gt; · &lt;a href="../2026-12-20-dwell-a-new-way-home/README.md"&gt;README.md&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;nav class="toc"&gt;&lt;p class="toc-title"&gt;On this page&lt;/p&gt;&lt;ul class="toc-list"&gt;&lt;li&gt;&lt;a href="#stack"&gt;Stack&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#layout-system"&gt;Layout System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography"&gt;Typography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-palette"&gt;Color Palette&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animation-techniques-gsap-scrolltrigger"&gt;Animation Techniques (GSAP + ScrollTrigger)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#loader-animation-load-prg"&gt;Loader animation (#load / #prg)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#scroll-triggered-section-reveals"&gt;Scroll-triggered section reveals&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#fab-floating-action-button-interaction"&gt;FAB (Floating Action Button) interaction&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#headerinteraction-animations"&gt;Header/interaction animations&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#comparison-chart-curves"&gt;Comparison chart curves&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#video-handling"&gt;Video handling&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+
+      &lt;section class="doc" id="technical-analysis"&gt;
+        &lt;p class="doc-label"&gt;Technical analysis&lt;/p&gt;
+&lt;h2 id="technical-analysis-dwell-a-new-way-home"&gt;Technical Analysis: Dwell | A new way home&lt;/h2&gt;
+&lt;h3 id="stack"&gt;Stack&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML5&lt;/strong&gt; with semantic elements (&lt;code&gt;header&lt;/code&gt;, &lt;code&gt;section&lt;/code&gt;, &lt;code&gt;nav&lt;/code&gt;, &lt;code&gt;main&lt;/code&gt;, &lt;code&gt;figure&lt;/code&gt;, &lt;code&gt;figcaption&lt;/code&gt;, &lt;code&gt;fieldset&lt;/code&gt;, &lt;code&gt;legend&lt;/code&gt;, &lt;code&gt;dialog&lt;/code&gt;, &lt;code&gt;summary&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS&lt;/strong&gt; with custom properties (CSS variables) at root level, organized using &lt;code&gt;@layer&lt;/code&gt; rules (reset, theme, base, components, utilities)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;JavaScript&lt;/strong&gt; — GSAP 3 (CDN: &lt;code&gt;https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js&lt;/code&gt;) and ScrollTrigger plugin (CDN: &lt;code&gt;https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Assets&lt;/strong&gt; — WebP images, MP4/WebM videos, WOFF2 fonts, SVG icons, favicons, subtle texture background&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Backend/CMS&lt;/strong&gt; — Sanity.io (inferred from &lt;code&gt;/assets/&lt;/code&gt; path structure and &lt;code&gt;cdn.sanity.io&lt;/code&gt; CDN for hero video/images)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Video hosting&lt;/strong&gt; — Vimeo (hero and menu videos use &lt;code&gt;player.vimeo.com/progressive_redirect/playback/&lt;/code&gt; URLs)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Icon system&lt;/strong&gt; — SVG symbols (&lt;code&gt;#s-wordmark&lt;/code&gt;, &lt;code&gt;#s-cutout&lt;/code&gt;, &lt;code&gt;#s-close&lt;/code&gt;, &lt;code&gt;#s-play&lt;/code&gt;, &lt;code&gt;#s-builder-info&lt;/code&gt;) referenced via &lt;code&gt;&amp;lt;use href="#s-xxx"&amp;gt;&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="layout-system"&gt;Layout System&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CSS Grid&lt;/strong&gt; for major sections: &lt;code&gt;#home-steps .home-steps-copy&lt;/code&gt; uses &lt;code&gt;grid-template-columns: minmax(0,410fr) minmax(0,616.47fr)&lt;/code&gt;; &lt;code&gt;#foo-feature&lt;/code&gt; uses similar fr-based columns&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS Custom Properties&lt;/strong&gt; for spacing: &lt;code&gt;--space-xs&lt;/code&gt;, &lt;code&gt;--space-sm&lt;/code&gt;, &lt;code&gt;--space-md&lt;/code&gt;, &lt;code&gt;--space-lg&lt;/code&gt; (all based on &lt;code&gt;calc(8*max(1px,min(.0661376vw,.124069svh)))&lt;/code&gt; etc.)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Flexbox&lt;/strong&gt; for FAB navigation (&lt;code&gt;#fab&lt;/code&gt;) and header layout&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Position: fixed/sticky&lt;/strong&gt; for header (&lt;code&gt;#h&lt;/code&gt;), FAB (&lt;code&gt;#fab&lt;/code&gt;), and loader (&lt;code&gt;#load&lt;/code&gt;, &lt;code&gt;#prg&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;overscroll-behavior: none&lt;/code&gt;&lt;/strong&gt; on &lt;code&gt;html&lt;/code&gt; to prevent bounce scrolling&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scroll-padding-block-start: var(--header-height)&lt;/code&gt;&lt;/strong&gt; on &lt;code&gt;.page_&lt;/code&gt; for header offset&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;block-size: 100%&lt;/code&gt; / &lt;code&gt;inline-size: 100%&lt;/code&gt;&lt;/strong&gt; for full-viewport elements&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Aspect-ratio aware&lt;/strong&gt; designs: media queries like &lt;code&gt;(max-width: 1200px) and (min-aspect-ratio:400/800)&lt;/code&gt; and &lt;code&gt;(max-height:500px) and (orientation:landscape)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;position: absolute&lt;/code&gt;&lt;/strong&gt; with &lt;code&gt;inset: 0&lt;/code&gt; for full-cover elements (#gl, #load, #cover)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;shape-rendering: geometricPrecision&lt;/code&gt;&lt;/strong&gt; on cutout/svg elements&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="typography"&gt;Typography&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Font family&lt;/strong&gt; — &lt;code&gt;var(--font-serif): "bo", Georgia, serif&lt;/code&gt; (Bogart Alt variable font); &lt;code&gt;var(--font-mono): "fr", monospace&lt;/code&gt; (Fragment Mono)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Variable font&lt;/strong&gt; — Bogart Alt (&lt;code&gt;bo&lt;/code&gt;) with weight 100-900 and stretch 75%-100%, loaded via &lt;code&gt;@font-face&lt;/code&gt; with &lt;code&gt;font-stretch&lt;/code&gt; range&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font sizes&lt;/strong&gt; — &lt;code&gt;calc(160*max(1px,min(.0661376vw,.124069svh)))&lt;/code&gt; for &lt;code&gt;txt-h1&lt;/code&gt; (fluid between 16px and ~10px); &lt;code&gt;calc(48*max(1px,min(.0661376vw,.124069svh)))&lt;/code&gt; for &lt;code&gt;txt-h2&lt;/code&gt;; &lt;code&gt;calc(24*max(1px,min(.0661376vw,.124069svh)))&lt;/code&gt; for &lt;code&gt;txt-h3&lt;/code&gt;; &lt;code&gt;calc(12*max(1px,min(.0661376vw,.124069svh)))&lt;/code&gt; for &lt;code&gt;txt-lm&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Line heights&lt;/strong&gt; — &lt;code&gt;0.92&lt;/code&gt; for &lt;code&gt;txt-h1&lt;/code&gt;/&lt;code&gt;txt-h2l&lt;/code&gt;; &lt;code&gt;0.95&lt;/code&gt; for &lt;code&gt;txt-h2&lt;/code&gt;; &lt;code&gt;1.1&lt;/code&gt; for &lt;code&gt;txt-h3&lt;/code&gt;/&lt;code&gt;txt-h4&lt;/code&gt;; &lt;code&gt;1&lt;/code&gt; for &lt;code&gt;txt-ll&lt;/code&gt;/&lt;code&gt;txt-lm&lt;/code&gt;/&lt;code&gt;txt-ls&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Letter spacing&lt;/strong&gt; — &lt;code&gt;-0.03em&lt;/code&gt; on serif texts; &lt;code&gt;-0.03em&lt;/code&gt; on &lt;code&gt;txt-h1&lt;/code&gt;/&lt;code&gt;txt-h2l&lt;/code&gt;; uppercase tracking on &lt;code&gt;txt-ll&lt;/code&gt;/&lt;code&gt;txt-lm&lt;/code&gt;/&lt;code&gt;txt-ls&lt;/code&gt; (100% font-stretch)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Text transform&lt;/strong&gt; — none (normal capitalization used)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;text-size-adjust: 100%&lt;/code&gt;&lt;/strong&gt; and &lt;code&gt;-webkit-text-size-adjust: 100%&lt;/code&gt; set in reset&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="color-palette"&gt;Color Palette&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Variable&lt;/th&gt;
+&lt;th&gt;Value&lt;/th&gt;
+&lt;th&gt;Usage&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-night&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#161605&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Background color (body bg)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-shade&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#1d1f11&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Loader background&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-bark&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#373710&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Text in dark mode, sidebar accents&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-slate&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#30301a&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Cutout color (overview), muted text&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-moss&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#5d5d49&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Muted secondary text&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-stone&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#dad9d2&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Comparison chart lines, disabled labels&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-chalk&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#f5f4ed&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Light mode text, card backgrounds&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-cloud&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#d1e5f4&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Subtle accents&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-mist&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#c4dcee&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Subtle accents&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-sky&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#aad1ee&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;FAB color, comparison dwell curve&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-fern&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#37a46d&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Success/positive state&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-ember&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#c32e2e&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Error/danger state, links&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;currentColor&lt;/code&gt;&lt;/strong&gt; extensively used in SVGs to inherit text color&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;rgba()&lt;/code&gt;/&lt;code&gt;transparent&lt;/code&gt;&lt;/strong&gt; for overlays and glass effects&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;@supports&lt;/code&gt;&lt;/strong&gt; queries for forced-colors mode&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="animation-techniques-gsap-scrolltrigger"&gt;Animation Techniques (GSAP + ScrollTrigger)&lt;/h3&gt;
+&lt;p&gt;The site heavily leverages GSAP for animation and ScrollTrigger for scroll-triggered sequences. Key patterns:&lt;/p&gt;
+&lt;h4 id="loader-animation-load-prg"&gt;Loader animation (&lt;code&gt;#load&lt;/code&gt; / &lt;code&gt;#prg&lt;/code&gt;)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Fixed position, full-cover canvas&lt;/li&gt;
+&lt;li&gt;Loading mask with fluid typography (&lt;code&gt;min(19.965vw, 37svh)&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;Progress bar with &lt;code&gt;transform: translate()&lt;/code&gt; and &lt;code&gt;background&lt;/code&gt; animation&lt;/li&gt;
+&lt;li&gt;Artwork element with &lt;code&gt;translate&lt;/code&gt; and &lt;code&gt;opacity&lt;/code&gt; animation&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;prefers-reduced-motion&lt;/code&gt; override: opacity goes to 1, transitions simplify&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="scroll-triggered-section-reveals"&gt;Scroll-triggered section reveals&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;gsap.from()&lt;/code&gt; + &lt;code&gt;scrollTrigger&lt;/code&gt; combinations with &lt;code&gt;start: "top 80%"&lt;/code&gt; / &lt;code&gt;"top 85%"&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;toggleActions: "play reverse play reverse"&lt;/code&gt; for repeatable animations&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;once: true&lt;/code&gt; on some triggers to fire only once&lt;/li&gt;
+&lt;li&gt;Staggered element reveals (&lt;code&gt;.home-steps-item&lt;/code&gt;, &lt;code&gt;.menu-card-link&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;Progress bar drawing via &lt;code&gt;stroke-dasharray&lt;/code&gt; / &lt;code&gt;stroke-dashoffset&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="fab-floating-action-button-interaction"&gt;FAB (Floating Action Button) interaction&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Fixed position, transforms based on scroll position&lt;/li&gt;
+&lt;li&gt;CSS custom properties: &lt;code&gt;--fab-scroll&lt;/code&gt;, &lt;code&gt;--fab-shift&lt;/code&gt;, &lt;code&gt;--fab-rest&lt;/code&gt;, &lt;code&gt;--fab-bottom&lt;/code&gt;, &lt;code&gt;--fab-scrolled&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;translate(-50%)&lt;/code&gt; positioning&lt;/li&gt;
+&lt;li&gt;Hover states: &lt;code&gt;--a-y: -100%&lt;/code&gt;, &lt;code&gt;--r-y: -100%&lt;/code&gt; on link focus&lt;/li&gt;
+&lt;li&gt;Dynamic width/height changes based on &lt;code&gt;--fab-unit&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;State classes: &lt;code&gt;fab-menu-transition&lt;/code&gt;, &lt;code&gt;fab-ask&lt;/code&gt;, &lt;code&gt;fab-primary&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="headerinteraction-animations"&gt;Header/interaction animations&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Menu card hover: &lt;code&gt;y: -4px&lt;/code&gt; lift effect&lt;/li&gt;
+&lt;li&gt;Story underline animation: &lt;code&gt;data-hero-underline&lt;/code&gt; with &lt;code&gt;transform: translate3d()&lt;/code&gt; for growing/shrinking underline&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--u-a&lt;/code&gt; / &lt;code&gt;--u-b&lt;/code&gt; CSS custom properties controlling underline width&lt;/li&gt;
+&lt;li&gt;Hover resets the underline animation early&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="comparison-chart-curves"&gt;Comparison chart curves&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;SVG path animations via &lt;code&gt;stroke-dashoffset&lt;/code&gt; for drawing curves&lt;/li&gt;
+&lt;li&gt;Two curves: Dwell (sky/blue) and Property (stone/gray)&lt;/li&gt;
+&lt;li&gt;Mobile vs desktop path differences&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="video-handling"&gt;Video handling&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;playsInline&lt;/code&gt;, &lt;code&gt;preload="none"&lt;/code&gt;, &lt;code&gt;muted&lt;/code&gt; on all video elements&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;disablePictureInPicture&lt;/code&gt; on main hero video&lt;/li&gt;
+&lt;li&gt;Vimeo videos use &lt;code&gt;crossorigin="anonymous"&lt;/code&gt; with &lt;code&gt;progressive_redirect&lt;/code&gt; URLs&lt;/li&gt;
+&lt;li&gt;Home-steps video uses local MP4 asset&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="notable-implementation-details"&gt;Notable Implementation Details&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;--icon-unit&lt;/code&gt; CSS variable&lt;/strong&gt; — &lt;code&gt;calc(1*max(1px,min(.0661376vw,.124069svh)))&lt;/code&gt; — fluid icon sizing based on viewport, used throughout for scalable SVGs&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;--header-height&lt;/code&gt; variable&lt;/strong&gt; — &lt;code&gt;calc(108*max(1px,min(.0661376vw,.124069svh)))&lt;/code&gt; — used for scroll padding, dynamically computed&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;@layer&lt;/code&gt; rule organization&lt;/strong&gt; — styles partitioned into reset, theme (fonts + variables), base (typography), components (layout objects), utilities (helpers). This modular architecture allows opt-in layer inclusion.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;@supports (text-box: trim-both cap alphabetic)&lt;/code&gt;&lt;/strong&gt; — modern text wrapping feature for heading control&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;overscroll-behavior: none&lt;/code&gt;&lt;/strong&gt; on &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt; — prevents pull-to-bounce on mobile, crucial for smooth ScrollTrigger behavior&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;user-select: none&lt;/code&gt;&lt;/strong&gt; on &lt;code&gt;body&lt;/code&gt; — prevents text selection, common in Awwwards showcase sites&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;@media print&lt;/code&gt;&lt;/strong&gt; rules — hides loader, adjusts loader mask typography, switches background to solid chalk, hides scrollbar&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;forced-colors: active&lt;/code&gt;&lt;/strong&gt; overrides — ensures accessibility in Windows High Contrast Mode: simplifies transitions, removes background images, adjusts colors to system defaults&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;preload&lt;/code&gt; with &lt;code&gt;fetchPriority="high"&lt;/code&gt;&lt;/strong&gt; — critical images and fonts preloaded in &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;aria-label&lt;/code&gt; and &lt;code&gt;aria-controls&lt;/code&gt;&lt;/strong&gt; — comprehensive accessibility attributes across navigation, modals, and interactive elements&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;data-*&lt;/code&gt; attributes&lt;/strong&gt; for JS hooks: &lt;code&gt;data-header&lt;/code&gt;, &lt;code&gt;data-glass-bounds&lt;/code&gt;, &lt;code&gt;data-hero-cue&lt;/code&gt;, &lt;code&gt;data-house-art&lt;/code&gt;, &lt;code&gt;data-fab-page&lt;/code&gt;, &lt;code&gt;popoverTarget&lt;/code&gt;, etc.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;popover="auto"&lt;/code&gt;&lt;/strong&gt; — native dialog modals for comparison disclaimer and FAB register modal&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;inert&lt;/code&gt;&lt;/strong&gt; attribute used on &lt;code&gt;#h&lt;/code&gt;, &lt;code&gt;#main&lt;/code&gt; during loading/overlay states to prevent background interaction&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+      &lt;/section&gt;
+
+      &lt;section class="doc" id="readme"&gt;
+        &lt;p class="doc-label"&gt;Clone README&lt;/p&gt;
+&lt;h2 id="dwell-a-new-way-home-static-clone"&gt;Dwell | A new way home — Static Clone&lt;/h2&gt;
+&lt;h3 id="what-this-clone-is"&gt;What this clone is&lt;/h3&gt;
+&lt;p&gt;A faithful, self-contained static clone of the &lt;a href="https://dwell.au/"&gt;Dwell | A new way home&lt;/a&gt; Awwwards Site of the Day, rebuilt purely with HTML, CSS, and vanilla JavaScript. No build step, no build server, no external APIs required — open &lt;code&gt;index.html&lt;/code&gt; directly in a browser.&lt;/p&gt;
+&lt;h3 id="original-site-credit"&gt;Original site credit&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Original website:&lt;/strong&gt; https://dwell.au/&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards page:&lt;/strong&gt; https://www.awwwards.com/sites/dwell-a-new-way-home&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Original design/development&lt;/strong&gt; by Dwell (dwelled)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Images/video&lt;/strong&gt; hosted on Vimeo and Sanity.io CDN&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font:&lt;/strong&gt; Bogart Alt (variable and Latin subsets)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="how-to-open"&gt;How to open&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Ensure you are in the clone directory:
+   &lt;code&gt;bash
+   cd /path/to/2026-12-20-dwell-a-new-way-home&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Open &lt;code&gt;index.html&lt;/code&gt; in any modern browser:
+   &lt;code&gt;bash
+   open index.html   # macOS
+   xdg-open index.html  # Linux
+   start index.html   # Windows&lt;/code&gt;
+   Or simply double-click &lt;code&gt;index.html&lt;/code&gt; in your file explorer.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="project-structure"&gt;Project structure&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;.
+├── index.html              — rebuilt page markup
+├── analysis.md             — technical breakdown of the original
+├── README.md               — this file
+├── css/
+│   ├── reset.css           — CSS reset + base typography
+│   ├── theme.css           — @font-face declarations + CSS variables
+│   ├── base.css            — typography scales (.txt-h1 through .txt-ls)
+│   ├── init.css            — loader (#load, #prg) and component rules
+│   ├── layout.css          — page structure, .page_, .cutout, #gl
+│   ├── header.css          — header, nav, menu-card, wordmark
+│   ├── chrome.css          — cover/#cover, scrollbar (#sb), glass effects
+│   ├── footer.css          — #foo-feature grid layout
+│   ├── fab.css             — floating action button with scroll positioning
+│   ├── cookies.css         — cookie notice styling
+│   ├── home.css            — home-page specific overrides
+│   ├── pages.css           — page-level layouts (about, comparison, etc.)
+│   └── utilities.css       — .section, .txt-*, .bg-*, .skip-link
+├── js/
+│   ├── vendor/
+│   │   ├── gsap.min.js     — GSAP 3 core library (CDN-loaded in index.html)
+│   │   └── ScrollTrigger.min.js — GSAP ScrollTrigger plugin (CDN-loaded)
+│   └── main.js             — custom ScrollTrigger animations
+├── assets/
+│   ├── bogart-alt-latin-08548c5b52877c5a.woff2  — Bogart Alt Latin subset WOFF2
+│   ├── fragment-mono-regular-03840eb52c613576.woff2  — Fragment Mono WOFF2
+│   ├── bogart-alt-variable-352828295aca9ad7.woff2  — Bogart Alt variable font
+│   ├── illustration-*.webp  — hero, steps, comparison and narrative illustrations
+│   ├── video-28b5047f49bb62bb.mp4  — home-steps video
+│   ├── video-*.mp4/webm     — other page videos (some from Vimeo)
+│   ├── menu-how.mp4         — menu “How it works” video
+│   ├── story.mp4            — menu “Our story” video
+│   ├── texture-subtle.webp  — subtle background texture
+│   ├── loader-house.webp    — loader artwork
+│   ├── favicon-96x96.png
+│   ├── favicon.svg
+│   ├── favicon.ico
+│   ├── apple-touch-icon.png
+│   └── site.webmanifest
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id="what-was-faithfully-reproduced"&gt;What was faithfully reproduced&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Full HTML structure&lt;/strong&gt; — all sections (hero, overview, steps, comparison, FAB, modals) replicated from source.html&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS layer architecture&lt;/strong&gt; — all 15 original CSS files (&lt;code&gt;reset.css&lt;/code&gt; through &lt;code&gt;utilities.css&lt;/code&gt;) with &lt;code&gt;@layer&lt;/code&gt; rules preserved&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS custom properties&lt;/strong&gt; — color palette, spacing scale, font variables, icon-unit, header-height all carried over&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Typographic scale&lt;/strong&gt; — fluid type sizes using &lt;code&gt;calc(16*max(1px,min(.0661376vw,.124069svh)))&lt;/code&gt; base and &lt;code&gt;clamp()&lt;/code&gt;/&lt;code&gt;min()&lt;/code&gt;/SVH combinations&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Color palette&lt;/strong&gt; — 12 semantic color variables (&lt;code&gt;--color-night&lt;/code&gt; through &lt;code&gt;--color-ember&lt;/code&gt;) matching the original&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SVG icon system&lt;/strong&gt; — wordmark, cutout, close, play builder symbols&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hero section&lt;/strong&gt; — illustrated background, staggered heading reveal, story underline with &lt;code&gt;data-hero-underline&lt;/code&gt; animation&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scroll-triggered animations&lt;/strong&gt; — GSAP + ScrollTrigger for section reveals, progress bar drawing, FAB positioning&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Loader&lt;/strong&gt; — full-screen preloader with masking and progress bar&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;FAB navigation&lt;/strong&gt; — floating action button with scroll-based positioning, hover states, and modal toggling&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Navigation menu&lt;/strong&gt; — cutout art, menu cards with illustrations and videos, vertical directory navigation&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Home-steps section&lt;/strong&gt; — illustrated steps with icons, descriptions, and "Build for the future / Freedom to move / Value over time" copy&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Comparison chart&lt;/strong&gt; — glass-styled, with year selector radio buttons, disclaimer tooltip, and Dwell vs. buying wealth curves&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Accessibility&lt;/strong&gt; — &lt;code&gt;skip-link&lt;/code&gt;, &lt;code&gt;aria-label&lt;/code&gt;, &lt;code&gt;aria-controls&lt;/code&gt;, &lt;code&gt;aria-live&lt;/code&gt;, &lt;code&gt;inert&lt;/code&gt; attributes, &lt;code&gt;forced-colors&lt;/code&gt; overrides&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preload resources&lt;/strong&gt; — critical images and fonts preloaded with &lt;code&gt;fetchPriority="high"&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive design&lt;/strong&gt; — media queries for 1200px, 700px, 400/800px aspect ratios, portrait/landscape&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="approximations-and-known-differences"&gt;Approximations and known differences&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Video sources&lt;/strong&gt; — Original uses Vimeo-hosted progressive videos (&lt;code&gt;player.vimeo.com/progressive_redirect/...&lt;/code&gt;). This clone uses local &lt;code&gt;.mp4&lt;/code&gt; assets from the &lt;code&gt;assets/&lt;/code&gt; directory for the home-steps video. The hero illustration video is approximated with a static WebP illustration (the original uses a full-width video background).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Some video elements&lt;/strong&gt; — Certain video references in the original (e.g., comparison chart video, footer-wordmark) are approximated with placeholder gradients of the same dimensions, or omitted entirely since the static clone cannot host streaming video from Vimeo.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font fallback&lt;/strong&gt; — Bogart Alt variable font is embedded via WOFF2. If the variable font fails to load, the fallback &lt;code&gt;Georgia, serif&lt;/code&gt; is used. The Latin subset version is preloaded.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;No real interactivity beyond GSAP/ScrollTrigger&lt;/strong&gt; — Certain Awwwards-interactive features (form submissions, dialog modals without &lt;code&gt;popover&lt;/code&gt; support, Vimeo API controls) are approximated with basic GSAP animations and &lt;code&gt;popover="auto"&lt;/code&gt; where supported.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Screen reader optimizations&lt;/strong&gt; — Some &lt;code&gt;aria-label&lt;/code&gt; values are simplified from the original; the original has very detailed screen-reader annotations.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;@layer&lt;/code&gt; organization&lt;/strong&gt; — The cloned CSS files preserve the &lt;code&gt;@layer&lt;/code&gt; structure but may have simplified or consolidated rules compared to the original 15-file set, since they target the rebuilt HTML structure.&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;div class="actions actions-bottom"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-20-dwell-a-new-way-home/"&gt;View the clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://dwell.au/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/dwell-a-new-way-home" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+    </content:encoded>
+      <category>gsap</category>
+      <category>smooth-scroll</category>
+      <category>preloader</category>
+      <category>css-grid</category>
+      <category>canvas</category>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>booleanSequence Clone — GSAP + ScrollTrigger Breakdown</title>
       <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-19-booleansequence.html</link>

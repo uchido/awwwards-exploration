@@ -1,0 +1,1 @@
+@layer components{:where(body:not(:has(>#load:not([hidden]),>#story-player[open]))) [inert] #fab:not(.fab-menu-transition){visibility:hidden}:where(body:not(:has(>#load:not([hidden])))) [aria-busy=true] #fab{visibility:hidden}body:has(.popup,#story-player[open],.builder-dialog[open],#load:not([hidden])) .cookie-notice{visibility:hidden}}

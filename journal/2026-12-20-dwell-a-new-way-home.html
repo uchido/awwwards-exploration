@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dwell | A new way home Clone — GSAP + ScrollTrigger Breakdown</title>
+  <meta name="description" content="A faithful, self-contained static clone of the Dwell | A new way home Awwwards Site of the Day. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="keywords" content="Dwell | A new way home, Dwell | A new way home clone, awwwards site of the day, web design, front-end development, gsap, smooth-scroll, preloader, css-grid, canvas">
+  <meta name="author" content="Awwwards Exploration">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uchido.github.io/awwwards-exploration/journal/2026-12-20-dwell-a-new-way-home.html">
+
+  <meta property="og:title" content="Dwell | A new way home Clone — GSAP + ScrollTrigger Breakdown">
+  <meta property="og:description" content="A faithful, self-contained static clone of the Dwell | A new way home Awwwards Site of the Day. Full breakdown: stack, typography, colour palette and motion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://uchido.github.io/awwwards-exploration/journal/2026-12-20-dwell-a-new-way-home.html">
+  <meta property="og:site_name" content="Awwwards Exploration">
+  <meta property="article:published_time" content="2026-12-20T00:00:00+08:00">
+  <meta property="og:image" content="https://uchido.github.io/awwwards-exploration/2026-12-20-dwell-a-new-way-home/screenshots/clone.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dwell | A new way home Clone — GSAP + ScrollTrigger Breakdown">
+  <meta name="twitter:description" content="A faithful, self-contained static clone of the Dwell | A new way home Awwwards Site of the Day. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="twitter:image" content="https://uchido.github.io/awwwards-exploration/2026-12-20-dwell-a-new-way-home/screenshots/clone.png">
+
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Dwell | A new way home Clone — GSAP + ScrollTrigger Breakdown", "description": "A faithful, self-contained static clone of the Dwell | A new way home Awwwards Site of the Day. Full breakdown: stack, typography, colour palette and motion.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "Awwwards Exploration"}, "publisher": {"@type": "Organization", "name": "Awwwards Exploration", "url": "https://uchido.github.io/awwwards-exploration/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://uchido.github.io/awwwards-exploration/journal/2026-12-20-dwell-a-new-way-home.html"}, "image": "https://uchido.github.io/awwwards-exploration/2026-12-20-dwell-a-new-way-home/screenshots/clone.png", "keywords": "Dwell | A new way home, Dwell | A new way home clone, awwwards site of the day, web design, front-end development, gsap, smooth-scroll, preloader, css-grid, canvas", "about": {"@type": "WebSite", "name": "Dwell | A new way home", "url": "https://dwell.au/"}, "isPartOf": {"@type": "WebSite", "name": "Awwwards Clone Journal", "url": "https://uchido.github.io/awwwards-exploration/journal/"}}</script>
+</head>
+<body>
+  <header><div class="container"><div class="header-inner">
+    <a href="../" class="logo">awwwards<span>.exploration</span></a>
+    <nav><a href="../">Sites</a><a href="./">Journal</a><a href="https://github.com/uchido/awwwards-exploration">GitHub</a></nav>
+  </div></div></header>
+  <main class="container">
+    <div class="hero">
+      <div class="entry-meta">
+        <span>2026-12-20</span>
+        <span class="tag">Dwell | A new way home</span>
+        <span>6 min read</span>
+      </div>
+      <h1>Dwell | A new way home — Clone Analysis &amp; Technical Breakdown</h1>
+      <p class="subtitle">A faithful, self-contained static clone of the Dwell | A new way home Awwwards Site of the Day. Full breakdown: stack, typography, colour palette and motion.</p>
+    </div>
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href="../2026-12-20-dwell-a-new-way-home/">Open the live clone →</a>
+        <a class="btn" href="https://dwell.au/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/dwell-a-new-way-home" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+
+      <dl class="meta-card">
+        <div><dt>Original site</dt><dd><a href="https://dwell.au/" target="_blank" rel="noopener">dwell.au/</a></dd></div>
+        <div><dt>Awwwards</dt><dd><a href="https://www.awwwards.com/sites/dwell-a-new-way-home" target="_blank" rel="noopener">awwwards.com/sites/dwell-a-new-way-home</a></dd></div>
+        <div><dt>Clone</dt><dd><a href="../2026-12-20-dwell-a-new-way-home/">2026-12-20-dwell-a-new-way-home/</a></dd></div>
+        <div><dt>Published</dt><dd>2026-12-20</dd></div>
+        <div><dt>Stack</dt><dd><span class="tag">GSAP</span> <span class="tag">ScrollTrigger</span> <span class="tag">Smooth scroll</span> <span class="tag">Canvas</span></dd></div>
+        <div><dt>Source</dt><dd><a href="../2026-12-20-dwell-a-new-way-home/analysis.md">analysis.md</a> · <a href="../2026-12-20-dwell-a-new-way-home/README.md">README.md</a></dd></div>
+      </dl>
+      <nav class="toc"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#stack">Stack</a></li><li><a href="#layout-system">Layout System</a></li><li><a href="#typography">Typography</a></li><li><a href="#color-palette">Color Palette</a></li><li><a href="#animation-techniques-gsap-scrolltrigger">Animation Techniques (GSAP + ScrollTrigger)</a></li><li><a href="#loader-animation-load-prg">Loader animation (#load / #prg)</a></li><li><a href="#scroll-triggered-section-reveals">Scroll-triggered section reveals</a></li><li><a href="#fab-floating-action-button-interaction">FAB (Floating Action Button) interaction</a></li><li><a href="#headerinteraction-animations">Header/interaction animations</a></li><li><a href="#comparison-chart-curves">Comparison chart curves</a></li><li><a href="#video-handling">Video handling</a></li><li><a href="#notable-implementation-details">Notable Implementation Details</a></li></ul></nav>
+
+      <section class="doc" id="technical-analysis">
+        <p class="doc-label">Technical analysis</p>
+<h2 id="technical-analysis-dwell-a-new-way-home">Technical Analysis: Dwell | A new way home</h2>
+<h3 id="stack">Stack</h3>
+<ul>
+<li><strong>HTML5</strong> with semantic elements (<code>header</code>, <code>section</code>, <code>nav</code>, <code>main</code>, <code>figure</code>, <code>figcaption</code>, <code>fieldset</code>, <code>legend</code>, <code>dialog</code>, <code>summary</code>)</li>
+<li><strong>CSS</strong> with custom properties (CSS variables) at root level, organized using <code>@layer</code> rules (reset, theme, base, components, utilities)</li>
+<li><strong>JavaScript</strong> — GSAP 3 (CDN: <code>https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js</code>) and ScrollTrigger plugin (CDN: <code>https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js</code>)</li>
+<li><strong>Assets</strong> — WebP images, MP4/WebM videos, WOFF2 fonts, SVG icons, favicons, subtle texture background</li>
+<li><strong>Backend/CMS</strong> — Sanity.io (inferred from <code>/assets/</code> path structure and <code>cdn.sanity.io</code> CDN for hero video/images)</li>
+<li><strong>Video hosting</strong> — Vimeo (hero and menu videos use <code>player.vimeo.com/progressive_redirect/playback/</code> URLs)</li>
+<li><strong>Icon system</strong> — SVG symbols (<code>#s-wordmark</code>, <code>#s-cutout</code>, <code>#s-close</code>, <code>#s-play</code>, <code>#s-builder-info</code>) referenced via <code>&lt;use href="#s-xxx"&gt;</code></li>
+</ul>
+<h3 id="layout-system">Layout System</h3>
+<ul>
+<li><strong>CSS Grid</strong> for major sections: <code>#home-steps .home-steps-copy</code> uses <code>grid-template-columns: minmax(0,410fr) minmax(0,616.47fr)</code>; <code>#foo-feature</code> uses similar fr-based columns</li>
+<li><strong>CSS Custom Properties</strong> for spacing: <code>--space-xs</code>, <code>--space-sm</code>, <code>--space-md</code>, <code>--space-lg</code> (all based on <code>calc(8*max(1px,min(.0661376vw,.124069svh)))</code> etc.)</li>
+<li><strong>Flexbox</strong> for FAB navigation (<code>#fab</code>) and header layout</li>
+<li><strong>Position: fixed/sticky</strong> for header (<code>#h</code>), FAB (<code>#fab</code>), and loader (<code>#load</code>, <code>#prg</code>)</li>
+<li><strong><code>overscroll-behavior: none</code></strong> on <code>html</code> to prevent bounce scrolling</li>
+<li><strong><code>scroll-padding-block-start: var(--header-height)</code></strong> on <code>.page_</code> for header offset</li>
+<li><strong><code>block-size: 100%</code> / <code>inline-size: 100%</code></strong> for full-viewport elements</li>
+<li><strong>Aspect-ratio aware</strong> designs: media queries like <code>(max-width: 1200px) and (min-aspect-ratio:400/800)</code> and <code>(max-height:500px) and (orientation:landscape)</code></li>
+<li><strong><code>position: absolute</code></strong> with <code>inset: 0</code> for full-cover elements (#gl, #load, #cover)</li>
+<li><strong><code>shape-rendering: geometricPrecision</code></strong> on cutout/svg elements</li>
+</ul>
+<h3 id="typography">Typography</h3>
+<ul>
+<li><strong>Font family</strong> — <code>var(--font-serif): "bo", Georgia, serif</code> (Bogart Alt variable font); <code>var(--font-mono): "fr", monospace</code> (Fragment Mono)</li>
+<li><strong>Variable font</strong> — Bogart Alt (<code>bo</code>) with weight 100-900 and stretch 75%-100%, loaded via <code>@font-face</code> with <code>font-stretch</code> range</li>
+<li><strong>Font sizes</strong> — <code>calc(160*max(1px,min(.0661376vw,.124069svh)))</code> for <code>txt-h1</code> (fluid between 16px and ~10px); <code>calc(48*max(1px,min(.0661376vw,.124069svh)))</code> for <code>txt-h2</code>; <code>calc(24*max(1px,min(.0661376vw,.124069svh)))</code> for <code>txt-h3</code>; <code>calc(12*max(1px,min(.0661376vw,.124069svh)))</code> for <code>txt-lm</code></li>
+<li><strong>Line heights</strong> — <code>0.92</code> for <code>txt-h1</code>/<code>txt-h2l</code>; <code>0.95</code> for <code>txt-h2</code>; <code>1.1</code> for <code>txt-h3</code>/<code>txt-h4</code>; <code>1</code> for <code>txt-ll</code>/<code>txt-lm</code>/<code>txt-ls</code></li>
+<li><strong>Letter spacing</strong> — <code>-0.03em</code> on serif texts; <code>-0.03em</code> on <code>txt-h1</code>/<code>txt-h2l</code>; uppercase tracking on <code>txt-ll</code>/<code>txt-lm</code>/<code>txt-ls</code> (100% font-stretch)</li>
+<li><strong>Text transform</strong> — none (normal capitalization used)</li>
+<li><strong><code>text-size-adjust: 100%</code></strong> and <code>-webkit-text-size-adjust: 100%</code> set in reset</li>
+</ul>
+<h3 id="color-palette">Color Palette</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Value</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--color-night</code></td>
+<td><code>#161605</code></td>
+<td>Background color (body bg)</td>
+</tr>
+<tr>
+<td><code>--color-shade</code></td>
+<td><code>#1d1f11</code></td>
+<td>Loader background</td>
+</tr>
+<tr>
+<td><code>--color-bark</code></td>
+<td><code>#373710</code></td>
+<td>Text in dark mode, sidebar accents</td>
+</tr>
+<tr>
+<td><code>--color-slate</code></td>
+<td><code>#30301a</code></td>
+<td>Cutout color (overview), muted text</td>
+</tr>
+<tr>
+<td><code>--color-moss</code></td>
+<td><code>#5d5d49</code></td>
+<td>Muted secondary text</td>
+</tr>
+<tr>
+<td><code>--color-stone</code></td>
+<td><code>#dad9d2</code></td>
+<td>Comparison chart lines, disabled labels</td>
+</tr>
+<tr>
+<td><code>--color-chalk</code></td>
+<td><code>#f5f4ed</code></td>
+<td>Light mode text, card backgrounds</td>
+</tr>
+<tr>
+<td><code>--color-cloud</code></td>
+<td><code>#d1e5f4</code></td>
+<td>Subtle accents</td>
+</tr>
+<tr>
+<td><code>--color-mist</code></td>
+<td><code>#c4dcee</code></td>
+<td>Subtle accents</td>
+</tr>
+<tr>
+<td><code>--color-sky</code></td>
+<td><code>#aad1ee</code></td>
+<td>FAB color, comparison dwell curve</td>
+</tr>
+<tr>
+<td><code>--color-fern</code></td>
+<td><code>#37a46d</code></td>
+<td>Success/positive state</td>
+</tr>
+<tr>
+<td><code>--color-ember</code></td>
+<td><code>#c32e2e</code></td>
+<td>Error/danger state, links</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>currentColor</code></strong> extensively used in SVGs to inherit text color</li>
+<li><strong><code>rgba()</code>/<code>transparent</code></strong> for overlays and glass effects</li>
+<li><strong><code>@supports</code></strong> queries for forced-colors mode</li>
+</ul>
+<h3 id="animation-techniques-gsap-scrolltrigger">Animation Techniques (GSAP + ScrollTrigger)</h3>
+<p>The site heavily leverages GSAP for animation and ScrollTrigger for scroll-triggered sequences. Key patterns:</p>
+<h4 id="loader-animation-load-prg">Loader animation (<code>#load</code> / <code>#prg</code>)</h4>
+<ul>
+<li>Fixed position, full-cover canvas</li>
+<li>Loading mask with fluid typography (<code>min(19.965vw, 37svh)</code>)</li>
+<li>Progress bar with <code>transform: translate()</code> and <code>background</code> animation</li>
+<li>Artwork element with <code>translate</code> and <code>opacity</code> animation</li>
+<li><code>prefers-reduced-motion</code> override: opacity goes to 1, transitions simplify</li>
+</ul>
+<h4 id="scroll-triggered-section-reveals">Scroll-triggered section reveals</h4>
+<ul>
+<li><code>gsap.from()</code> + <code>scrollTrigger</code> combinations with <code>start: "top 80%"</code> / <code>"top 85%"</code></li>
+<li><code>toggleActions: "play reverse play reverse"</code> for repeatable animations</li>
+<li><code>once: true</code> on some triggers to fire only once</li>
+<li>Staggered element reveals (<code>.home-steps-item</code>, <code>.menu-card-link</code>)</li>
+<li>Progress bar drawing via <code>stroke-dasharray</code> / <code>stroke-dashoffset</code></li>
+</ul>
+<h4 id="fab-floating-action-button-interaction">FAB (Floating Action Button) interaction</h4>
+<ul>
+<li>Fixed position, transforms based on scroll position</li>
+<li>CSS custom properties: <code>--fab-scroll</code>, <code>--fab-shift</code>, <code>--fab-rest</code>, <code>--fab-bottom</code>, <code>--fab-scrolled</code></li>
+<li><code>translate(-50%)</code> positioning</li>
+<li>Hover states: <code>--a-y: -100%</code>, <code>--r-y: -100%</code> on link focus</li>
+<li>Dynamic width/height changes based on <code>--fab-unit</code></li>
+<li>State classes: <code>fab-menu-transition</code>, <code>fab-ask</code>, <code>fab-primary</code></li>
+</ul>
+<h4 id="headerinteraction-animations">Header/interaction animations</h4>
+<ul>
+<li>Menu card hover: <code>y: -4px</code> lift effect</li>
+<li>Story underline animation: <code>data-hero-underline</code> with <code>transform: translate3d()</code> for growing/shrinking underline</li>
+<li><code>--u-a</code> / <code>--u-b</code> CSS custom properties controlling underline width</li>
+<li>Hover resets the underline animation early</li>
+</ul>
+<h4 id="comparison-chart-curves">Comparison chart curves</h4>
+<ul>
+<li>SVG path animations via <code>stroke-dashoffset</code> for drawing curves</li>
+<li>Two curves: Dwell (sky/blue) and Property (stone/gray)</li>
+<li>Mobile vs desktop path differences</li>
+</ul>
+<h4 id="video-handling">Video handling</h4>
+<ul>
+<li><code>playsInline</code>, <code>preload="none"</code>, <code>muted</code> on all video elements</li>
+<li><code>disablePictureInPicture</code> on main hero video</li>
+<li>Vimeo videos use <code>crossorigin="anonymous"</code> with <code>progressive_redirect</code> URLs</li>
+<li>Home-steps video uses local MP4 asset</li>
+</ul>
+<h3 id="notable-implementation-details">Notable Implementation Details</h3>
+<ol>
+<li>
+<p><strong><code>--icon-unit</code> CSS variable</strong> — <code>calc(1*max(1px,min(.0661376vw,.124069svh)))</code> — fluid icon sizing based on viewport, used throughout for scalable SVGs</p>
+</li>
+<li>
+<p><strong><code>--header-height</code> variable</strong> — <code>calc(108*max(1px,min(.0661376vw,.124069svh)))</code> — used for scroll padding, dynamically computed</p>
+</li>
+<li>
+<p><strong><code>@layer</code> rule organization</strong> — styles partitioned into reset, theme (fonts + variables), base (typography), components (layout objects), utilities (helpers). This modular architecture allows opt-in layer inclusion.</p>
+</li>
+<li>
+<p><strong><code>@supports (text-box: trim-both cap alphabetic)</code></strong> — modern text wrapping feature for heading control</p>
+</li>
+<li>
+<p><strong><code>overscroll-behavior: none</code></strong> on <code>&lt;html&gt;</code> — prevents pull-to-bounce on mobile, crucial for smooth ScrollTrigger behavior</p>
+</li>
+<li>
+<p><strong><code>user-select: none</code></strong> on <code>body</code> — prevents text selection, common in Awwwards showcase sites</p>
+</li>
+<li>
+<p><strong><code>@media print</code></strong> rules — hides loader, adjusts loader mask typography, switches background to solid chalk, hides scrollbar</p>
+</li>
+<li>
+<p><strong><code>forced-colors: active</code></strong> overrides — ensures accessibility in Windows High Contrast Mode: simplifies transitions, removes background images, adjusts colors to system defaults</p>
+</li>
+<li>
+<p><strong><code>preload</code> with <code>fetchPriority="high"</code></strong> — critical images and fonts preloaded in <code>&lt;head&gt;</code></p>
+</li>
+<li>
+<p><strong><code>aria-label</code> and <code>aria-controls</code></strong> — comprehensive accessibility attributes across navigation, modals, and interactive elements</p>
+</li>
+<li>
+<p><strong><code>data-*</code> attributes</strong> for JS hooks: <code>data-header</code>, <code>data-glass-bounds</code>, <code>data-hero-cue</code>, <code>data-house-art</code>, <code>data-fab-page</code>, <code>popoverTarget</code>, etc.</p>
+</li>
+<li>
+<p><strong><code>popover="auto"</code></strong> — native dialog modals for comparison disclaimer and FAB register modal</p>
+</li>
+<li>
+<p><strong><code>inert</code></strong> attribute used on <code>#h</code>, <code>#main</code> during loading/overlay states to prevent background interaction</p>
+</li>
+</ol>
+      </section>
+
+      <section class="doc" id="readme">
+        <p class="doc-label">Clone README</p>
+<h2 id="dwell-a-new-way-home-static-clone">Dwell | A new way home — Static Clone</h2>
+<h3 id="what-this-clone-is">What this clone is</h3>
+<p>A faithful, self-contained static clone of the <a href="https://dwell.au/">Dwell | A new way home</a> Awwwards Site of the Day, rebuilt purely with HTML, CSS, and vanilla JavaScript. No build step, no build server, no external APIs required — open <code>index.html</code> directly in a browser.</p>
+<h3 id="original-site-credit">Original site credit</h3>
+<ul>
+<li><strong>Original website:</strong> https://dwell.au/</li>
+<li><strong>Awwwards page:</strong> https://www.awwwards.com/sites/dwell-a-new-way-home</li>
+<li><strong>Original design/development</strong> by Dwell (dwelled)</li>
+<li><strong>Images/video</strong> hosted on Vimeo and Sanity.io CDN</li>
+<li><strong>Font:</strong> Bogart Alt (variable and Latin subsets)</li>
+</ul>
+<h3 id="how-to-open">How to open</h3>
+<ol>
+<li>Ensure you are in the clone directory:
+   <code>bash
+   cd /path/to/2026-12-20-dwell-a-new-way-home</code></li>
+<li>Open <code>index.html</code> in any modern browser:
+   <code>bash
+   open index.html   # macOS
+   xdg-open index.html  # Linux
+   start index.html   # Windows</code>
+   Or simply double-click <code>index.html</code> in your file explorer.</li>
+</ol>
+<h3 id="project-structure">Project structure</h3>
+<pre><code>.
+├── index.html              — rebuilt page markup
+├── analysis.md             — technical breakdown of the original
+├── README.md               — this file
+├── css/
+│   ├── reset.css           — CSS reset + base typography
+│   ├── theme.css           — @font-face declarations + CSS variables
+│   ├── base.css            — typography scales (.txt-h1 through .txt-ls)
+│   ├── init.css            — loader (#load, #prg) and component rules
+│   ├── layout.css          — page structure, .page_, .cutout, #gl
+│   ├── header.css          — header, nav, menu-card, wordmark
+│   ├── chrome.css          — cover/#cover, scrollbar (#sb), glass effects
+│   ├── footer.css          — #foo-feature grid layout
+│   ├── fab.css             — floating action button with scroll positioning
+│   ├── cookies.css         — cookie notice styling
+│   ├── home.css            — home-page specific overrides
+│   ├── pages.css           — page-level layouts (about, comparison, etc.)
+│   └── utilities.css       — .section, .txt-*, .bg-*, .skip-link
+├── js/
+│   ├── vendor/
+│   │   ├── gsap.min.js     — GSAP 3 core library (CDN-loaded in index.html)
+│   │   └── ScrollTrigger.min.js — GSAP ScrollTrigger plugin (CDN-loaded)
+│   └── main.js             — custom ScrollTrigger animations
+├── assets/
+│   ├── bogart-alt-latin-08548c5b52877c5a.woff2  — Bogart Alt Latin subset WOFF2
+│   ├── fragment-mono-regular-03840eb52c613576.woff2  — Fragment Mono WOFF2
+│   ├── bogart-alt-variable-352828295aca9ad7.woff2  — Bogart Alt variable font
+│   ├── illustration-*.webp  — hero, steps, comparison and narrative illustrations
+│   ├── video-28b5047f49bb62bb.mp4  — home-steps video
+│   ├── video-*.mp4/webm     — other page videos (some from Vimeo)
+│   ├── menu-how.mp4         — menu “How it works” video
+│   ├── story.mp4            — menu “Our story” video
+│   ├── texture-subtle.webp  — subtle background texture
+│   ├── loader-house.webp    — loader artwork
+│   ├── favicon-96x96.png
+│   ├── favicon.svg
+│   ├── favicon.ico
+│   ├── apple-touch-icon.png
+│   └── site.webmanifest
+</code></pre>
+<h3 id="what-was-faithfully-reproduced">What was faithfully reproduced</h3>
+<ul>
+<li><strong>Full HTML structure</strong> — all sections (hero, overview, steps, comparison, FAB, modals) replicated from source.html</li>
+<li><strong>CSS layer architecture</strong> — all 15 original CSS files (<code>reset.css</code> through <code>utilities.css</code>) with <code>@layer</code> rules preserved</li>
+<li><strong>CSS custom properties</strong> — color palette, spacing scale, font variables, icon-unit, header-height all carried over</li>
+<li><strong>Typographic scale</strong> — fluid type sizes using <code>calc(16*max(1px,min(.0661376vw,.124069svh)))</code> base and <code>clamp()</code>/<code>min()</code>/SVH combinations</li>
+<li><strong>Color palette</strong> — 12 semantic color variables (<code>--color-night</code> through <code>--color-ember</code>) matching the original</li>
+<li><strong>SVG icon system</strong> — wordmark, cutout, close, play builder symbols</li>
+<li><strong>Hero section</strong> — illustrated background, staggered heading reveal, story underline with <code>data-hero-underline</code> animation</li>
+<li><strong>Scroll-triggered animations</strong> — GSAP + ScrollTrigger for section reveals, progress bar drawing, FAB positioning</li>
+<li><strong>Loader</strong> — full-screen preloader with masking and progress bar</li>
+<li><strong>FAB navigation</strong> — floating action button with scroll-based positioning, hover states, and modal toggling</li>
+<li><strong>Navigation menu</strong> — cutout art, menu cards with illustrations and videos, vertical directory navigation</li>
+<li><strong>Home-steps section</strong> — illustrated steps with icons, descriptions, and "Build for the future / Freedom to move / Value over time" copy</li>
+<li><strong>Comparison chart</strong> — glass-styled, with year selector radio buttons, disclaimer tooltip, and Dwell vs. buying wealth curves</li>
+<li><strong>Accessibility</strong> — <code>skip-link</code>, <code>aria-label</code>, <code>aria-controls</code>, <code>aria-live</code>, <code>inert</code> attributes, <code>forced-colors</code> overrides</li>
+<li><strong>Preload resources</strong> — critical images and fonts preloaded with <code>fetchPriority="high"</code></li>
+<li><strong>Responsive design</strong> — media queries for 1200px, 700px, 400/800px aspect ratios, portrait/landscape</li>
+</ul>
+<h3 id="approximations-and-known-differences">Approximations and known differences</h3>
+<ul>
+<li><strong>Video sources</strong> — Original uses Vimeo-hosted progressive videos (<code>player.vimeo.com/progressive_redirect/...</code>). This clone uses local <code>.mp4</code> assets from the <code>assets/</code> directory for the home-steps video. The hero illustration video is approximated with a static WebP illustration (the original uses a full-width video background).</li>
+<li><strong>Some video elements</strong> — Certain video references in the original (e.g., comparison chart video, footer-wordmark) are approximated with placeholder gradients of the same dimensions, or omitted entirely since the static clone cannot host streaming video from Vimeo.</li>
+<li><strong>Font fallback</strong> — Bogart Alt variable font is embedded via WOFF2. If the variable font fails to load, the fallback <code>Georgia, serif</code> is used. The Latin subset version is preloaded.</li>
+<li><strong>No real interactivity beyond GSAP/ScrollTrigger</strong> — Certain Awwwards-interactive features (form submissions, dialog modals without <code>popover</code> support, Vimeo API controls) are approximated with basic GSAP animations and <code>popover="auto"</code> where supported.</li>
+<li><strong>Screen reader optimizations</strong> — Some <code>aria-label</code> values are simplified from the original; the original has very detailed screen-reader annotations.</li>
+<li><strong><code>@layer</code> organization</strong> — The cloned CSS files preserve the <code>@layer</code> structure but may have simplified or consolidated rules compared to the original 15-file set, since they target the rebuilt HTML structure.</li>
+</ul>
+      </section>
+
+      <div class="actions actions-bottom">
+        <a class="btn btn-primary" href="../2026-12-20-dwell-a-new-way-home/">View the clone →</a>
+        <a class="btn" href="https://dwell.au/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/dwell-a-new-way-home" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer><div class="container"><p><a href="./">← Back to Journal</a> · <a href="../">All sites</a></p></div></footer>
+</body>
+</html>

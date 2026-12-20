@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-20",
+    "slug": "2026-12-20-dwell-a-new-way-home",
+    "title": "Dwell | A new way home Clone — GSAP + ScrollTrigger Breakdown",
+    "site_name": "Dwell | A new way home",
+    "site_url": "https://dwell.au/",
+    "awwwards_url": "https://www.awwwards.com/sites/dwell-a-new-way-home",
+    "excerpt": "A faithful, self-contained static clone of the Dwell | A new way home Awwwards Site of the Day, rebuilt purely with HTML, CSS.",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "6 min",
+    "tags": [
+      "gsap",
+      "smooth-scroll",
+      "preloader",
+      "css-grid",
+      "canvas"
+    ],
+    "stack": [
+      "GSAP",
+      "ScrollTrigger",
+      "Smooth scroll",
+      "Canvas"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-20-dwell-a-new-way-home/screenshots/clone.png",
+    "content_path": "2026-12-20-dwell-a-new-way-home.html"
+  },
+  {
     "date": "2026-12-19",
     "slug": "2026-12-19-booleansequence",
     "title": "booleanSequence Clone — GSAP + ScrollTrigger Breakdown",
