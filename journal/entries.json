@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-21",
+    "slug": "2026-12-21-baseline-studio",
+    "title": "Baseline Studio Clone — Next.js + GSAP Breakdown",
+    "site_name": "Baseline Studio",
+    "site_url": "https://www.baseline.agency/",
+    "awwwards_url": "https://www.awwwards.com/sites/baseline-studio",
+    "excerpt": "This is a faithful, self-contained static clone of the Baseline Studio website (baseline.agency/).",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "7 min",
+    "tags": [
+      "next.js",
+      "gsap",
+      "smooth-scroll",
+      "tailwind",
+      "parallax"
+    ],
+    "stack": [
+      "Next.js",
+      "React",
+      "GSAP",
+      "ScrollTrigger"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-21-baseline-studio/screenshots/clone.png",
+    "content_path": "2026-12-21-baseline-studio.html"
+  },
+  {
     "date": "2026-12-20",
     "slug": "2026-12-20-dwell-a-new-way-home",
     "title": "Dwell | A new way home Clone — GSAP + ScrollTrigger Breakdown",

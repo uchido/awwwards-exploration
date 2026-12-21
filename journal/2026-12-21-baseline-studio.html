@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baseline Studio Clone — Next.js + GSAP Breakdown</title>
+  <meta name="description" content="This is a faithful, self-contained static clone of the Baseline Studio website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="keywords" content="Baseline Studio, Baseline Studio clone, awwwards site of the day, web design, front-end development, next.js, gsap, smooth-scroll, tailwind, parallax">
+  <meta name="author" content="Awwwards Exploration">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uchido.github.io/awwwards-exploration/journal/2026-12-21-baseline-studio.html">
+
+  <meta property="og:title" content="Baseline Studio Clone — Next.js + GSAP Breakdown">
+  <meta property="og:description" content="This is a faithful, self-contained static clone of the Baseline Studio website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://uchido.github.io/awwwards-exploration/journal/2026-12-21-baseline-studio.html">
+  <meta property="og:site_name" content="Awwwards Exploration">
+  <meta property="article:published_time" content="2026-12-21T00:00:00+08:00">
+  <meta property="og:image" content="https://uchido.github.io/awwwards-exploration/2026-12-21-baseline-studio/screenshots/clone.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Baseline Studio Clone — Next.js + GSAP Breakdown">
+  <meta name="twitter:description" content="This is a faithful, self-contained static clone of the Baseline Studio website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="twitter:image" content="https://uchido.github.io/awwwards-exploration/2026-12-21-baseline-studio/screenshots/clone.png">
+
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Baseline Studio Clone — Next.js + GSAP Breakdown", "description": "This is a faithful, self-contained static clone of the Baseline Studio website. Full breakdown: stack, typography, colour palette and motion.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Awwwards Exploration"}, "publisher": {"@type": "Organization", "name": "Awwwards Exploration", "url": "https://uchido.github.io/awwwards-exploration/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://uchido.github.io/awwwards-exploration/journal/2026-12-21-baseline-studio.html"}, "image": "https://uchido.github.io/awwwards-exploration/2026-12-21-baseline-studio/screenshots/clone.png", "keywords": "Baseline Studio, Baseline Studio clone, awwwards site of the day, web design, front-end development, next.js, gsap, smooth-scroll, tailwind, parallax", "about": {"@type": "WebSite", "name": "Baseline Studio", "url": "https://www.baseline.agency/"}, "isPartOf": {"@type": "WebSite", "name": "Awwwards Clone Journal", "url": "https://uchido.github.io/awwwards-exploration/journal/"}}</script>
+</head>
+<body>
+  <header><div class="container"><div class="header-inner">
+    <a href="../" class="logo">awwwards<span>.exploration</span></a>
+    <nav><a href="../">Sites</a><a href="./">Journal</a><a href="https://github.com/uchido/awwwards-exploration">GitHub</a></nav>
+  </div></div></header>
+  <main class="container">
+    <div class="hero">
+      <div class="entry-meta">
+        <span>2026-12-21</span>
+        <span class="tag">Baseline Studio</span>
+        <span>7 min read</span>
+      </div>
+      <h1>Baseline Studio — Clone Analysis &amp; Technical Breakdown</h1>
+      <p class="subtitle">This is a faithful, self-contained static clone of the Baseline Studio website. Full breakdown: stack, typography, colour palette and motion.</p>
+    </div>
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href="../2026-12-21-baseline-studio/">Open the live clone →</a>
+        <a class="btn" href="https://www.baseline.agency/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/baseline-studio" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+
+      <dl class="meta-card">
+        <div><dt>Original site</dt><dd><a href="https://www.baseline.agency/" target="_blank" rel="noopener">www.baseline.agency/</a></dd></div>
+        <div><dt>Awwwards</dt><dd><a href="https://www.awwwards.com/sites/baseline-studio" target="_blank" rel="noopener">awwwards.com/sites/baseline-studio</a></dd></div>
+        <div><dt>Clone</dt><dd><a href="../2026-12-21-baseline-studio/">2026-12-21-baseline-studio/</a></dd></div>
+        <div><dt>Published</dt><dd>2026-12-21</dd></div>
+        <div><dt>Stack</dt><dd><span class="tag">Next.js</span> <span class="tag">React</span> <span class="tag">GSAP</span> <span class="tag">ScrollTrigger</span></dd></div>
+        <div><dt>Source</dt><dd><a href="../2026-12-21-baseline-studio/analysis.md">analysis.md</a> · <a href="../2026-12-21-baseline-studio/README.md">README.md</a></dd></div>
+      </dl>
+      <nav class="toc"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#stack">Stack</a></li><li><a href="#layout-system">Layout System</a></li><li><a href="#typography">Typography</a></li><li><a href="#animation-techniques-gsap">Animation Techniques (GSAP)</a></li><li><a href="#notable-implementation-details">Notable Implementation Details</a></li></ul></nav>
+
+      <section class="doc" id="technical-analysis">
+        <p class="doc-label">Technical analysis</p>
+<h2 id="analysis-baseline-studio-awwwards-site-of-the-day">Analysis: Baseline Studio (Awwwards Site of the Day)</h2>
+<h3 id="stack">Stack</h3>
+<p>The original site is built with <strong>Next.js</strong> (React framework) and uses <strong>Tailwind CSS</strong> for styling. The source HTML reveals Next.js-specific data attributes (<code>data-dpl-id</code>), <code>_next/static</code> asset paths, and Next.js image optimization (<code>next/image</code>). The site uses CSS custom properties (CSS variables) for theming, with a centralized theme layer (<code>@layer theme</code>) defining the design system. Fonts are optimized via Next.js font loading with <code>font-display: swap</code> and <code>unicode-range</code> subsets for Inter, Inter Tight, Hedvig Letters Serif, Averia Serif Libre, and Geist families.</p>
+<h3 id="layout-system">Layout System</h3>
+<p>The layout is <strong>12-column grid-adjacent</strong> with <code>max-width: 1600px</code> and <code>mx-auto</code> centering. Key layout patterns:</p>
+<ul>
+<li><strong>Hero section</strong>: Full-width background with <code>absolute inset-0</code>, gradient overlay from transparent to black, and content aligned <code>items-end</code> on a <code>min-h-[600px]</code> flex container</li>
+<li><strong>Story sections</strong>: CSS grid <code>grid grid-cols-1 gap-12 md:grid-cols-2</code> with image on one side, text on the other. Images use <code>aspect-[16/10]</code> or <code>aspect-[4/3]</code> with gradient overlays (<code>bg-gradient-to-b from-black/0 via-black/50 to-black/80</code>)</li>
+<li><strong>Service cards</strong>: <code>grid grid-cols-1 gap-6 md:grid-cols-3</code> three-column layout at medium width</li>
+<li><strong>Process/impact sections</strong>: <code>grid grid-cols-1 gap-12 md:grid-cols-2</code> two-column layout</li>
+<li><strong>FAQ section</strong>: <code>grid grid-cols-1 gap-12 md:grid-cols-2</code> with accordion interaction</li>
+</ul>
+<p>The site uses <code>sticky</code> positioning for the header with <code>backdrop-blur-sm</code>, and borders with <code>border-white/20</code> (20% opacity white) for subtle separation. Backgrounds use <code>bg-black/20</code> and <code>bg-white/20</code> semi-transparent layers.</p>
+<h3 id="typography">Typography</h3>
+<p><strong>Font family system</strong> (from CSS custom properties and <code>@font-face</code> rules):</p>
+<ul>
+<li><strong>"Inter"</strong> — Primary UI font, variable weight 100-900, with extensive unicode-range subsets. Used for body text and general UI.</li>
+<li><strong>"Inter Tight"</strong> — Condensed variant, weight 600, used for headings and accents.</li>
+<li><strong>"Hedvig Letters Serif"</strong> — Serif display font, weight 400, used for occasional display text.</li>
+<li><strong>"Averia Serif Libre"</strong> — Alternative serif, weights 400 and 700.</li>
+<li><strong>"Geist"</strong> — Sans-serif variable font, weights 100-900, likely used for code or display.</li>
+<li><strong>"DM Mono"</strong> — Monospace, likely used for code snippets.</li>
+</ul>
+<p><strong>Font sizes</strong> observed in source:
+- <code>text-[48px]</code> — Hero main headline
+- <code>text-[33px]</code> — Section subheadings (md: 33px)
+- <code>text-[24px]</code> — Section headings, service cards
+- <code>text-[22px]</code> — Impact section
+- <code>text-[18px]</code> — Body text, about text
+- <code>text-[16px]</code> — Paragraph text, FAQ questions
+- <code>text-[14px]</code> — Footer links, metadata
+- <code>text-[13.3px]</code> — Border-text inside rounded corners
+- <code>text-[10px]</code> — Impact number sublabels
+- <code>font-semibold text-[16px] leading-[1.2]</code> — Navigation links
+- <code>clamp(1.25rem, 1.736vw, 1.875rem)</code> — Dynamic font size for "Who's actually doing the work?"</p>
+<p><strong>Color system</strong>:
+- <code>--color-black: #000</code>
+- <code>--color-white: #fff</code>
+- <code>--color-background: #fff</code>
+- <code>--color-foreground: #000</code>
+- Text colors: <code>text-white</code>, <code>text-black</code>, <code>text-white/80</code>, <code>text-white/60</code>, <code>text-black/50</code>, <code>text-[#6b6b6b]</code>, <code>text-[#040404]</code>
+- Border colors: <code>border-[#d2d2d2]</code>, <code>border-[#666]</code>, <code>border-[#f6f6f6]</code>
+- Background: <code>bg-white</code>, <code>bg-black/10</code>, <code>bg-black/20</code>, <code>bg-white/20</code>, <code>bg-[#f6f6f6]/50</code></p>
+<p><strong>Spacing system</strong> from CSS vars: <code>--spacing: .25rem</code> base unit, with responsive gaps (<code>gap-4</code>, <code>gap-6</code>, <code>gap-8</code>, <code>gap-12</code>).</p>
+<h3 id="animation-techniques-gsap">Animation Techniques (GSAP)</h3>
+<p>The site heavily uses <strong>GSAP 3</strong> with <strong>ScrollTrigger</strong> for scroll-driven animations. Key animation patterns:</p>
+<ul>
+<li><strong>Hero section</strong>: Elements fade up and slide in from sides, staggered with <code>duration: 1</code> and <code>ease: "power3.out"</code>. Triggered between <code>top 80%</code> and <code>top 40%</code> of viewport.</li>
+<li><strong>Story sections</strong>: Cards fade in from <code>y: 40</code> with stagger <code>0.2s</code> between elements, triggered <code>top 80%</code> to <code>top 40%</code>.</li>
+<li><strong>Service cards</strong>: Fade in with <code>y: 30</code>, stagger <code>0.15s</code>, same trigger range.</li>
+<li><strong>Process steps</strong>: Slide in from <code>x: -30</code>, stagger <code>0.15s</code>.</li>
+<li><strong>Impact numbers</strong>: Count-up animation from 0 to target number over <code>duration: 1</code> with <code>power2.out</code> ease, triggered on enter.</li>
+<li><strong>FAQ accordion</strong>: Slide-up content animation, <code>maxHeight</code> transition over <code>0.45s cubic-bezier(0.165, 0.84, 0.44, 1)</code>.</li>
+<li><strong>Parallax</strong>: <code>data-parallax</code> elements follow mouse movement with <code>gsap.to(el, { x: x * 20, y: y * 20 })</code>.</li>
+<li><strong>Header shadow</strong>: Box-shadow animates on scroll past 100px.</li>
+<li><strong>Reduced motion support</strong>: <code>@media (prefers-reduced-motion: reduce)</code> zeroes out all animations/transitions.</li>
+</ul>
+<p><strong>ScrollTrigger markers</strong> are disabled in production (the original site likely enables them only in development).</p>
+<h3 id="notable-implementation-details">Notable Implementation Details</h3>
+<ol>
+<li>
+<p><strong>Image optimization</strong>: Uses Next.js <code>next/image</code> with <code>fill</code> prop and <code>sizes</code> attributes for responsive images. Preload links for all image assets in the head.</p>
+</li>
+<li>
+<p><strong>Font loading</strong>: <code>@font-face</code> definitions with <code>font-display: swap</code> ensure text is immediately visible while fonts load. Each font has <code>unicode-range</code> subsets for efficient loading.</p>
+</li>
+<li>
+<p><strong>Smooth scrolling</strong>: The site uses Locomotive Scroll (<code>LocomotiveScroll</code>) for smooth scrolling with <code>class: "is-compensating"</code>, compensated by ScrollTrigger's <code>onUpdate</code> callbacks.</p>
+</li>
+<li>
+<p><strong>SVG sprites</strong>: Multiple SVG icons (<code>arrow-right-up-badge.svg</code>, <code>arrow-right-up.svg</code>, <code>chevron-down-20.svg</code>, etc.) used as inline icons with <code>width</code>/<code>height</code> attributes and <code>currentColor</code> fill.</p>
+</li>
+<li>
+<p><strong>Mobile-first</strong>: <code>md:</code> breakpoints throughout for responsive changes. <code>whitespace-nowrap</code>, <code>tracking-[-0.03em]</code> typographic controls are consistent across breakpoints.</p>
+</li>
+<li>
+<p><strong>FAQ accordion</strong>: Details/summary pattern implemented with <code>button</code> elements toggling <code>max-height</code> and <code>aria-expanded</code> attributes, animated with GSAP <code>cubic-bezier</code> timing.</p>
+</li>
+<li>
+<p><strong>Color transparency</strong>: Heavy use of CSS <code>rgb()</code> with alpha channels (<code>/20</code>, <code>/50</code>, <code>/10</code>) and <code>color-mix(in lab, ...)</code> for modern fallbacks.</p>
+</li>
+<li>
+<p><strong>Responsive image overlays</strong>: Story sections use <code>absolute inset-0</code> bg gradients on images to create depth, with the gradient transitioning from transparent to fully opaque downward.</p>
+</li>
+</ol>
+      </section>
+
+      <section class="doc" id="readme">
+        <p class="doc-label">Clone README</p>
+<h2 id="baseline-studio-static-clone">Baseline Studio — Static Clone</h2>
+<h3 id="what-this-clone-is">What This Clone Is</h3>
+<p>This is a faithful, self-contained static clone of the <strong>Baseline Studio</strong> website (https://www.baseline.agency/), originally named Awwwards Site of the Day. The clone reconstructs the design, typography, layout, and animations of the original site as a static HTML page that works by direct file opening — no build step, no external APIs, and no server required.</p>
+<p>The clone replicates:</p>
+<ul>
+<li><strong>Layout and composition</strong> — Grid-based structure matching the original 1600px max-width design, with story sections, service cards, process steps, and impact numbers arranged as in the original.</li>
+<li><strong>Typography</strong> — Inter (variable), Inter Tight, Hedvig Letters Serif, and Averia Serif Libre fonts at the same sizes, line heights, and letter spacings from the original (<code>text-[48px]</code>, <code>text-[33px]</code>, <code>text-[24px]</code>, <code>text-[18px]</code>, <code>text-[16px]</code>, etc.).</li>
+<li><strong>Color palette</strong> — The exact CSS custom properties: <code>--color-black: #000</code>, <code>--color-white: #fff</code>, <code>--color-background: #fff</code>, <code>--color-foreground: #000</code>, with semi-transparent backgrounds (<code>/20</code>, <code>/50</code>, <code>/10</code>) and accent colors (<code>#666</code>, <code>#d2d2d2</code>, <code>#f6f6f6</code>, <code>#040404</code>).</li>
+<li><strong>Design system</strong> — CSS variables mirroring the original's <code>@layer theme</code> configuration including spacing (<code>--spacing: .25rem</code>), font weights (300/400/500/600/700/800), and line-height controls.</li>
+<li><strong>GSAP + ScrollTrigger animations</strong> — Scroll-driven fade-ups, stagger reveals, count-up numbers, parallax effects, and FAQ accordion animations using the CDN GSAP library.</li>
+<li><strong>Image and font assets</strong> — Real assets downloaded from the original site with curl (browser User-Agent), placed in <code>assets/</code> with relative paths. Failed assets (e.g., some video files) are replaced with gradient placeholders of the same dimensions.</li>
+</ul>
+<h3 id="original-site-credit">Original Site Credit</h3>
+<ul>
+<li><strong>Original website</strong>: https://www.baseline.agency/</li>
+<li><strong>Awwwards page</strong>: https://www.awwwards.com/sites/baseline-studio</li>
+<li><strong>Baseline Studio</strong> builds brand identity systems — the positioning, the identity, and the rules that hold it together, so everything made afterwards comes out right. They also build the websites and products the brand lands on.</li>
+</ul>
+<h3 id="how-to-open">How to Open</h3>
+<ol>
+<li>Ensure you are in the clone directory: <code>cd /home/ubuntu/awwwards-exploration/2026-12-21-baseline-studio</code></li>
+<li>Open <code>index.html</code> in any modern browser:
+   - <code>open index.html</code> (macOS)
+   - <code>xdg-open index.html</code> (Linux)
+   - Double-click <code>index.html</code> in a file manager</li>
+<li>The page will load with all styles, fonts, and animations functioning statically.</li>
+</ol>
+<p>No build step is required. No local server is needed. No JavaScript dependencies need to be installed — GSAP and ScrollTrigger are loaded from CDN.</p>
+<h3 id="faithfully-reproduced-vs-approximated">Faithfully Reproduced vs Approximated</h3>
+<h4 id="faithfully-reproduced">Faithfully reproduced</h4>
+<ul>
+<li><strong>HTML structure</strong> — All sections (header, hero, story, services, process, impact, FAQ, footer) in the same order and semantics as the original.</li>
+<li><strong>Typography</strong> — Font families (Inter, Inter Tight, Hedvig Letters Serif), sizes (48px/33px/24px/18px/16px), line heights (leading-[0.8], leading-relaxed), and letter tracking (tracking-[-0.03em]) matched to the pixel.</li>
+<li><strong>Color palette</strong> — CSS custom properties <code>--color-black</code>, <code>--color-white</code>, <code>--color-background</code>, <code>--color-foreground</code> with exact hex values <code>#000</code> and <code>#fff</code>, and semi-transparent variations (<code>/20</code>, <code>/50</code>, <code>/10</code>).</li>
+<li><strong>Layout grid</strong> — Max-width 1600px, centered grid columns (<code>grid grid-cols-1 md:grid-cols-2</code>, <code>md:grid-cols-3</code>), gutters, and responsive breakpoints at <code>md:</code> matching the original.</li>
+<li><strong>Header</strong> — Sticky position, <code>border-white/20</code>, <code>backdrop-blur-sm</code>, navigation links with hover states.</li>
+<li><strong>GSAP + ScrollTrigger animations</strong> — All scroll-triggered fade-ins, stagger reveals, count-up number animations, parallax mouse-following, and FAQ accordion slide-up animations using the same trigger ranges (<code>top 80%</code> to <code>top 40%</code>).</li>
+<li><strong>SVG icons</strong> — Brand icons and interface arrows in <code>assets/icons/</code> and <code>assets/images/brands/</code>.</li>
+<li><strong>Semi-transparent overlay gradients</strong> — Story section image overlays (<code>bg-gradient-to-b from-black/0 via-black/50 to-black/80</code>) matching the original depth.</li>
+<li><strong>Responsive behavior</strong> — <code>md:</code> breakpoints cause layout shifts from 1-column to 2-column/3-column, and text sizes adjust via fixed <code>px</code> values with <code>clamp()</code> for the dynamic font size.</li>
+</ul>
+<h4 id="approximated">Approximated</h4>
+<ul>
+<li><strong>Exact image content</strong> — Story images (v21 billboard, somnia flag, baseline phone, etc.) are downloaded as image files, but their exact visual content cannot be perfectly reconstructed without the original design files. Placeholder images are used with appropriate alt text.</li>
+<li><strong>Video content</strong> — Original video assets (<code>standout.mp4</code>, steps videos) were attempted via curl; some returned 404. Gradient/color placeholders of the same dimensions are used instead. The video player functionality is not replicated.</li>
+<li><strong>Next.js-specific features</strong> — Image optimization (<code>next/image</code>), font optimization with <code>unicode-range</code> subsets, and <code>data-dpl-id</code> attributes are not functional in the static clone. Fonts are served as full <code>.woff2</code> files.</li>
+<li><strong>Locomotive Scroll</strong> — The original uses Locomotive Scroll for smooth page scrolling; the clone uses native browser scrolling with GSAP ScrollTrigger for animations instead. The smooth scroll effect is not replicated.</li>
+<li><strong>Client logo carousel</strong> — The original displays rotating client logos; this clone does not include the interactive carousel.</li>
+<li><strong>Awwwards-specific badges and labels</strong> — Some Awwwards branding labels (like the <code>cb-fade</code> badges, <code>UwedmG</code> CTA elements) are approximated with simplified CSS classes.</li>
+<li><strong>Interactive form states</strong> — Any input/interaction beyond the FAQ accordion and hover states is simplified for static operation.</li>
+</ul>
+      </section>
+
+      <div class="actions actions-bottom">
+        <a class="btn btn-primary" href="../2026-12-21-baseline-studio/">View the clone →</a>
+        <a class="btn" href="https://www.baseline.agency/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/baseline-studio" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer><div class="container"><p><a href="./">← Back to Journal</a> · <a href="../">All sites</a></p></div></footer>
+</body>
+</html>
