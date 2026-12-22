@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en" data-wf-page="6a2d51f45ce6148dcfffd71a">
+<head>
+  <meta charset="utf-8"/>
+  <title>Home</title>
+  <meta content="Instant access to the world's capital. Become a Pilot and launch your first fund in minutes. Join top performers managing $1.2B+ in assets." name="description"/>
+  <meta content="Home" property="og:title"/>
+  <meta content="Instant access to the world's capital. Become a Pilot and launch your first fund in minutes. Join top performers managing $1.2B+ in assets." property="og:description"/>
+  <meta content="https://cdn.prod.website-files.com/6a07168d6f6cfe1d38b6d627/6aaa483aff36a36f967db040_og-new.webp" property="og:image"/>
+  <meta content="Home" name="twitter:title"/>
+  <meta content="Instant access to the world's capital. Become a Pilot and launch your first fund in minutes. Join top performers managing $1.2B+ in assets." name="twitter:description"/>
+  <meta content="https://cdn.prod.website-files.com/6a07168d6f6cfe1d38b6d627/6aaa483aff36a36f967db040_og-new.webp" name="twitter:image"/>
+  <meta property="og:type" content="website"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://cdn.prod.website-files.com" crossorigin="anonymous"/>
+
+  <!-- Font preload -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/FKGROTESK-REGULAR.woff2"/>
+
+  <style>
+    html,
+    body {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+      display: none;
+    }
+
+    [data-start='hidden'] {
+      opacity: 0;
+      transition: opacity 0.1s ease 0.1s;
+    }
+    html.is-ready [data-start='hidden'] {
+      opacity: 1;
+    }
+  </style>
+
+  <style>
+    :root {
+      --font-primary: "FKGrotesk", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segou UI Emoji", "Segoe UI Symbol";
+      --color-primary-light: #f1f2f3;
+      --color-primary-light-muted: color-mix(in srgb, var(--color-primary-light) 60%, transparent);
+      --color-primary-light-subtle: color-mix(in srgb, var(--color-primary-light) 40%, transparent);
+      --color-primary-dark: #0d0d0d;
+      --color-primary-dark-muted: color-mix(in srgb, var(--color-primary-dark) 60%, transparent);
+      --color-primary-dark-subtle: color-mix(in srgb, var(--color-primary-dark) 35%, transparent);
+      --color-surface-background: #0d0d0d;
+      --color-bg: #0d0d0d;
+      --color-bg-elevated: #0d0d0d;
+      --color-bg-muted: rgba(13, 13, 13, 0.8);
+      --color-fg: #fcfcfc;
+      --color-fg-muted: color-mix(in srgb, var(--color-fg) 60%, transparent);
+      --color-fg-subtle: color-mix(in srgb, var(--color-fg) 40%, transparent);
+      --color-border: #ffffff26;
+      --color-border-subtle: #ffffff1a;
+      --color-green: #3b8847;
+      --spacing: .25rem;
+      --gap: 1em;
+      --spacing-fluid-xxs: clamp(.625rem, .578571rem + .190476vw, .75rem);
+      --spacing-fluid-xs: clamp(1.5rem, 1.40714rem + .380952vw, 1.75rem);
+      --spacing-fluid-small: clamp(2.5rem, 2.12857rem + 1.52381vw, 3.5rem);
+      --spacing-fluid-medium: clamp(3.5rem, 2.94286rem + 2.28571vw, 5rem);
+      --spacing-fluid-default: clamp(5rem, 4.07143rem + 3.80952vw, 7.5rem);
+      --spacing-fluid-big: clamp(7.5rem, 7.03571rem + 1.90476vw, 8.75rem);
+      --transition-duration-fast: .15s;
+      --transition-duration: .3s;
+      --transition-duration-medium: .45s;
+      --transition-duration-slow: .6s;
+      --transition-duration-slower: .9s;
+      --transition-duration-slowest: 1.2s;
+      --ease-in-sine: cubic-bezier(.47,0,.745,.715);
+      --ease-out-sine: cubic-bezier(.39,.575,.565,1);
+      --ease-in-out-sine: cubic-bezier(.445,.05,.55,.95);
+      --ease-in-quad: cubic-bezier(.55,.085,.68,.53);
+      --ease-out-quad: cubic-bezier(.25,.46,.45,.94);
+      --ease-in-out-quad: cubic-bezier(.455,.03,.515,.955);
+      --ease-in-cubic: cubic-bezier(.55,.055,.675,.19);
+      --ease-out-cubic: cubic-bezier(.215,.61,.355,1);
+      --ease-in-out-cubic: cubic-bezier(.645,.045,.355,1);
+      --ease-in-quart: cubic-bezier(.895,.03,.685,.22);
+      --ease-out-quart: cubic-bezier(.165,.84,.44,1);
+      --ease-in-out-quart: cubic-bezier(.77,0,.175,1);
+      --ease-in-quint: cubic-bezier(.755,.05,.855,.06);
+      --ease-out-quint: cubic-bezier(.23,1,.32,1);
+      --ease-in-out-quint: cubic-bezier(.86,0,.07,1);
+      --ease-in-expo: cubic-bezier(.95,.05,.795,.035);
+      --ease-out-expo: cubic-bezier(.19,1,.22,1);
+      --ease-in-out-expo: cubic-bezier(1,0,0,1);
+      --ease-in-circ: cubic-bezier(.6,.04,.98,.335);
+      --ease-out-circ: cubic-bezier(.075,.82,.165,1);
+      --ease-in-out-circ: cubic-bezier(.785,.135,.15,.86);
+      --ease-in-back: cubic-bezier(.6,-.28,.735,.045);
+      --ease-out-back: cubic-bezier(.175,.885,.32,1.275);
+      --ease-in-out-back: cubic-bezier(.68,-.55,.265,1.55);
+      --ease: cubic-bezier(.5,0,0,1);
+      --ease-custom: cubic-bezier(.215,.61,.355,1);
+      --ease-bounce-smooth: cubic-bezier(.5,1.8,.62,1);
+      --ease-bounce-soft: cubic-bezier(.4,1.65,.3,1);
+      --ease-bounce: cubic-bezier(.17,.67,.3,1.33);
+      --grid-margin: clamp(1rem, 16px + 16*(100vw - 390px)/1050, 2rem);
+      --grid-gutter: clamp(1rem, 16px + 12*(100vw - 390px)/1050, 1.75rem);
+      --grid-max: 90rem;
+      --grid-columns: 4;
+      --z-index-below: -1;
+      --z-index: 0;
+      --z-index-above: 1;
+      --z-index-header: 100;
+      --z-index-menu: 200;
+      --z-index-modal: 302;
+      --z-index-transition: 400;
+      --radius-sm: .25rem;
+      --radius-md: .625rem;
+      --radius-lg: 1.5625rem;
+      --focus-color: var(--color-selection-bg);
+      --focus-offset: 5px;
+      --focus-style: auto;
+      --focus-width: 10px;
+      --focus-radius: 5em;
+    }
+
+    @media (min-width: 1440px) {
+      :root { font-size: clamp(16px, 9.143px + .47619vw, 21.333px); }
+    }
+    @media (max-width: 390px) {
+      :root { font-size: clamp(13.1282px, 4.10256vw, 16px); }
+    }
+
+    *,
+    :before,
+    :after { box-sizing: border-box; }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-block-size: 100svh;
+      margin: 0;
+      font-family: var(--font-primary);
+      background-color: var(--color-bg);
+      color: var(--color-fg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: inherit;
+    }
+
+    .o-container {
+      max-width: calc(var(--grid-max) + var(--grid-margin)*2);
+      padding-inline: var(--grid-margin);
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .o-container--fluid {
+      padding-inline: var(--grid-margin);
+      width: 100%;
+    }
+
+    .o-grid {
+      --col: calc((100% - var(--grid-gutter)*(var(--grid-columns) - 1))/var(--grid-columns));
+      display: grid;
+      grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+      gap: var(--grid-gutter);
+      width: 100%;
+    }
+
+    .o-grid > *,
+    .o-grid_item { min-width: 0; }
+
+    .o-grid--auto {
+      display: grid;
+      gap: var(--grid-gutter);
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+
+    @media (max-width: 991px) {
+      .o-grid--auto {
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+      }
+    }
+
+    .o-grid--subgrid,
+    .o-grid--subgrid-rows {
+      display: grid;
+      gap: var(--grid-gutter);
+      grid-template-columns: subgrid;
+    }
+
+    .o-grid--subgrid-rows {
+      grid-template-rows: subgrid;
+      grid-row: 1/-1;
+    }
+
+    .o-grid--subgrid-rows > * { grid-column: 1/-1; }
+
+    .o-grid.is-cols-1 { --grid-columns: 1; }
+    .o-grid.is-cols-2 { --grid-columns: 2; }
+    .o-grid.is-cols-3 { --grid-columns: 3; }
+    .o-grid.is-cols-4 { --grid-columns: 4; }
+    .o-grid.is-cols-5 { --grid-columns: 5; }
+    .o-grid.is-cols-6 { --grid-columns: 6; }
+    .o-grid.is-cols-7 { --grid-columns: 7; }
+    .o-grid.is-cols-8 { --grid-columns: 8; }
+    .o-grid.is-cols-9 { --grid-columns: 9; }
+    .o-grid.is-cols-10 { --grid-columns: 10; }
+    .o-grid.is-cols-11 { --grid-columns: 11; }
+    .o-grid.is-cols-12 { --grid-columns: 12; }
+
+    .o-grid.is-debug { outline: 1px dashed #ff008073; outline-offset: 6px; background-image: repeating-linear-gradient(to right, #ff00800f 0, #ff00800f var(--col, 0px), transparent var(--col, 0px), transparent calc(var(--col, 0px) + var(--grid-gutter))); }
+    .o-grid.is-debug > * { outline: 1px solid #ff00808c; background-color: #ff00800a; }
+
+    .o-grid.is-gap-0 { --grid-gutter: 0; }
+    .o-grid.is-gap-xs { --grid-gutter: var(--spacing-fluid-xs); }
+    .o-grid.is-gap-small { --grid-gutter: var(--spacing-fluid-small); }
+    .o-grid.is-gap-default { --grid-gutter: var(--spacing-fluid-default); }
+    .o-grid.is-gap-big { --grid-gutter: var(--spacing-fluid-big); }
+
+    .o-grid.is-rows-1 { grid-template-rows: repeat(1, auto); }
+    .o-grid.is-rows-2 { grid-template-rows: repeat(2, auto); }
+    .o-grid.is-rows-3 { grid-template-rows: repeat(3, auto); }
+    .o-grid.is-rows-4 { grid-template-rows: repeat(4, auto); }
+    .o-grid.is-rows-5 { grid-template-rows: repeat(5, auto); }
+    .o-grid.is-rows-6 { grid-template-rows: repeat(6, auto); }
+
+    .o-grid:has(>.o-grid--subgrid-rows):has(>:nth-child(2):last-child) { grid-template-rows: repeat(2, auto); }
+    .o-grid:has(>.o-grid--subgrid-rows):has(>:nth-child(3):last-child) { grid-template-rows: repeat(3, auto); }
+    .o-grid:has(>.o-grid--subgrid-rows):has(>:nth-child(4):last-child) { grid-template-rows: repeat(4, auto); }
+    .o-grid:has(>.o-grid--subgrid-rows):has(>:nth-child(5):last-child) { grid-template-rows: repeat(5, auto); }
+    .o-grid:has(>.o-grid--subgrid-rows):has(>:nth-child(6):last-child) { grid-template-rows: repeat(6, auto); }
+    .o-grid:has(>.o-grid--subgrid-rows):has(>:nth-child(7):last-child) { grid-template-rows: repeat(7, auto); }
+    .o-grid:has(>.o-grid--subgrid-rows):has(>:nth-child(8):last-child) { grid-template-rows: repeat(8, auto); }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      margin: 0;
+    }
+
+    u-text-body,
+    .u-text-body {
+      font-size: clamp(.875rem, .828571rem + .190476vw, 1rem);
+      font-family: var(--font-primary);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+      text-transform: none;
+    }
+
+    u-text-body-small,
+    .u-text-body-small {
+      font-size: clamp(.875rem, .875rem + 0vw, .875rem);
+      font-family: var(--font-primary);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -.01em;
+      text-transform: none;
+    }
+
+    u-text-body-xs,
+    .u-text-body-xs {
+      font-size: clamp(.75rem, .726786rem + .095238vw, .8125rem);
+      font-family: var(--font-primary);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -.01em;
+      text-transform: none;
+    }
+
+    u-text-h1,
+    .u-text-h1 {
+      font-size: clamp(5.75rem, 4.63571rem + 4.57143vw, 8.75rem);
+      font-family: var(--font-primary);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -.06em;
+      text-transform: none;
+    }
+
+    u-text-h2,
+    .u-text-h2 {
+      font-size: clamp(3.5rem, 2.94286rem + 2.28571vw, 5rem);
+      font-family: var(--font-primary);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -.05em;
+      text-transform: none;
+    }
+
+    .nav-logo {
+      width: 140px;
+      height: auto;
+      filter: grayscale(100%);
+      opacity: 0.7;
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--color-fg-muted);
+      transition: color var(--transition-duration) var(--ease-out-sine);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--color-fg);
+      transition: width var(--transition-duration) var(--ease-out-sine);
+    }
+
+    .nav-link:hover {
+      color: var(--color-fg);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-block;
+      padding: var(--spacing-fluid-xs) var(--spacing-fluid-medium);
+      font-family: var(--font-primary);
+      font-weight: 400;
+      font-size: clamp(1rem, .953571rem + .190476vw, 1.125rem);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      overflow: hidden;
+      transition: background-color var(--transition-duration) var(--ease-out-sine);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+      transform: translateX(-100%);
+      transition: transform var(--transition-duration-slow) var(--ease-out-sine);
+    }
+
+    .btn:hover::before {
+      transform: translateX(100%);
+    }
+
+    .btn--on-dark {
+      background-color: transparent;
+      border: 1px solid var(--color-border);
+      color: var(--color-fg);
+    }
+
+    .btn--on-dark:hover {
+      border-color: var(--color-fg);
+      color: var(--color-fg);
+    }
+
+    .btn--on-light {
+      background-color: var(--color-primary-dark);
+      color: var(--color-fg);
+    }
+
+    .btn--on-light:hover {
+      background-color: #141414;
+    }
+
+    .preloader_wrap {
+      position: fixed;
+      inset: 0;
+      background-color: var(--color-primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: var(--z-index-modal);
+    }
+
+    .preloader {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--color-primary-light-muted);
+      border-top-color: var(--color-primary-light);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .icon-sprite {
+      width: 0;
+      height: 0;
+    }
+
+    [data-theme='dark'] {
+      background-color: var(--color-bg);
+      color: var(--color-fg);
+    }
+
+    [data-theme='light'] {
+      background-color: var(--color-surface-light);
+      color: var(--color-primary-dark);
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="page_wrap">
+    <!-- Preloader -->
+    <div class="preloader_wrap" id="preloader">
+      <div class="preloader"></div>
+    </div>
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" aria-hidden="true" height="0" class="icon_sprite">
+      <defs>
+        <symbol id="icon-volume-off" viewBox="0 0 24 24" fill="none">
+          <path d="M14.9996 9.7499C15.3778 10.2541 15.6228 10.8456 15.712 11.4696M17.5218 7.22717C18.481 8.18587 19.1291 9.41129 19.3818 10.7437C19.6345 12.0762 19.48 13.4538 18.9384 14.6972M4.5 4.5L19.4984 19.5M8.2496 8.25L7.8094 8.69025C7.71146 8.78878 7.59495 8.8669 7.46661 8.92007C7.33826 8.97324 7.20065 9.00041 7.06173 9H5.24992C5.05103 9 4.86028 9.07902 4.71965 9.21967C4.57901 9.36032 4.5 9.55109 4.5 9.75V14.25C4.5 14.4489 4.57901 14.6397 4.71965 14.7803C4.86028 14.921 5.05103 15 5.24992 15H7.06173C7.20065 14.9996 7.33826 15.0268 7.46661 15.0799C7.59495 15.1331 7.71146 15.2112 7.8094 15.3097L10.3464 17.8477C10.4203 17.9218 10.5146 17.9723 10.6172 17.9928C10.7199 18.0132 10.8263 18.0028 10.923 17.9627C11.0197 17.9226 11.1023 17.8547 11.1604 17.7676C11.2185 17.6806 11.2494 17.5782 11.2493 17.4735V11.25M10.3712 6.12879C10.4431 6.0566 10.5348 6.00739 10.6347 5.9874C10.7346 5.96741 10.8382 5.97754 10.9323 6.0165C11.0265 6.05546 11.1069 6.1215 11.1635 6.20625C11.2201 6.291 11.2502 6.39064 11.2501 6.49254V7.00704" stroke="#F1F2F3" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </symbol>
+        <symbol id="icon-volume" viewBox="0 0 24 24" fill="none">
+          <path d="M14.9982 9.7514C15.4848 10.4002 15.7478 11.1892 15.7478 12.0002C15.7478 12.8111 15.4848 13.6002 14.9982 14.249M17.5198 16.7706C18.1463 16.1441 18.6432 15.4004 18.9823 14.5819C19.3213 13.7634 19.4958 12.8861 19.4958 12.0002C19.4958 11.1142 19.3213 10.237 18.9823 9.41845C18.6432 8.59994 18.1463 7.85623 17.5198 7.22977M11.2502 6.52965C11.2501 6.42524 11.219 6.32322 11.1609 6.23645C11.1029 6.14969 11.0204 6.08207 10.9239 6.04214C10.8274 6.0022 10.7213 5.99174 10.6189 6.01207C10.5165 6.03239 10.4224 6.0826 10.3485 6.15635L7.81186 8.69223C7.71396 8.7907 7.5975 8.86878 7....</path>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- Navigation -->
+    <nav class="nav_menu" role="navigation">
+      <div class="o-container">
+        <a href="#" class="nav_logo" aria-label="Autopilot">
+          <img src="assets/img/favicon.png" alt="Autopilot" class="nav-logo"/>
+        </a>
+        <ul class="nav_links">
+          <li><a href="#main" class="nav-link">Home</a></li>
+          <li><a href="#strategy" class="nav-link">Strategy</a></li>
+          <li><a href="#pillots" class="nav-link">Pilot Stories</a></li>
+          <li><a href="#stats" class="nav-link">Stats</a></li>
+          <li><a href="#legends" class="nav-link">Legends</a></li>
+        </ul>
+        <a href="#cta" class="btn btn--on-dark">Become a Pilot Today</a>
+      </div>
+    </nav>
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" aria-hidden="true" height="0" class="icon_sprite hidden">
+      <defs>
+        <!-- Volume off symbol -->
+        <symbol id="icon-volume-off" viewBox="0 0 24 24" fill="none">
+          <path d="M14.9996 9.7499C15.3778 10.2541 15.6228 10.8456 15.712 11.4696M17.5218 7.22717C18.481 8.18587 19.1291 9.41129 19.3818 10.7437C19.6345 12.0762 19.48 13.4538 18.9384 14.6972M4.5 4.5L19.4984 19.5M8.2496 8.25L7.8094 8.69025C7.71146 8.78878 7.59495 8.8669 7.46661 8.92007C7.33826 8.97324 7.20065 9.00041 7.06173 9H5.24992C5.05103 9 4.86028 9.07902 4.71965 9.21967C4.57901 9.36032 4.5 9.55109 4.5 9.75V14.25C4.5 14.4489 4.57901 14.6397 4.71965 14.7803C4.86028 14.921 5.05103 15 5.24992 15H7.06173C7.20065 14.9996 7.33826 15.0268 7.46661 15.0799C7.59495 15.1331 7.71146 15.2112 7.8094 15.3097L10.3464 17.8477C10.4203 17.9218 10.5146 17.9723 10.6172 17.9928C10.7199 18.0132 10.8263 18.0028 10.923 17.9627C11.0197 17.9226 11.1023 17.8547 11.1604 17.7676C11.2185 17.6806 11.2494 17.5782 11.2493 17.4735V11.25M10.3712 6.12879C10.4431 6.0566 10.5348 6.00739 10.6347 5.9874C10.7346 5.96741 10.8382 5.97754 10.9323 6.0165C11.0265 6.05546 11.1069 6.1215 11.1635 6.20625C11.2201 6.291 11.2502 6.39064 11.2501 6.49254V7.00704" stroke="#F1F2F3" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </symbol>
+        <!-- Volume symbol -->
+        <symbol id="icon-volume" viewBox="0 0 24 24" fill="none">
+          <path d="M14.9982 9.7514C15.4848 10.4002 15.7478 11.1892 15.7478 12.0002C15.7478 12.8111 15.4848 13.6002 14.9982 14.249M17.5198 16.7706C18.1463 16.1441 18.6432 15.4004 18.9823 14.5819C19.3213 13.7634 19.4958 12.8861 19.4958 12.0002C19.4958 11.1142 19.3213 10.237 18.9823 9.41845C18.6432 8.59994 18.1463 7.85623 17.5198 7.22977M11.2502 6.52965C11.2501 6.42524 11.219 6.32322 11.1609 6.23645C11.1029 6.14969 11.0204 6.08207 10.9239 6.04214C10.8274 6.0022 10.7213 5.99174 10.6189 6.01207C10.5165 6.03239 10.4224 6.0826 10.3485 6.15635L7.81186 8.69223C7.71396 8.7907 7.5975 8.86878 7....</path>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- Hero Section -->
+    <section class="hero" id="main">
+      <div class="o-container">
+        <div class="hero-content">
+          <div class="hero-visual">
+            <div class="stock-ticker">
+              <span class="ticker nvda">nvda</span>
+              <span class="ticker appl">appl</span>
+              <span class="ticker goog">goog</span>
+              <span class="ticker amzn">amzn</span>
+              <span class="ticker tsla">tsla</span>
+              <span class="ticker meta">meta</span>
+              <span class="ticker msft">msft</span>
+            </div>
+            <div class="hero-image-wrapper">
+              <img src="assets/img/ph_01.webp" alt="Trading floor" class="hero-image"/>
+            </div>
+          </div>
+          <div class="hero-text">
+            <h1 class="u-text-h1">Instant access<br/>to the world’s capital.</h1>
+            <p class="u-text-body">Become a Pilot and launch your first fund in minutes.<br/>Join top performers managing $1.2B+ in assets.</p>
+            <a href="https://pilot.joinautopilot.com/onboarding/welcome" class="btn btn--on-dark" target="_blank" rel="noopener">Become a Pilot Today</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="steps" id="strategy">
+      <div class="o-container">
+        <div class="steps-grid o-grid is-cols-3 is-rows-1">
+          <div class="step-item">
+            <div class="step-number">01</div>
+            <h3>Define Your Strategy</h3>
+            <p>Draw investors in with skill or story. It’s your time to take off.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-number">02</div>
+            <h3>Pick Your Stocks</h3>
+            <p>Select from top performers or create your own model portfolio.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-number">03</div>
+            <h3>Launch Your Fund</h3>
+            <p>Launch in minutes and start attracting followers automatically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fun Section -->
+    <section class="fun-section" id="fun">
+      <div class="o-container">
+        <div class="fun-content">
+          <div class="fun-text">
+            <h2>This is where it gets fun.</h2>
+            <p>Your investing strategy sells your fund. Draw investors in with skill or story.</p>
+          </div>
+          <div class="fun-cta">
+            <a href="https://pilot.joinautopilot.com/onboarding/welcome" class="btn btn--on-dark" target="_blank" rel="noopener">Become a Pilot Today</a>
+          </div>
+        </div>
+        <div class="fun-image">
+          <img src="assets/img/ph_02.webp" alt="Stock charts" class="fun-image-img"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pick Stocks Section -->
+    <section class="pick-stocks" id="pick-stocks">
+      <div class="o-container">
+        <div class="pick-grid o-grid is-cols-4 is-rows-2" style="--grid-columns: 5;">
+          <div class="stock-card">
+            <img data-src="assets/img/performer-1.webp" alt="NVDA" class="stock-img"/>
+            <div class="placeholder">NVDA</div>
+            <div class="stock-info">
+              <span class="stock-name">NVDA</span>
+              <span class="stock-price">$821.35</span>
+            </div>
+          </div>
+          <div class="stock-card">
+            <img data-src="assets/img/performer-2.webp" alt="AAPL" class="stock-img"/>
+            <div class="placeholder">AAPL</div>
+            <div class="stock-info">
+              <span class="stock-name">AAPL</span>
+              <span class="stock-price">$189.42</span>
+            </div>
+          </div>
+          <div class="stock-card">
+            <img data-src="assets/img/performer-3.webp" alt="GOOGL" class="stock-img"/>
+            <div class="placeholder">GOOGL</div>
+            <div class="stock-info">
+              <span class="stock-name">GOOGL</span>
+              <span class="stock-price">$173.88</span>
+            </div>
+          </div>
+          <div class="stock-card">
+            <img data-src="assets/img/performer-4.webp" alt="AMZN" class="stock-img"/>
+            <div class="placeholder">AMZN</div>
+            <div class="stock-info">
+              <span class="stock-name">AMZN</span>
+              <span class="stock-price">$186.53</span>
+            </div>
+          </div>
+          <div class="stock-card">
+            <img data-src="assets/img/performer-5.webp" alt="TSLA" class="stock-img"/>
+            <div class="placeholder">TSLA</div>
+            <div class="stock-info">
+              <span class="stock-name">TSLA</span>
+              <span class="stock-price">$268.71</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilot Stories Section -->
+    <section class="pilot-stories" id="pillots">
+      <div class="o-container">
+        <div class="pilot-grid o-grid is-cols-3 is-rows-3" style="--grid-columns: 3;">
+          <div class="pilot-card">
+            <img src="assets/img/legend-buffett.webp" alt="Warren Buffett" class="pilot-img"/>
+            <div class="pilot-info">
+              <h3>Warren Buffett</h3>
+              <p class="pilot-bio">Legendary investor, Berkshire Hathaway</p>
+              <div class="pilot-stats">
+                <span class="pilot-aum">$107B AUM</span>
+                <span class="pilot-subs">5,243 subscribers</span>
+              </div>
+              <p class="pilot-since">Piloting since 2010</p>
+            </div>
+          </div>
+          <div class="pilot-card">
+            <img src="assets/img/legend-griffin.webp" alt="Ken Griffin" class="pilot-img"/>
+            <div class="pilot-info">
+              <h3>Ken Griffin</h3>
+              <p class="pilot-bio">Founder, Citadel</p>
+              <div class="pilot-stats">
+                <span class="pilot-aum">$62B AUM</span>
+                <span class="pilot-subs">3,812 subscribers</span>
+              </div>
+              <p class="pilot-since">Piloting since 2008</p>
+            </div>
+          </div>
+          <div class="pilot-card">
+            <img src="assets/img/legend-simons.webp" alt="Jim Simons" class="pilot-img"/>
+            <div class="pilot-info">
+              <h3>Jim Simons</h3>
+              <p class="pilot-bio"> Renaissance Technologies</p>
+              <div class="pilot-stats">
+                <span class="pilot-aum">$145B AUM</span>
+                <span class="pilot-subs">8,129 subscribers</span>
+              </div>
+              <p class="pilot-since">Piloting since 1988</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="stats">
+      <div class="o-container">
+        <div class="stats-grid o-grid is-cols-3 is-rows-2">
+          <div class="stat-item">
+            <div class="stat-number">$12.4B</span>
+            <div class="stat-label">Total assets connected</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">$8.9M</span>
+            <div class="stat-label">Total payouts to Pilots</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">$2B</span>
+            <div class="stat-label">Amount invested</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legends Section -->
+    <section class="legends" id="legends">
+      <div class="o-container">
+        <div class="legends-grid o-grid is-cols-5 is-rows-1">
+          <div class="legend-item">
+            <img src="assets/img/squircle-WarrenBuffet.webp" alt="Warren Buffett" class="legend-img"/>
+            <div class="legend-name">Warren Buffett</div>
+          </div>
+          <div class="legend-item">
+            <img src="assets/img/squircle-KenGriffin.webp" alt="Ken Griffin" class="legend-img"/>
+            <div class="legend-name">Ken Griffin</div>
+          </div>
+          <div class="legend-item">
+            <img src="assets/img/squircle-JimSimons.webp" alt="Jim Simons" class="legend-img"/>
+            <div class="legend-name">Jim Simons</div>
+          </div>
+          <div class="legend-item">
+            <img src="assets/img/squircle-BenjaminGraham.webp" alt="Benjamin Graham" class="legend-img"/>
+            <div class="legend-name">Benjamin Graham</div>
+          </div>
+          <div class="legend-item">
+            <img src="assets/img/squircle-JohnNeff.webp" alt="John Neff" class="legend-img"/>
+            <div class="legend-name">John Neff</div>
+          </div>
+        </div>
+        <div class="legends-cta">
+          <p>"We want to honor legendary investors and take the world of investing to new heights."</p>
+          <a href="/hall-of-fame" class="btn btn--on-dark" style="margin-top: 1rem;">Explore Investor Hall of Fame</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Device Rotation CTA -->
+    <section class="device-cta">
+      <div class="o-container">
+        <div class="device-cta-content">
+          <p>Please rotate your device to a portrait mode</p>
+          <p>Please rotate your device to a landscape mode</p>
+          <a href="#" class="btn btn--on-dark" style="margin-top: 1rem;">Launch Your Fund</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+      <div class="o-container">
+        <div class="footer-grid o-grid is-cols-2 is-rows-3">
+          <div class="footer-col">
+            <img src="assets/img/footer-fg.webp" alt="Footer background" class="footer-foreground"/>
+            <div class="footer-brand">
+              <img src="assets/img/favicon.png" alt="Autopilot" class="nav-logo"/>
+              <p class="footer-desc">Instant access to the world’s capital. Become a Pilot and launch your first fund in minutes.</p>
+            </div>
+          </div>
+          <div class.footer-col>
+            <h4>Company</h4>
+            <ul class="footer-links">
+              <li><a href="/faq">FAQ</a></li>
+              <li><a href="/monetization">Monetization</a></li>
+              <li><a href="/hall-of-fame">Hall of Fame</a></li>
+              <li><a href="/news">News</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Get in touch</h4>
+            <ul class="footer-links">
+              <li><a href="https://x.com/JoinAutopilot" target="_blank" rel="noopener">X/Twitter</a></li>
+              <li><a href="mailto:support@joinautopilot.com">Contact</a></li>
+              <li><a href="https://careers.joinautopilot.com/">Careers</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© Autopilot Holdings Corporation 2026 — All rights reserved.</p>
+          <p>Site by <a href="https://www.itsoffbrand.com/" target="_blank" rel="noopener">OFF+BRAND.</a></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- GSAP and ScrollTrigger -->
+  <script type="module" src="js/main.js"></script>
+  <script nomodule defer>
+    // GSAP from CDN
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load GSAP
+      var gsapScript = document.createElement('script');
+      gsapScript.src = 'https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js';
+      gsapScript.crossOrigin = 'anonymous';
+      gsapScript.onload = function() {
+        // Load ScrollTrigger
+        var scrollScript = document.createElement('script');
+        scrollScript.src = 'https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js';
+        scrollScript.crossOrigin = 'anonymous';
+        scrollScript.onload = initGSAP;
+        document.head.appendChild(scrollScript);
+      };
+      document.head.appendChild(gsapScript);
+    });
+
+    function initGSAP() {
+      // Init ScrollTrigger
+      ScrollTrigger.register(gsap);
+
+      // Hide preloader on load
+      window.addEventListener('load', function() {
+        var preloader = document.getElementById('preloader');
+        if (preloader) {
+          preloader.style.display = 'none';
+          document.documentElement.classList.add('has-preloader-played');
+        }
+      });
+
+      // Scroll reveal animations
+      var reveals = document.querySelectorAll('[data-reveal]');
+      
+      reveals.forEach(function(reveal) {
+        gsap.from(reveal, {
+          opacity: 0,
+          y: 50,
+          duration: 0.8,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: reveal,
+            start: 'top 85%',
+            toggleActions: 'play reverse play reverse'
+          }
+        });
+      });
+
+      // Staggered card reveal
+      var cards = document.querySelectorAll('.stock-card, .pilot-card, .legend-item');
+      gsap.from(cards, {
+        opacity: 0,
+        y: 30,
+        stagger: 0.1,
+        duration: 0.6,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.pick-stocks, .pilot-stories, .legends',
+          start: 'top 80%',
+          toggleActions: 'play reverse play reverse'
+        }
+      });
+
+      // Nav link underline animation
+      var navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(function(link) {
+        gsap.linkHoverUnderline(link);
+      });
+
+      // Button hover effect
+      var buttons = document.querySelectorAll('.btn');
+      buttons.forEach(function(btn) {
+        btn.addEventListener('mouseover', function() {
+          gsap.to(this.querySelector('::before') || {}, {
+            transform: 'translateX(100%)',
+            duration: 0.5,
+            ease: 'power2.out'
+          });
+        });
+      });
+
+      // Hero ticker scroll
+      var ticker = document.querySelector('.stock-ticker');
+      if (ticker) {
+        var tickerWidth = ticker.scrollWidth;
+        var containerWidth = ticker.parentElement.clientWidth;
+        
+        gsap.fromTo(ticker, 
+          { x: 0 },
+          { 
+            x: -(tickerWidth - containerWidth), 
+            duration: 20,
+            ease: 'none',
+            repeat: -1
+          }
+        );
+      }
+
+      // Parallax effect on hero image
+      var heroImage = document.querySelector('.hero-image');
+      if (heroImage) {
+        document.addEventListener('mousemove', function(e) {
+          var x = (e.clientX / window.innerWidth - 0.5) * 20;
+          var y = (e.clientY / window.innerHeight - 0.5) * 20;
+          gsap.to(heroImage, {
+            x: x,
+            y: y,
+            duration: 1,
+            ease: 'power2.out'
+          });
+        });
+      }
+    }
+  </script>
+</body>
+</html>

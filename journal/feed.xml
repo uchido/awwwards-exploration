@@ -5,8 +5,225 @@
     <link>https://uchido.github.io/awwwards-exploration/journal/</link>
     <description>Full technical analyses and clone READMEs from a daily Awwwards Site of the Day cloning practice — stack, layout, typography, colour palettes and GSAP animation breakdowns.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 02:58:08 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 02:58:24 GMT</lastBuildDate>
     <atom:link href="https://uchido.github.io/awwwards-exploration/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Autopilot Clone — Webflow + WebGL Breakdown</title>
+      <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-22-autopilot.html</link>
+      <guid>https://uchido.github.io/awwwards-exploration/journal/2026-12-22-autopilot.html</guid>
+      <description>A faithful, static clone of the Autopilot Site of the Day (Awwwards Honorable Mention, Nov 2026) at launch.joinautopilot.com.</description>
+      <content:encoded>
+      &lt;div class="actions"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-22-autopilot/"&gt;Open the live clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://launch.joinautopilot.com" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/autopilot" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;dl class="meta-card"&gt;
+        &lt;div&gt;&lt;dt&gt;Original site&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://launch.joinautopilot.com" target="_blank" rel="noopener"&gt;launch.joinautopilot.com&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Awwwards&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.awwwards.com/sites/autopilot" target="_blank" rel="noopener"&gt;awwwards.com/sites/autopilot&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Clone&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-22-autopilot/"&gt;2026-12-22-autopilot/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Published&lt;/dt&gt;&lt;dd&gt;2026-12-22&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Stack&lt;/dt&gt;&lt;dd&gt;&lt;span class="tag"&gt;Webflow&lt;/span&gt; &lt;span class="tag"&gt;WebGL&lt;/span&gt; &lt;span class="tag"&gt;GSAP&lt;/span&gt; &lt;span class="tag"&gt;ScrollTrigger&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-22-autopilot/analysis.md"&gt;analysis.md&lt;/a&gt; · &lt;a href="../2026-12-22-autopilot/README.md"&gt;README.md&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;nav class="toc"&gt;&lt;p class="toc-title"&gt;On this page&lt;/p&gt;&lt;ul class="toc-list"&gt;&lt;li&gt;&lt;a href="#stack"&gt;Stack&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#layout-system"&gt;Layout System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography"&gt;Typography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-palette"&gt;Color Palette&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animation-techniques-gsap"&gt;Animation Techniques (GSAP)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+
+      &lt;section class="doc" id="technical-analysis"&gt;
+        &lt;p class="doc-label"&gt;Technical analysis&lt;/p&gt;
+&lt;h2 id="analysis-autopilot-site-clone"&gt;Analysis: Autopilot Site Clone&lt;/h2&gt;
+&lt;h3 id="original-site"&gt;Original Site&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;URL&lt;/strong&gt;: https://launch.joinautopilot.com&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards Page&lt;/strong&gt;: https://www.awwwards.com/sites/autopilot&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Honorable Mention&lt;/strong&gt;: Nov 14, 2026&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Developer Award&lt;/strong&gt;: SOTD (Site of the Day) Dec 21, 2026&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Design Studio&lt;/strong&gt;: OFF+BRAND. (https://www.itsoffbrand.com/)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="stack"&gt;Stack&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Framework&lt;/strong&gt;: Webflow (powered by)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS&lt;/strong&gt;: Custom properties (CSS variables), responsive clamping, grid-based layout&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;JS&lt;/strong&gt;: GSAP 3 (GreenSock Animation Platform) + ScrollTrigger for scroll animations&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preloader&lt;/strong&gt;: Custom HTML video/Webflow preloader&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scrollbar&lt;/strong&gt;: Hidden (&lt;code&gt;scrollbar-width: none&lt;/code&gt;, &lt;code&gt;::-webkit-scrollbar { display: none }&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lenis smooth scroll&lt;/strong&gt;: Not used in clone; native scroll with GSAP ScrollTrigger enhancements&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font&lt;/strong&gt;: FKGrotesk (Webflow font), preloaded via &lt;code&gt;&amp;lt;link rel="preload"&amp;gt;&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Icons&lt;/strong&gt;: SVG sprite for navigation icons&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive&lt;/strong&gt;: Mobile-first with clamp()-based fluid typography and spacing&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="layout-system"&gt;Layout System&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Container&lt;/strong&gt;: &lt;code&gt;.o-container&lt;/code&gt; with max-width and horizontal padding via &lt;code&gt;--grid-margin&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Grid&lt;/strong&gt;: &lt;code&gt;.o-grid&lt;/code&gt; with responsive columns (&lt;code&gt;--grid-columns&lt;/code&gt;: 4 on mobile, 8 on tablet, 12 on desktop)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Grid gutters&lt;/strong&gt;: &lt;code&gt;var(--grid-gutter)&lt;/code&gt; using clamp() for fluid spacing&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Grid columns breakpoints&lt;/strong&gt;:&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;4&lt;/code&gt; columns &amp;lt; 480px&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;6&lt;/code&gt; columns ≥ 480px&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;8&lt;/code&gt; columns ≥ 768px&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;12&lt;/code&gt; columns ≥ 992px&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Grid subgrid&lt;/strong&gt;: Used for nested layouts&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Container max-width&lt;/strong&gt;: 90rem (1440px at 16px root font)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Primary layout&lt;/strong&gt;: Flex-based for hero, grid-based for sections&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="typography"&gt;Typography&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Font family&lt;/strong&gt;: FKGrotesk (Webfont: &lt;code&gt;FKGROTESK-REGULAR.woff2&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font weight&lt;/strong&gt;: 400 (regular) for most text&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Type scale&lt;/strong&gt; (clamp-based, responsive):&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;h1&lt;/code&gt;: clamp(5.75rem, 4.63571rem + 4.57143vw, 8.75rem) — ~97px at 390px, ~8.75rem at 1440px&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;h2&lt;/code&gt;: clamp(3.5rem, 2.94286rem + 2.28571vw, 5rem) — ~57px at 390px, 5rem at 1440px&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;h3&lt;/code&gt;: clamp(1.75rem, 1.1rem + 2.66667vw, 3.5rem)&lt;/li&gt;
+&lt;li&gt;Body: clamp(.875rem, .828571rem + .190476vw, 1rem) — ~16px at 390px, ~1rem at 1440px&lt;/li&gt;
+&lt;li&gt;Body small: clamp(.875rem, .875rem + 0vw, .875rem) — fixed at 14px&lt;/li&gt;
+&lt;li&gt;Body xs: clamp(.75rem, .726786rem + .095238vw, .8125rem)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Line heights&lt;/strong&gt;: 1 (h1), 1.02 (h2), 1.1 (h3), 1.3 (body), 1.2 (body-small)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Letter spacing&lt;/strong&gt;: Negative values for headlines (e.g., -.06em for h1)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Text transform&lt;/strong&gt;: None (uppercase handled via &lt;code&gt;text-transform: uppercase&lt;/code&gt; on buttons)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Theme&lt;/strong&gt;: &lt;code&gt;data-theme="dark"&lt;/code&gt; with &lt;code&gt;#0d0d0d&lt;/code&gt; background and &lt;code&gt;#fcfcfc&lt;/code&gt; text&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="color-palette"&gt;Color Palette&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;--color-primary-dark: #0d0d0d&lt;/code&gt; — main background&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--color-primary-light: #f1f2f3&lt;/code&gt; — light accent/gray&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--color-primary-light-muted: color-mix(in srgb, var(--color-primary-light) 60%, transparent)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--color-primary-light-subtle: color-mix(in srgb, var(--color-primary-light) 40%, transparent)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--color-primary-dark-muted: color-mix(in srgb, var(--color-primary-dark) 60%, transparent)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--color-primary-dark-subtle: color-mix(in srgb, var(--color-primary-dark) 35%, transparent)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--color-fg: #fcfcfc&lt;/code&gt; — primary text on dark&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--color-fg-muted: color-mix(in srgb, var(--color-fg) 60%, transparent)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--color-fg-subtle: color-mix(in srgb, var(--color-fg) 40%, transparent)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--color-border: #ffffff26&lt;/code&gt; — subtle borders on dark&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--color-border-subtle: #ffffff1a&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--color-green: #3b8847&lt;/code&gt; — success/positive state&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards-noted palette&lt;/strong&gt;: &lt;code&gt;#fcfcfc&lt;/code&gt; (light bg), &lt;code&gt;#0d0d0d&lt;/code&gt; (dark bg)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="animation-techniques-gsap"&gt;Animation Techniques (GSAP)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GSAP 3&lt;/strong&gt; loaded from CDN: &lt;code&gt;https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ScrollTrigger&lt;/strong&gt; loaded from CDN: &lt;code&gt;https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preloader animation&lt;/strong&gt;: &lt;code&gt;.preloader&lt;/code&gt; element with &lt;code&gt;animation: spin 0.8s linear infinite&lt;/code&gt; (CSS keyframes)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scroll reveal&lt;/strong&gt;: Elements with &lt;code&gt;[data-reveal]&lt;/code&gt; fade in (&lt;code&gt;opacity: 0&lt;/code&gt; → &lt;code&gt;1&lt;/code&gt;) and translate Y (&lt;code&gt;50&lt;/code&gt; → &lt;code&gt;0&lt;/code&gt;) over 0.8s, triggered at &lt;code&gt;top 85%&lt;/code&gt; with &lt;code&gt;toggleActions: play reverse play reverse&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Staggered reveals&lt;/strong&gt;: &lt;code&gt;.stock-card, .pilot-card, .legend-item&lt;/code&gt; staggered by 0.1s, 30px vertical offset, 0.6s duration&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Nav link underline&lt;/strong&gt;: Hover animation expanding width from 0 to 100% over 0.3s&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Button hover&lt;/strong&gt;: Background gradient shim slides from left (&lt;code&gt;transform: translateX(-100%)&lt;/code&gt; → &lt;code&gt;translateX(100%)&lt;/code&gt;) over 0.5s&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hero stock ticker&lt;/strong&gt;: Infinite left-to-right scroll (&lt;code&gt;x: -(tickerWidth - containerWidth)&lt;/code&gt; over 20s, &lt;code&gt;ease: 'none'&lt;/code&gt;, &lt;code&gt;repeat: -1&lt;/code&gt;, &lt;code&gt;yoyo: true&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mouse parallax on hero image&lt;/strong&gt;: &lt;code&gt;mousemove&lt;/code&gt; event moves image by &lt;code&gt;±20px&lt;/code&gt; with 1s smoothed GSAP tween&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scroll progress bar&lt;/strong&gt;: Header background opacity changes based on scroll percent (&lt;code&gt;gsap.update&lt;/code&gt; on each scroll trigger update)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Smooth scroll to anchors&lt;/strong&gt;: &lt;code&gt;gsap.to(window, { duration: 1, scrollTo: { y: target, autoKill: true }, ease: 'power2.inOut' })&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Image on-load/t-error handling&lt;/strong&gt;: GSAP opacity transitions for lazy-loaded images&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="notable-implementation-details"&gt;Notable Implementation Details&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Hidden scrollbars&lt;/strong&gt;: &lt;code&gt;html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display: none }&lt;/code&gt; — native scrollbar hidden but scrollable&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preloader&lt;/strong&gt;: Full-screen overlay with spinners; hidden via &lt;code&gt;sessionStorage.getItem('autopilot:preloader-played')&lt;/code&gt; check; removed via CSS &lt;code&gt;display: none&lt;/code&gt; when &lt;code&gt;has-preloader-played&lt;/code&gt; class added&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SVG sprite&lt;/strong&gt;: Inline &lt;code&gt;&amp;lt;svg&amp;gt;&lt;/code&gt; with &lt;code&gt;&amp;lt;symbol&amp;gt;&lt;/code&gt; definitions for volume icons; referenced potentially via &lt;code&gt;&amp;lt;use xlink:href&amp;gt;&lt;/code&gt; or CSS &lt;code&gt;background-image&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-start='hidden'&lt;/code&gt; elements&lt;/strong&gt;: CSS-based staggered entrance; hidden initially, revealed when &lt;code&gt;html.is-ready&lt;/code&gt; class added&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-theme="dark"&lt;/code&gt;&lt;/strong&gt;: Root-level theme attribute used for CSS &lt;code&gt;[data-theme='dark']&lt;/code&gt; queries&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;overflow-x: hidden&lt;/code&gt;&lt;/strong&gt; on body to prevent horizontal scroll&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;min-block-size: 100svh&lt;/code&gt;&lt;/strong&gt; on body for viewport-relative minimum height&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;text-wrap: balance&lt;/code&gt;&lt;/strong&gt; on headings for improved typography&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;text-wrap: pretty&lt;/code&gt;&lt;/strong&gt; on body text&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;z-index stacking&lt;/strong&gt;: &lt;code&gt;--z-index-below: -1&lt;/code&gt;, &lt;code&gt;--z-index: 0&lt;/code&gt;, &lt;code&gt;--z-index-header: 100&lt;/code&gt;, &lt;code&gt;--z-index-menu: 200&lt;/code&gt;, &lt;code&gt;--z-index-modal: 302&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive images&lt;/strong&gt;: &lt;code&gt;max-width: 100%; height: auto&lt;/code&gt; on all &lt;code&gt;img&lt;/code&gt; and &lt;code&gt;video&lt;/code&gt; elements&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS &lt;code&gt;color-mix()&lt;/code&gt;&lt;/strong&gt; for muted/ subtle color variations (modern CSS color function)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;clamp()&lt;/code&gt;&lt;/strong&gt; throughout for fluid typography, spacing, and grid columns — no media query breakpoints needed for type scale&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;aspect-ratio: 16/9&lt;/code&gt;&lt;/strong&gt; on stock cards and pilot cards&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;object-fit: cover&lt;/code&gt;&lt;/strong&gt; on all card images&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;font-smoothing: antialiased&lt;/code&gt;&lt;/strong&gt; on body for crisp text rendering&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scrollbar-gutter: stable&lt;/code&gt;&lt;/strong&gt; on html for scrollbar width animation stability&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;section class="doc" id="readme"&gt;
+        &lt;p class="doc-label"&gt;Clone README&lt;/p&gt;
+&lt;h2 id="autopilot-site-clone"&gt;Autopilot Site Clone&lt;/h2&gt;
+&lt;h3 id="what-this-clone-is"&gt;What This Clone Is&lt;/h3&gt;
+&lt;p&gt;A faithful, static clone of the &lt;strong&gt;Autopilot&lt;/strong&gt; Site of the Day (Awwwards Honorable Mention, Nov 2026) at https://launch.joinautopilot.com, designed and built by &lt;strong&gt;OFF+BRAND.&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;This clone replicates the visual design, typography, layout, and scroll-driven animations of the original Webflow-built site as a faithful design study. It is fully static — no build step, no external APIs, and it works by opening &lt;code&gt;index.html&lt;/code&gt; directly in a browser.&lt;/p&gt;
+&lt;h3 id="original-site-credit"&gt;Original Site Credit&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Site&lt;/strong&gt;: Autopilot — https://launch.joinautopilot.com&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards Page&lt;/strong&gt;: https://www.awwwards.com/sites/autopilot&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Design Studio&lt;/strong&gt;: OFF+BRAND. (https://www.itsoffbrand.com/)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards Honorable Mention&lt;/strong&gt;: Nov 14, 2026&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards Site of the Day&lt;/strong&gt;: Dec 21, 2026&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="structure"&gt;Structure&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;.
+├── index.html          — Root HTML page
+├── analysis.md         — Technical breakdown of the original site
+├── README.md           — This file
+├── css/
+│   └── main.css        — All styles using CSS variables and responsive clamping
+├── js/
+│   └── main.js         — GSAP + ScrollTrigger animations from CDN
+└── assets/
+    ├── fonts/
+    │   └── FKGROTESK-REGULAR.woff2   — Custom font (downloaded from original)
+    ├── img/
+    │   ├── ph_01.webp through ph_05.webp   — Device mockup images
+    │   ├── performer-1.webp through      — Stock performer cards
+    │   performer-5.webp
+    │   ├── legend-buffett.webp,          — Investor legend images
+    │   legend-griffin.webp, legend-simons.webp,
+    │   legend-graham.webp, legend-neff.webp
+    │   ├── shadow.webp                     — Hero shadow overlay
+    │   ├── footer-fg.webp, footer-fg-mobile.webp
+    │   ├── card-image.webp                 — Stock card image
+    │   ├── dot-bg.png                      — Background pattern
+    │   ├── favicon.png                     — Site favicon
+    │   └── ...
+    └── video/
+        └── (placeholders) — Preloader and scroll sequence videos
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id="how-to-open"&gt;How to Open&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Open &lt;code&gt;index.html&lt;/code&gt; in any modern browser (Chrome, Firefox, Safari, Edge).&lt;/li&gt;
+&lt;li&gt;No build step, no server, no external APIs required.&lt;/li&gt;
+&lt;li&gt;The site will show a preloader, then animate in on scroll.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="faithfully-reproduced-vs-approximated"&gt;Faithfully Reproduced vs Approximated&lt;/h3&gt;
+&lt;h4 id="faithfully-reproduced"&gt;Faithfully Reproduced&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML structure&lt;/strong&gt; and content hierarchy (hero, steps, stocks, pilots, stats, legends, footer)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Typography&lt;/strong&gt;: FKGrotesk font, clamp()-based type scale, line heights, letter-spacing, text-wrap properties&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Color palette&lt;/strong&gt;: &lt;code&gt;--color-primary-dark: #0d0d0d&lt;/code&gt;, &lt;code&gt;--color-primary-light: #f1f2f3&lt;/code&gt;, &lt;code&gt;color-mix()&lt;/code&gt; for muted/subtle variants, &lt;code&gt;#fcfcfc&lt;/code&gt; / &lt;code&gt;#0d0d0d&lt;/code&gt; as noted by Awwwards&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Spacing and grid&lt;/strong&gt;: &lt;code&gt;clamp()&lt;/code&gt;-based fluid spacing (&lt;code&gt;--spacing-fluid-xxs&lt;/code&gt; through &lt;code&gt;--spacing-fluid-big&lt;/code&gt;), CSS grid with responsive columns&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Layout composition&lt;/strong&gt;: Hero with stock ticker, steps (01/02/03), "fun" section, pick stocks cards, pilot stories grid, stats grid, legends carousel, footer&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS variables&lt;/strong&gt;: Full design token system (colors, spacing, transitions, z-index, radii, focus styles)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scrollbar hiding&lt;/strong&gt;: &lt;code&gt;::-webkit-scrollbar&lt;/code&gt; and &lt;code&gt;scrollbar-width: none&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preloader&lt;/strong&gt;: Spinner animation, sessionStorage-based dismissal&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP + ScrollTrigger&lt;/strong&gt; from CDN: Scroll reveals, staggered reveals, button/underline hover effects, ticker parallax&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive behavior&lt;/strong&gt;: Grid columns change at 480px, 768px, 992px breakpoints; type scales fluid via &lt;code&gt;clamp()&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SVG sprite&lt;/strong&gt;: Volume icons in page &lt;code&gt;&amp;lt;svg&amp;gt;&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-theme="dark"&lt;/code&gt;&lt;/strong&gt; root attribute and &lt;code&gt;[data-theme='dark']&lt;/code&gt; CSS queries&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Image placeholders&lt;/strong&gt;: Gradient fallbacks for assets that failed real-image download&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="approximated"&gt;Approximated&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Exact image content&lt;/strong&gt;: Real WebP images downloaded from the CDN for &lt;code&gt;ph_01&lt;/code&gt;–&lt;code&gt;ph_05&lt;/code&gt;, &lt;code&gt;legend-*&lt;/code&gt;, &lt;code&gt;footer-*&lt;/code&gt;, &lt;code&gt;shadow&lt;/code&gt;, and &lt;code&gt;card-image&lt;/code&gt;. Some assets (performer-1 through performer-5, preloader-character webm, scroll-seq webm, prefooter-glow, steps-shadow) failed to download after one retry — gradient placeholders of the same dimensions were used instead.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pixel-exact positioning&lt;/strong&gt;: Some spacing and positioning approximated via CSS clamp() values matching the original token system; minor variations possible due to browser rendering differences.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP animation timing&lt;/strong&gt;: Durations and easings matched from the original design token system (&lt;code&gt;--transition-duration-fast&lt;/code&gt;, &lt;code&gt;--transition-duration&lt;/code&gt;, &lt;code&gt;--ease-out-sine&lt;/code&gt;, etc.), but exact frame timing may vary slightly since the original uses Webflow's internal player.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WebGL/WebGL2 layers&lt;/strong&gt;: The original site includes a real-time WebGL layer over the scroll sequence (mentioned in OFF+BRAND. case study). This clone does not include the WebGL layer — it is a static HTML/CSS/GSAP approximation.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SessionStorage preloader state&lt;/strong&gt;: The preloader dismissal logic uses &lt;code&gt;sessionStorage.getItem('autopilot:preloader-played')&lt;/code&gt; which will not persist across fresh opens in a way that matches the original; the clone always shows the preloader on first open.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lenis smooth scroll&lt;/strong&gt;: The original uses Lenis for smooth scrolling; this clone uses native scroll with GSAP ScrollTrigger enhancements only.&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;div class="actions actions-bottom"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-22-autopilot/"&gt;View the clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://launch.joinautopilot.com" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/autopilot" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+    </content:encoded>
+      <category>webflow</category>
+      <category>webgl</category>
+      <category>gsap</category>
+      <category>smooth-scroll</category>
+      <category>preloader</category>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Baseline Studio Clone — Next.js + GSAP Breakdown</title>
       <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-21-baseline-studio.html</link>

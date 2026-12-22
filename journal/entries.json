@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-22",
+    "slug": "2026-12-22-autopilot",
+    "title": "Autopilot Clone — Webflow + WebGL Breakdown",
+    "site_name": "Autopilot",
+    "site_url": "https://launch.joinautopilot.com",
+    "awwwards_url": "https://www.awwwards.com/sites/autopilot",
+    "excerpt": "A faithful, static clone of the Autopilot Site of the Day (Awwwards Honorable Mention, Nov 2026) at launch.joinautopilot.com.",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "6 min",
+    "tags": [
+      "webflow",
+      "webgl",
+      "gsap",
+      "smooth-scroll",
+      "preloader"
+    ],
+    "stack": [
+      "Webflow",
+      "WebGL",
+      "GSAP",
+      "ScrollTrigger"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-22-autopilot/screenshots/clone.png",
+    "content_path": "2026-12-22-autopilot.html"
+  },
+  {
     "date": "2026-12-21",
     "slug": "2026-12-21-baseline-studio",
     "title": "Baseline Studio Clone — Next.js + GSAP Breakdown",
