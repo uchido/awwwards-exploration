@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-23",
+    "slug": "2026-12-23-loopsii",
+    "title": "Loopsii Clone — Astro + GSAP Breakdown",
+    "site_name": "Loopsii",
+    "site_url": "https://loopsii.com/",
+    "awwwards_url": "https://www.awwwards.com/sites/loopsii",
+    "excerpt": "This repository contains a pixel-perfect static reproduction of the Loopsii website, rebuilt for design study purposes.",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "5 min",
+    "tags": [
+      "astro",
+      "gsap",
+      "smooth-scroll",
+      "clip-path",
+      "css-grid"
+    ],
+    "stack": [
+      "Astro",
+      "GSAP",
+      "ScrollTrigger",
+      "Smooth scroll"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-23-loopsii/screenshots/clone.png",
+    "content_path": "2026-12-23-loopsii.html"
+  },
+  {
     "date": "2026-12-22",
     "slug": "2026-12-22-autopilot",
     "title": "Autopilot Clone — Webflow + WebGL Breakdown",

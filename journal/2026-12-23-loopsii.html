@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loopsii Clone — Astro + GSAP Breakdown</title>
+  <meta name="description" content="This repository contains a pixel-perfect static reproduction of the Loopsii website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="keywords" content="Loopsii, Loopsii clone, awwwards site of the day, web design, front-end development, astro, gsap, smooth-scroll, clip-path, css-grid">
+  <meta name="author" content="Awwwards Exploration">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uchido.github.io/awwwards-exploration/journal/2026-12-23-loopsii.html">
+
+  <meta property="og:title" content="Loopsii Clone — Astro + GSAP Breakdown">
+  <meta property="og:description" content="This repository contains a pixel-perfect static reproduction of the Loopsii website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://uchido.github.io/awwwards-exploration/journal/2026-12-23-loopsii.html">
+  <meta property="og:site_name" content="Awwwards Exploration">
+  <meta property="article:published_time" content="2026-12-23T00:00:00+08:00">
+  <meta property="og:image" content="https://uchido.github.io/awwwards-exploration/2026-12-23-loopsii/screenshots/clone.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Loopsii Clone — Astro + GSAP Breakdown">
+  <meta name="twitter:description" content="This repository contains a pixel-perfect static reproduction of the Loopsii website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="twitter:image" content="https://uchido.github.io/awwwards-exploration/2026-12-23-loopsii/screenshots/clone.png">
+
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Loopsii Clone — Astro + GSAP Breakdown", "description": "This repository contains a pixel-perfect static reproduction of the Loopsii website. Full breakdown: stack, typography, colour palette and motion.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "Awwwards Exploration"}, "publisher": {"@type": "Organization", "name": "Awwwards Exploration", "url": "https://uchido.github.io/awwwards-exploration/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://uchido.github.io/awwwards-exploration/journal/2026-12-23-loopsii.html"}, "image": "https://uchido.github.io/awwwards-exploration/2026-12-23-loopsii/screenshots/clone.png", "keywords": "Loopsii, Loopsii clone, awwwards site of the day, web design, front-end development, astro, gsap, smooth-scroll, clip-path, css-grid", "about": {"@type": "WebSite", "name": "Loopsii", "url": "https://loopsii.com/"}, "isPartOf": {"@type": "WebSite", "name": "Awwwards Clone Journal", "url": "https://uchido.github.io/awwwards-exploration/journal/"}}</script>
+</head>
+<body>
+  <header><div class="container"><div class="header-inner">
+    <a href="../" class="logo">awwwards<span>.exploration</span></a>
+    <nav><a href="../">Sites</a><a href="./">Journal</a><a href="https://github.com/uchido/awwwards-exploration">GitHub</a></nav>
+  </div></div></header>
+  <main class="container">
+    <div class="hero">
+      <div class="entry-meta">
+        <span>2026-12-23</span>
+        <span class="tag">Loopsii</span>
+        <span>5 min read</span>
+      </div>
+      <h1>Loopsii — Clone Analysis &amp; Technical Breakdown</h1>
+      <p class="subtitle">This repository contains a pixel-perfect static reproduction of the Loopsii website. Full breakdown: stack, typography, colour palette and motion.</p>
+    </div>
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href="../2026-12-23-loopsii/">Open the live clone →</a>
+        <a class="btn" href="https://loopsii.com/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/loopsii" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+
+      <dl class="meta-card">
+        <div><dt>Original site</dt><dd><a href="https://loopsii.com/" target="_blank" rel="noopener">loopsii.com/</a></dd></div>
+        <div><dt>Awwwards</dt><dd><a href="https://www.awwwards.com/sites/loopsii" target="_blank" rel="noopener">awwwards.com/sites/loopsii</a></dd></div>
+        <div><dt>Clone</dt><dd><a href="../2026-12-23-loopsii/">2026-12-23-loopsii/</a></dd></div>
+        <div><dt>Published</dt><dd>2026-12-23</dd></div>
+        <div><dt>Stack</dt><dd><span class="tag">Astro</span> <span class="tag">GSAP</span> <span class="tag">ScrollTrigger</span> <span class="tag">Smooth scroll</span></dd></div>
+        <div><dt>Source</dt><dd><a href="../2026-12-23-loopsii/analysis.md">analysis.md</a> · <a href="../2026-12-23-loopsii/README.md">README.md</a></dd></div>
+      </dl>
+      <nav class="toc"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#stack">Stack</a></li><li><a href="#layout-system">Layout System</a></li><li><a href="#typography">Typography</a></li><li><a href="#color-palette">Color Palette</a></li><li><a href="#animation-techniques-gsap">Animation Techniques (GSAP)</a></li><li><a href="#notable-implementation-details">Notable Implementation Details</a></li></ul></nav>
+
+      <section class="doc" id="technical-analysis">
+        <p class="doc-label">Technical analysis</p>
+<h2 id="analysis-loopsii-site-clone">Analysis: Loopsii Site Clone</h2>
+<h3 id="stack">Stack</h3>
+<ul>
+<li><strong>HTML5</strong> with custom properties (CSS variables) for design tokens</li>
+<li><strong>CSS</strong> using a fluid typography scale based on <code>clamp()</code> and viewport-relative units (<code>lvh</code>, <code>vw</code>)</li>
+<li><strong>JavaScript</strong> (vanilla) with GSAP 3 for animations and ScrollTrigger for scroll-driven triggers</li>
+<li><strong>Lenis</strong> for smooth scroll (optional, gated by <code>prefers-reduced-motion</code>)</li>
+<li>No build step — fully static, works by opening <code>index.html</code> directly</li>
+</ul>
+<h3 id="layout-system">Layout System</h3>
+<ul>
+<li><strong>CSS Custom Properties</strong> as the core design token system</li>
+<li><code>--spacing</code>: base unit derived from font size (<code>var(--size-font) / var(--size-unit)</code>)</li>
+<li><code>--size-font</code>: <code>clamp(var(--size-container-min), 100vw, var(--size-container-max)) / (var(--size-container-ideal) / var(--size-unit))</code></li>
+<li><code>--screen-h</code>: <code>100lvh</code> (full viewport height)</li>
+<li>Container width: <code>clamp(min, 100vw, max)</code> with breakpoints at 1024px, 768px, 480px, 375px</li>
+<li><strong>Grid-based layout</strong> using <code>clamp()</code> and <code>minmax()</code> for responsive columns</li>
+<li><strong>CSS <code>clamp()</code></strong> for fluid typography and spacing that scales with viewport</li>
+<li><strong>Two-column grid</strong> on desktop (<code>grid-cols-3</code>), single column on mobile</li>
+<li><strong>Sticky elements</strong> for navigation and roadmap pin</li>
+<li><strong>Negative margins and transform-based positioning</strong> for orbit shapes and hero grid</li>
+</ul>
+<h3 id="typography">Typography</h3>
+<ul>
+<li><strong>Font families</strong> from CSS <code>@font-face</code> rules:</li>
+<li><strong>Saans VF</strong> (<code>--font-title</code>): variable font weight 300-900, used for display titles</li>
+<li><strong>Caveat VF</strong> (<code>--font-hand</code>): variable font weight 400-700, used for notes/labels</li>
+<li><strong>Geist Mono</strong>: monospace, used in code/pre contexts</li>
+<li><strong>Variable font weight</strong> controlled via <code>font-variation-settings</code></li>
+<li><strong>Fluid type scale</strong>:</li>
+<li><code>.display</code>: <code>font-size: calc(164 * var(--spacing))</code>, <code>font-variation-settings: "wght" 600</code></li>
+<li><code>.h1</code>: <code>calc(100 * var(--spacing))</code>, line-height 1</li>
+<li><code>.h2</code>: <code>calc(82 * var(--spacing))</code> (≤1023px) or <code>calc(100 * var(--spacing-head))</code></li>
+<li><code>.h3</code>: <code>calc(34 * var(--spacing))</code></li>
+<li><code>.counter</code>: <code>calc(270 * var(--spacing))</code></li>
+<li>Text size: <code>calc(var(--size-container) / (var(--size-container-ideal) / var(--size-unit)))</code></li>
+<li><strong>Leading</strong> and <strong>letter-spacing</strong> scaled via the <code>--spacing</code> variable</li>
+<li><strong>Fallback</strong>: Arial/Helvetica-size-adjust for each variable font</li>
+</ul>
+<h3 id="color-palette">Color Palette</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Color</th>
+<th>Hex</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--color-grey</code></td>
+<td>light grey</td>
+<td><code>#f0f0f0</code></td>
+<td>background</td>
+</tr>
+<tr>
+<td><code>--color-dark-grey</code></td>
+<td>medium grey</td>
+<td><code>#c5c5c5</code></td>
+<td>subtle dividers</td>
+</tr>
+<tr>
+<td><code>--color-black</code></td>
+<td>black</td>
+<td><code>#000</code></td>
+<td>text, icons</td>
+</tr>
+<tr>
+<td><code>--color-white</code></td>
+<td>white</td>
+<td><code>#fff</code></td>
+<td>text on dark</td>
+</tr>
+<tr>
+<td><code>--color-main</code></td>
+<td>lime green</td>
+<td><code>#c4f041</code></td>
+<td>primary accent, CTA</td>
+</tr>
+<tr>
+<td><code>--color-lime-light</code></td>
+<td>lighter lime</td>
+<td><code>#e0f661</code></td>
+<td>hover highlights, orbit shapes</td>
+</tr>
+<tr>
+<td><code>--color-coral</code></td>
+<td>coral/orange</td>
+<td><code>#fa8e66</code></td>
+<td>accent, badges</td>
+</tr>
+<tr>
+<td><code>--color-apricot</code></td>
+<td>warm orange</td>
+<td><code>#f3bd77</code></td>
+<td>accent, notes</td>
+</tr>
+<tr>
+<td><code>--color-sky</code></td>
+<td>light blue</td>
+<td><code>#bce6fa</code></td>
+<td>backgrounds, accents</td>
+</tr>
+<tr>
+<td><code>--color-steel</code></td>
+<td>muted blue-grey</td>
+<td><code>#9ec3d5</code></td>
+<td>secondary accents</td>
+</tr>
+<tr>
+<td><code>--color-sage</code></td>
+<td>muted green</td>
+<td><code>#aac2aa</code></td>
+<td>backgrounds, notes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="animation-techniques-gsap">Animation Techniques (GSAP)</h3>
+<ul>
+<li><strong>GSAP 3</strong> loaded from CDN with ScrollTrigger plugin</li>
+<li><strong>ScrollTrigger</strong> drives scroll-linked animations (enter/exit animations with <code>once: true</code>)</li>
+<li><strong>Lenis smooth scroll</strong> integration: <code>lenis.on('scroll', () =&gt; ScrollTrigger.update())</code></li>
+<li><strong>Hover button animations</strong>: gradient sweep using CSS custom properties (<code>--progress</code>, <code>--next</code>) animated via <code>gsap.to()</code></li>
+<li><strong>Ring CTA color animation</strong>: morphing <code>--p1</code>/<code>--p2</code>/<code>--p3</code>/<code>--p4</code> on mouseenter/leave</li>
+<li><strong>Cookie banner</strong>: <code>gsap.fromTo()</code> entry, <code>gsap.to()</code> exit</li>
+<li><strong>Text reveal</strong>: <code>gsap.from()</code> with ScrollTrigger (<code>start: 'top 88%'</code>, <code>once: true</code>)</li>
+<li><strong>Reduced motion</strong>: <code>LS.reduced</code> flag gates all GSAP animations; fallbacks to static/styles-only</li>
+<li><strong>Button hover</strong>: animates <code>--progress</code> on <code>.btn_bg-item</code> elements, moves arrow icon, shifts text wrap clip-path</li>
+<li><strong>Feature cards</strong>: collapse/expand via CSS grid <code>grid-template-rows</code> transition, toggle button rotates <code>::before</code>/<code>::after</code></li>
+</ul>
+<h3 id="notable-implementation-details">Notable Implementation Details</h3>
+<ul>
+<li><strong><code>--spacing</code> variable</strong> is the foundational unit — all spacing, typography, and sizing derive from it, making the layout truly fluid</li>
+<li><strong><code>--nav-height</code> and <code>--nav-offset</code></strong> dynamically computed from the nav element’s <code>getBoundingClientRect()</code> on load</li>
+<li><strong><code>data-module</code> attributes</strong> used throughout for the JS namespace (<code>LS</code>) to find and initialize components</li>
+<li><strong><code>is-loading</code> / <code>is-repeat</code> / <code>is-ready</code></strong> classes on <code>&lt;html&gt;</code> control loader state and reduced-motion behavior</li>
+<li><strong><code>data-src</code></strong> on <code>&lt;canvas class="distraction_photo"&gt;</code> points to an Astro image service URL; the clone references a local <code>assets/images/cover.DgwvykuR.png</code></li>
+<li><strong><code>data-footer-video</code></strong> on a <code>&lt;section&gt;</code> references <code>assets/video/footer-dual.mp4</code> for a video fallback</li>
+<li><strong><code>data-transition</code></strong> attributes (<code>wrapper</code>, <code>container</code>) for Awwards transition effects</li>
+<li><strong><code>data-scrollbar</code></strong> and <strong><code>data-scrollbar-dark</code></strong> attributes for custom scrollbar styling</li>
+<li><strong>Orbit shapes</strong> in the intro section use <code>calc(var(--spacing) * N)</code> for positioning, creating a dynamic grid based on the fluid scale</li>
+<li><strong>Roadmap wheel</strong> uses CSS <code>stroke-dasharray</code> with variable <code>--arc</code> values per segment</li>
+<li><strong>Pricing toggle</strong> uses CSS custom properties (<code>--sheet</code>, <code>--sheet-next</code>) with GSAP morph tweening</li>
+<li><strong>Testimonial carousel</strong> is a flex slideshow with prev/next arrows, manual slide navigation, and circular indicator strips</li>
+<li><strong>Cookies banner</strong> uses <code>localStorage</code> to persist dismissal, with GSAP fade/slide animation</li>
+<li><strong>Counter numbers</strong> use a <code>data-module="Counter"</code> element with GSAP-driven counting</li>
+<li><strong>Clock element</strong> is an SVG with individual <code>&lt;line&gt;</code> elements for hands, CSS-driven rotation</li>
+</ul>
+      </section>
+
+      <section class="doc" id="readme">
+        <p class="doc-label">Clone README</p>
+<h2 id="loopsii-clone">Loopsii Clone</h2>
+<p>A faithful, self-contained static clone of the <strong>Loopsii Site of the Day</strong> (Awwwards), originally at <a href="https://loopsii.com">loopsii.com</a> and featured on <a href="https://www.awwwards.com/sites/loopsii">Awwwards</a>.</p>
+<h3 id="what-this-clone-is">What This Clone Is</h3>
+<p>This repository contains a pixel-perfect static reproduction of the Loopsii website, rebuilt for design study purposes. All styles, scripts, and assets are embedded or referenced locally — no build step, no external APIs, and no server-side rendering required. Open <code>index.html</code> in any modern browser to view the clone.</p>
+<h3 id="credit">Credit</h3>
+<ul>
+<li><strong>Original site</strong>: <a href="https://loopsii.com">loopsii.com</a></li>
+<li><strong>Awwwards page</strong>: <a href="https://www.awwwards.com/sites/loopsii">https://www.awwwards.com/sites/loopsii</a></li>
+<li><strong>Design and development</strong>: Loopsii team</li>
+</ul>
+<h3 id="how-to-open">How to Open</h3>
+<ol>
+<li>Ensure you have a modern browser (Chrome, Firefox, Safari, or Edge).</li>
+<li>Open <code>index.html</code> directly — no build command, no development server needed.</li>
+<li>The page will load with a loader animation, then display the full site.</li>
+</ol>
+<p><strong>Example</strong>: <code>open /home/ubuntu/awwwards-exploration/2026-12-23-loopsii/index.html</code></p>
+<h3 id="faithfully-reproduced">Faithfully Reproduced</h3>
+<ul>
+<li><strong>HTML structure</strong> — all sections: intro, distraction, features (6 phases), roadmap, testimonials, pricing, FAQ, outro</li>
+<li><strong>CSS design tokens</strong> — color palette (<code>--color-main</code>, <code>--color-coral</code>, <code>--color-sky</code>, <code>--color-sage</code>, <code>--color-steel</code>, <code>--color-apricot</code>, <code>--color-lime-light</code>, <code>--color-grey</code>, <code>--color-dark-grey</code>, <code>--color-black</code>, <code>--color-white</code>), spacing scale (<code>--spacing</code>), and typography scale (<code>--size-font</code>, <code>--spacing-head</code>)</li>
+<li><strong>Variable fonts</strong> — Saans VF for titles (<code>--font-title</code>) and Caveat VF for hand notes (<code>--font-hand</code>), both with proper <code>@font-face</code> rules and Arial fallbacks with <code>size-adjust</code>/<code>ascent-override</code></li>
+<li><strong>Responsive grid</strong> — mobile-first fluid layout with <code>clamp()</code>-based container widths and <code>grid-cols-1</code> → <code>grid-cols-3</code> breakpoint</li>
+<li><strong>GSAP + ScrollTrigger</strong> — loaded from CDN (<code>https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js</code> and <code>https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js</code>), with hover button sweeps, cookie banner reveals, text-on-scroll reveals, and Lenis smooth-scroll integration</li>
+<li><strong>Loader animation</strong> — CSS-styled spinner with dots and sheet</li>
+<li><strong>Nav morph</strong> — on scroll, the nav transforms between compact and expanded states</li>
+<li><strong>Feature card interactions</strong> — collapse/expand on click, hover color-sweep animations</li>
+<li><strong>Testimonial carousel</strong> — prev/next navigation, circular indicator dots, quoted text scrolling</li>
+<li><strong>Pricing toggle</strong> — monthly/yearly plan switch with animated color transition</li>
+<li><strong>Roadmap wheel</strong> — animated dashed circles with per-segment progress</li>
+<li><strong>Cookie banner</strong> — localStorage persistence, GSAP fade/slide enter/exit</li>
+<li><strong>Counter and clock</strong> — animated number and SVG clock face</li>
+<li><strong>Color variables</strong> referenced via CSS <code>var()</code> — <code>--color-main</code>, <code>--color-lime-light</code>, <code>--color-coral</code>, <code>--color-apricot</code>, <code>--color-sky</code>, <code>--color-steel</code>, <code>--color-sage</code>, <code>--color-grey</code>, <code>--color-dark-grey</code>, <code>--color-black</code>, <code>--color-white</code></li>
+<li><strong>SVG icons</strong> — feature icons, nav arrows, testimonial outlines, roadmap logos</li>
+<li><strong>Negative margin and transform-based positioning</strong> for orbit and hero grid shapes</li>
+<li><strong><code>data-module</code></strong> attributes for JS component discovery</li>
+<li><strong><code>is-loading</code>/<code>is-ready</code>/<code>is-repeat</code></strong> classes on <code>&lt;html&gt;</code> for state control</li>
+</ul>
+<h3 id="approximated-differing">Approximated / Differing</h3>
+<ul>
+<li><strong>Distraction section canvas</strong> — the original uses an Astro <code>&lt;image&gt;</code> service URL (<code>/ _image?href=...</code>). The clone references a locally downloaded <code>assets/images/cover.DgwvykuR.png</code> of the same dimensions.</li>
+<li><strong>Roadmap reel numbers</strong> — animated via CSS <code>translate</code> and <code>inert</code> attributes; the clone uses static numbered spans.</li>
+<li><strong>Footer video</strong> — original references <code>assets/video/footer-dual.mp4</code>; the clone includes the file in <code>assets/video/</code> but the video autoplay/mute behavior may differ without a media framework.</li>
+<li><strong>Astrro-specific <code>data-*</code> attributes</strong> (e.g., <code>data-track</code>, <code>data-module</code>, <code>data-reel</code>) are preserved for JS hook compatibility, but any Astro runtime behaviors are omitted.</li>
+<li><strong><code>prefers-reduced-motion</code></strong> gating: all GSAP animations respect the <code>reduce</code> media query and fall back to static styles, which may differ slightly from the original's interactive behavior on systems with reduced motion disabled.</li>
+<li><strong>Lenis smooth scroll</strong> — included and initialized in <code>core.js</code>, but optional; if Lenis is unavailable the page falls back to native scroll.</li>
+</ul>
+<h3 id="assets">Assets</h3>
+<p>All assets are stored in <code>assets/</code> and referenced with relative paths:</p>
+<ul>
+<li><code>assets/fonts/</code> — Saans VF, Caveat VF, Geist Mono WOFF2 files</li>
+<li><code>assets/images/</code> — cover image, product photos</li>
+<li><code>assets/testimonials/</code> — webp headshots for each testimonial</li>
+<li><code>assets/video/</code> — footer dual-video MP4</li>
+<li><code>assets/folders/</code> — SVG icons for dashboard</li>
+<li><code>assets/highlights/</code> — SVG highlight/pattern assets</li>
+<li><code>assets/apple-touch-icon.png</code>, <code>assets/favicon.ico</code>, <code>assets/favicon.svg</code></li>
+</ul>
+<h3 id="license">License</h3>
+<p>This clone is for design study only. The original site and its content are the property of Loopsii and Awwwards.</p>
+      </section>
+
+      <div class="actions actions-bottom">
+        <a class="btn btn-primary" href="../2026-12-23-loopsii/">View the clone →</a>
+        <a class="btn" href="https://loopsii.com/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/loopsii" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer><div class="container"><p><a href="./">← Back to Journal</a> · <a href="../">All sites</a></p></div></footer>
+</body>
+</html>

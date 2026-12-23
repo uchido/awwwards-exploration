@@ -1,0 +1,22 @@
+/* clone.css — small additions needed by the static rebuild */
+/* the desktop "app demo" mounts the HTML dashboard mock into .adm-canvas */
+.adm-canvas{display:flex;align-items:center;justify-content:center}
+.adm-canvas>.dashboard_scene{
+  position:relative;
+  width:calc(1920 * var(--spacing));
+  height:calc(1080 * var(--spacing));
+  flex:none;
+  --spacing:calc(min(100cqw, 100cqh * 16 / 9) / 1920);
+  container-type:normal;
+}
+.adm-canvas>.dashboard_scene .dashboard_stage{width:100%;height:100%;aspect-ratio:auto}
+.adm-canvas>.dashboard_scene .dash-grid canvas{display:block}
+/* footer video (the original paints it on a WebGL canvas) */
+.footer_video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.footer_video.is-on{opacity:1}
+/* loader wordmark boxes */
+.loader_logo,.loader_right{display:block}
+/* the loop mark inside the hero grid */
+.hero-el_loop svg{width:60%;height:60%}
+/* make sure the pinned demo can be scrolled through on desktop */
+.app-demo_stage{position:relative}
