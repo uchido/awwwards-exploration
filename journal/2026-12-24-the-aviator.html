@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Aviator Clone — WebGL + GSAP Breakdown</title>
+  <meta name="description" content="This repository contains a complete static recreation of The Aviator website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="keywords" content="The Aviator, The Aviator clone, awwwards site of the day, web design, front-end development, webgl, gsap, canvas">
+  <meta name="author" content="Awwwards Exploration">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uchido.github.io/awwwards-exploration/journal/2026-12-24-the-aviator.html">
+
+  <meta property="og:title" content="The Aviator Clone — WebGL + GSAP Breakdown">
+  <meta property="og:description" content="This repository contains a complete static recreation of The Aviator website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://uchido.github.io/awwwards-exploration/journal/2026-12-24-the-aviator.html">
+  <meta property="og:site_name" content="Awwwards Exploration">
+  <meta property="article:published_time" content="2026-12-24T00:00:00+08:00">
+  <meta property="og:image" content="https://uchido.github.io/awwwards-exploration/2026-12-24-the-aviator/screenshots/clone.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Aviator Clone — WebGL + GSAP Breakdown">
+  <meta name="twitter:description" content="This repository contains a complete static recreation of The Aviator website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="twitter:image" content="https://uchido.github.io/awwwards-exploration/2026-12-24-the-aviator/screenshots/clone.png">
+
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The Aviator Clone — WebGL + GSAP Breakdown", "description": "This repository contains a complete static recreation of The Aviator website. Full breakdown: stack, typography, colour palette and motion.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Awwwards Exploration"}, "publisher": {"@type": "Organization", "name": "Awwwards Exploration", "url": "https://uchido.github.io/awwwards-exploration/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://uchido.github.io/awwwards-exploration/journal/2026-12-24-the-aviator.html"}, "image": "https://uchido.github.io/awwwards-exploration/2026-12-24-the-aviator/screenshots/clone.png", "keywords": "The Aviator, The Aviator clone, awwwards site of the day, web design, front-end development, webgl, gsap, canvas", "about": {"@type": "WebSite", "name": "The Aviator", "url": "https://aviator.yakudoo.games"}, "isPartOf": {"@type": "WebSite", "name": "Awwwards Clone Journal", "url": "https://uchido.github.io/awwwards-exploration/journal/"}}</script>
+</head>
+<body>
+  <header><div class="container"><div class="header-inner">
+    <a href="../" class="logo">awwwards<span>.exploration</span></a>
+    <nav><a href="../">Sites</a><a href="./">Journal</a><a href="https://github.com/uchido/awwwards-exploration">GitHub</a></nav>
+  </div></div></header>
+  <main class="container">
+    <div class="hero">
+      <div class="entry-meta">
+        <span>2026-12-24</span>
+        <span class="tag">The Aviator</span>
+        <span>6 min read</span>
+      </div>
+      <h1>The Aviator — Clone Analysis &amp; Technical Breakdown</h1>
+      <p class="subtitle">This repository contains a complete static recreation of The Aviator website. Full breakdown: stack, typography, colour palette and motion.</p>
+    </div>
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href="../2026-12-24-the-aviator/">Open the live clone →</a>
+        <a class="btn" href="https://aviator.yakudoo.games" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/the-aviator" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+
+      <dl class="meta-card">
+        <div><dt>Original site</dt><dd><a href="https://aviator.yakudoo.games" target="_blank" rel="noopener">aviator.yakudoo.games</a></dd></div>
+        <div><dt>Awwwards</dt><dd><a href="https://www.awwwards.com/sites/the-aviator" target="_blank" rel="noopener">awwwards.com/sites/the-aviator</a></dd></div>
+        <div><dt>Clone</dt><dd><a href="../2026-12-24-the-aviator/">2026-12-24-the-aviator/</a></dd></div>
+        <div><dt>Published</dt><dd>2026-12-24</dd></div>
+        <div><dt>Stack</dt><dd><span class="tag">WebGL</span> <span class="tag">GSAP</span> <span class="tag">ScrollTrigger</span> <span class="tag">Canvas</span></dd></div>
+        <div><dt>Source</dt><dd><a href="../2026-12-24-the-aviator/analysis.md">analysis.md</a> · <a href="../2026-12-24-the-aviator/README.md">README.md</a></dd></div>
+      </dl>
+      <nav class="toc"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#stack">Stack</a></li><li><a href="#layout-system">Layout System</a></li><li><a href="#typography">Typography</a></li><li><a href="#color-palette">Color Palette</a></li><li><a href="#animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</a></li><li><a href="#notable-implementation-details">Notable Implementation Details</a></li></ul></nav>
+
+      <section class="doc" id="technical-analysis">
+        <p class="doc-label">Technical analysis</p>
+<h2 id="analysis-the-aviator-yakudoogames">Analysis — The Aviator (yakudoo.games)</h2>
+<h3 id="stack">Stack</h3>
+<ul>
+<li><strong>HTML5</strong> with semantic <code>data-screen</code>, <code>data-field</code>, and <code>data-action</code> attributes for
+  state-driven UI.</li>
+<li><strong>CSS</strong> — minimal inline <code>&lt;style&gt;</code> block on the original page; the bulk of styling is
+  handled by the JS module (<code>main-DTzzA8U_.js</code>). The clone uses an external <code>css/style.css</code>.</li>
+<li><strong>JavaScript</strong> — the core app is a <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules">ES module</a>
+  loaded via <code>&lt;script type="module" crossorigin&gt;</code>. The entry point is
+  <code>./assets/main-DTzzA8U_.js</code> (original) / <code>js/main.js</code> (clone). GSAP + ScrollTrigger
+  are loaded from CDN.</li>
+<li><strong>GSAP 3</strong> — GreenSock Animation Platform for all animation/tweening.</li>
+<li><strong>ScrollTrigger</strong> — GSAP plugin for scroll-linked animations.</li>
+<li><strong>WebGL</strong> — via the <code>#world</code> canvas for the flight scene (not replicated in this static
+  clone; only the UI overlay is reproduced).</li>
+<li><strong>Service Worker / Worker-mediated rewriting</strong> — og/ twitter metadata and challenge links
+  are rewritten by a script worker (not part of the static clone).</li>
+</ul>
+<h3 id="layout-system">Layout System</h3>
+<ul>
+<li><strong>Viewport-relative fixed container</strong>: <code>.app</code> is <code>position: fixed</code> with <code>100vw</code>/<code>100vh</code>,
+  ensuring the fill the viewport regardless of device. <code>base href="../2026-12-24-the-aviator//"</code> is set for asset
+  resolution.</li>
+<li><strong>Screen-based layout</strong>: The UI is partitioned into named <code>&lt;div class="screen"&gt;</code>
+  elements, each keyed by <code>data-screen</code> (<code>loading</code>, <code>menu</code>, <code>paused</code>, <code>continue</code>,
+  <code>gameover</code>). Only one screen is active at a time (<code>hidden</code> attribute, <code>screen--active</code>
+  class in the clone).</li>
+<li><strong>Flex column layout</strong>: Each <code>.screen</code> uses <code>flex-direction: column</code> with
+  <code>align-items: center</code> / <code>justify-content: center</code> to stack content vertically.</li>
+<li><strong>Screen__slot / screen__modes</strong>: Buttons are arranged in <code>.screen__slot</code> containers,
+  with <code>.screen__modes</code> holding paired mode buttons (Chill/Kill). The slot pattern allows
+  dynamic reflow (e.g., nickname field replacing the mode pair).</li>
+<li><strong>HUD at bottom</strong>: <code>.hud</code> is fixed at <code>bottom: 0</code> with a gradient veil (<code>--gradient</code>),
+  stats on the left, mute/paise buttons on the right.</li>
+<li><strong>Links navigation</strong>: Fixed-position <code>.links</code> in the top-right with <code>.links__item</code>
+  buttons and <code>.links__text</code> labels. A <code>.board</code> element provides the leaderboard overlay.</li>
+<li><strong>Rotate hint</strong>: Full-screen <code>.rotate-hint</code> centered on mobile reorientation prompts.</li>
+<li><strong>Menu toggle</strong>: <code>.menu-toggle</code> absolute top-left; toggles <code>app--menu-open</code> on <code>&lt;body&gt;</code>,
+  showing/hiding <code>.menu-toggle__open</code> / <code>.menu-toggle__close</code>.</li>
+</ul>
+<h3 id="typography">Typography</h3>
+<ul>
+<li><strong>Display font</strong>: <em>Bebas Neue</em> (loaded from Google Fonts). Used for headlines, level title,
+  rotate-hint title, and button labels. Characterized by tall, condensed letterforms suited
+  to an aviation aesthetic.</li>
+<li><strong>UI font</strong>: System stack (<code>system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+  Roboto, Helvetica, Arial, sans-serif</code>). Used for body text, input fields, and secondary
+  labels.</li>
+<li><strong>Sizes</strong>: <code>clamp()</code> is used for scalable titles (<code>clamp(1rem, 4vw, 2rem)</code> on <code>.app</code> font-size).</li>
+<li><strong>Letter-spacing</strong>: Consistent <code>0.15em</code>–<code>0.3em</code> tracking on uppercase text for legibility
+  against the black background.</li>
+<li><strong>Hierarchy</strong>: <code>h2</code>/<code>h1</code>-level screen titles (~1.5rem), value fields at 2rem–4rem for
+  distance/score, and smaller-muted text at 0.7rem–0.85rem for labels/descriptions.</li>
+</ul>
+<h3 id="color-palette">Color Palette</h3>
+<ul>
+<li><strong>Background</strong>: <code>#000</code> (solid black) across the entire app. No gradient on the main bg;
+  the <code>#000</code> base is set in the inline <code>&lt;style&gt;</code> and reiterated in CSS.</li>
+<li><strong>UI accent colors</strong>:</li>
+<li><em>Chill mode</em>: green (<code>#0f0</code>) — used on the mode button and HUD distance when in chill.</li>
+<li><em>Kill mode</em>: red (<code>#f00</code>) — used on the mode button and HUD when in kill.</li>
+<li><strong>Text</strong>: <code>#fff</code> (white) as the primary color; <code>rgba(255,255,255,0.6)</code> for muted/secondary
+  text; <code>rgba(255,255,255,0.1)</code>–<code>0.3</code> for borders and overlays.</li>
+<li><strong>Veil/overlay</strong>: <code>rgba(0,0,0,0.8)</code> for screen panels, <code>linear-gradient(to top,
+  rgba(0,0,0,0.8), transparent)</code> for the HUD veil, <code>rgba(0,0,0,0.9)</code> for the board/
+  continue/paused backgrounds.</li>
+<li><strong>Borders</strong>: <code>1px solid rgba(255,255,255,0.3)</code> on buttons, inputs, and panels for subtle
+  separation against the black bg.</li>
+</ul>
+<h3 id="animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</h3>
+<p>All animations are handled by GSAP 3 (loaded from CDN). The clone replicates the
+following patterns:</p>
+<ul>
+<li><strong>Timeline sequencing</strong>: <code>gsap.timeline()</code> is used for ordered animations (loading → menu
+  transition, stat reveals, verdict appearance).</li>
+<li><strong>Stagger effects</strong>: <code>.screen__button-streaks</code> contains 9 <code>&lt;i&gt;</code> elements that fade in
+  with individual <code>transition-delay</code> values; the clone uses <code>stagger: 0.05</code> on
+  <code>gsap.fromTo()</code> to replicate this.</li>
+<li><strong>From/To state animation</strong>: <code>gsp.fromTo()</code> animates properties from one state to another
+  (e.g., <code>opacity: 0</code> → <code>1</code>, <code>y: 20</code> → <code>0</code>).</li>
+<li><strong>Easing</strong>: <code>power2.out</code> is the default easing for most entrance animations; <code>power2.in</code>
+  for exit effects.</li>
+<li><strong>Class-based state toggling</strong>: <code>gsap.set()</code> + <code>gsap.to()</code> for adding/removing classes
+  (<code>app--menu-open</code>, <code>hud--visible</code>).</li>
+<li><strong>Screen transitions</strong>:</li>
+<li><em>Loading → menu</em>: loading text fades out + y-offset, then the menu screen fades in.
+    Title (<code>level-title</code>) dissolves in after the loading screen fully clears.</li>
+<li><em>Pause/Gameover/Continue</em>: panels slide in with scale-up from 0.95 to 1.0.</li>
+<li><em>Button hover</em>: color/border transitions on <code>:hover</code> and <code>:focus-visible</code>.</li>
+<li><strong>ScrollTrigger</strong>: used for scroll-linked reveals (level title fade-in, HUD visibility,
+  board entry). Each <code>ScrollTrigger.create()</code> ties an animation to a scroll position
+  breakpoint (<code>start: "top 80%"</code>, <code>"top 90%"</code>).</li>
+<li><strong>Reduced motion</strong>: <code>@media (prefers-reduced-motion: reduce)</code> disables all JS transitions
+  and relies on CSS-only fallback.</li>
+</ul>
+<h3 id="notable-implementation-details">Notable Implementation Details</h3>
+<ul>
+<li><strong><code>data-</code> attribute state machine</strong>: Every UI state (screen, button mode, entry field) is
+  driven by <code>data-*</code> attributes. The JS module reads/writes these instead of managing own
+  state — the HTML is the source of truth.</li>
+<li><strong><code>transition: none !important</code> on <code>.app</code> load</strong>: The inline <code>&lt;style&gt;</code> block sets
+  <code>.app:not(.app--styled) * { transition: none !important }</code> to prevent flash-of-unstyled-content
+  before the stylesheet loads. The clone adds this pattern via CSS custom properties.</li>
+<li><strong>Base tag</strong>: <code>&lt;base href="../2026-12-24-the-aviator//"&gt;</code> ensures relative paths resolve correctly from the site root.</li>
+<li><strong>Modulepreload polyfill</strong>: The page loads <code>modulepreload-polyfill</code>, <code>options</code>, and
+  <code>preload-helper</code> scripts for early resource loading optimization.</li>
+<li><strong>Cross-originasset loading</strong>: The main script uses <code>crossorigin</code> attribute, indicating
+  assets are served from a different domain/origin with CORS headers.</li>
+<li><strong>Responsive viewport</strong>: <code>&lt;meta name="viewport" content="width=device-width,
+  initial-scale=1, viewport-fit=cover"&gt;</code> ensures the layout reflows on mobile. The
+  <code>viewport-fit=cover</code> allows edge-to-edge content (used by the rotate-hint and HUD).</li>
+<li><strong>Favicon &amp; Apple touch icons</strong>: PNG sizes <code>64x64</code> and <code>180x180</code> respectively, hosted at
+  the root. Downloaded into <code>assets/</code> for the clone.</li>
+<li><strong>OG/twitter meta</strong>: Open Graph and Twitter Card metadata are fully populated (<code>og:image</code> at
+  1200×630, <code>og:title</code>, <code>og:description</code>). The share worker rewrites these dynamically;
+  the clone preserves the static meta tags.</li>
+<li><strong>No CSS framework</strong>: The original uses zero external CSS frameworks — all styling is
+  inline or module-scoped. The clone mirrors this with a hand-written stylesheet.</li>
+</ul>
+      </section>
+
+      <section class="doc" id="readme">
+        <p class="doc-label">Clone README</p>
+<h2 id="the-aviator-static-clone">The Aviator — Static Clone</h2>
+<p>A faithful, self-contained static clone of <strong>The Aviator</strong> (https://aviator.yakudoo.games),
+originally featured on <a href="https://www.awwwards.com/sites/the-aviator">Awwwards</a>.</p>
+<h3 id="what-this-clone-is">What This Clone Is</h3>
+<p>This repository contains a complete static recreation of The Aviator website, rebuilt using
+only HTML/CSS/JS with no build step, no build server, and no external APIs. The page can
+be opened directly by loading <code>index.html</code> in a browser.</p>
+<h3 id="structure">Structure</h3>
+<pre><code>.
+├── index.html          — main HTML page (faithful replica of the original)
+├── css/style.css       — all styles, replicating typography, colors, spacing
+├── js/main.js          — GSAP + ScrollTrigger animations from CDN
+├── assets/             — real downloaded assets (favicon, icons, key image, share JPG)
+├── analysis.md         — technical breakdown of the original site
+└── README.md           — this file
+</code></pre>
+<h3 id="assets">Assets</h3>
+<p>Real image assets were downloaded from the live site using a browser User-Agent header:</p>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Source</th>
+<th>Dimensions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>favicon.png</code></td>
+<td>https://aviator.yakudoo.games/favicon.png</td>
+<td>64×64</td>
+</tr>
+<tr>
+<td><code>apple-touch-icon.png</code></td>
+<td>https://aviator.yakudoo.games/apple-touch-icon.png</td>
+<td>180×180</td>
+</tr>
+<tr>
+<td><code>aviator_key_image-nlwTPRFQ.webp</code></td>
+<td>https://aviator.yakudoo.games/assets/aviator_key_image-nlwTPRFQ.webp</td>
+<td>384×309</td>
+</tr>
+<tr>
+<td><code>aviator.jpg</code> (OG share image)</td>
+<td>https://aviator.yakudoo.games/share/aviator.jpg</td>
+<td>1200×630</td>
+</tr>
+</tbody>
+</table>
+<p>Any asset that fails to download is skipped and replaced with a solid-color or gradient
+placeholder of the same dimensions.</p>
+<h3 id="gsap-scrolltrigger">GSAP + ScrollTrigger</h3>
+<p>Animations are recreated using GSAP 3 and ScrollTrigger loaded from CDN:</p>
+<ul>
+<li><code>https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js</code></li>
+<li><code>https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js</code></li>
+</ul>
+<p>Key animations replicated:
+- Loading screen → menu transition (fade, dissolve)
+- Button streak reveals (staggered <code>&lt;i&gt;</code> elements)
+- Panel slide-in/pause/gameover/continue transitions
+- HUD value updates
+- Scroll-triggered reveals (level title, HUD, board)</p>
+<h3 id="opening-the-clone">Opening the Clone</h3>
+<ol>
+<li>Open <code>index.html</code> in any modern browser (Chrome, Firefox, Safari, Edge).</li>
+<li>No build step, no server required — the page works by direct <code>file://</code> opening.</li>
+<li>GSAP and ScrollTrigger are loaded from jsDelivr CDN on first run.</li>
+</ol>
+<h3 id="faithful-vs-approximated">Faithful vs Approximated</h3>
+<h4 id="faithfully-reproduced">Faithfully reproduced</h4>
+<ul>
+<li>HTML structure and semantics (<code>data-screen</code>, <code>data-field</code>, <code>data-action</code> attributes)</li>
+<li>Black background (<code>#000</code>) and color palette</li>
+<li>Typography: Bebas Neue display font + system UI fallback</li>
+<li>Layout system: screen-based flex column layout, screen__slot/modes, HUD, links nav</li>
+<li>GSAP + ScrollTrigger animation patterns (timelines, stagger, from-to)</li>
+<li>Favicon and apple-touch-icon downloaded and referenced</li>
+<li>OG/twitter meta tags preserved</li>
+<li>Button designs (streaks, modes, labels)</li>
+<li>Screen transitions (loading→menu, pause, gameover, continue)</li>
+<li>Rotate-hint layout and key image (384×309)</li>
+</ul>
+<h4 id="approximated">Approximated</h4>
+<ul>
+<li>The WebGL flight scene (<code>#world</code> canvas) is not replicated — only the UI overlay is
+  reproduced in static HTML/CSS/GSAP.</li>
+<li>Original game interactivity (flying, scoring, sound) is not functional — this is a
+  UI clone, not a game engine reimplementation.</li>
+<li>Some Awwwards-specific micro-interactions may differ due to the absence of the original
+  JS module logic.</li>
+<li>Font antialiasing and exact pixel rendering may vary across browsers/OS.</li>
+</ul>
+<h3 id="credit">Credit</h3>
+<p>Original site: https://aviator.yakudoo.games
+Awwwards page: https://www.awwwards.com/sites/the-aviator
+Design by Karim (credited in original source code).
+Assets and game logic copyright yakudoo.games.</p>
+      </section>
+
+      <div class="actions actions-bottom">
+        <a class="btn btn-primary" href="../2026-12-24-the-aviator/">View the clone →</a>
+        <a class="btn" href="https://aviator.yakudoo.games" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/the-aviator" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer><div class="container"><p><a href="./">← Back to Journal</a> · <a href="../">All sites</a></p></div></footer>
+</body>
+</html>

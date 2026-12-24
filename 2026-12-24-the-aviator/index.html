@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Little Aviator, Big Trouble</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <base href="/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Aviator" />
+    <meta property="og:title" content="The Aviator" />
+    <meta property="og:description" content="How far can you fly?" />
+    <meta property="og:url" content="https://aviator.yakudoo.games/" />
+    <meta property="og:image" content="https://aviator.yakudoo.games/share/aviator.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Aviator. How far can you fly?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="description" content="How far can you fly?" />
+    <style>
+      .app {
+        background: #000;
+        width: 100vw;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+      }
+      .app:not(.app--styled),
+      .app:not(.app--styled) * {
+        transition: none !important;
+      }
+    </style>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <div id="world" class="world"></div>
+
+      <div class="screen screen--loading" data-screen="loading">
+        <p class="loading__text" data-field="progress"></p>
+      </div>
+
+      <div class="screen screen--menu" data-screen="menu" hidden>
+        <div class="screen__slot screen__slot--start">
+          <div class="screen__modes" data-entry-target>
+            <button class="screen__button screen__button--start screen__button--mode" type="button" data-action="start" data-mode="chill">
+              <span class="screen__button-streaks" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <span class="screen__button-label" data-text="modeChill">Chill</span>
+            </button>
+            <button class="screen__button screen__button--start screen__button--mode" type="button" data-action="start" data-mode="kill">
+              <span class="screen__button-streaks" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <span class="screen__button-label" data-text="modeKill">Kill</span>
+            </button>
+          </div>
+        </div>
+        <div class="challenge-intro" data-challenge-intro hidden>
+          <p class="challenge-intro__name" data-challenge-name></p>
+          <p class="challenge-intro__text">
+            <span class="challenge-intro__line" data-challenge-text></span>
+            <span class="challenge-intro__line challenge-intro__back" data-text="challengeFightBack"></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="screen screen--paused screen--dim" data-screen="paused" hidden>
+        <div class="screen__panel">
+          <h2 class="screen__title screen__title--paused">
+            <span class="screen__title-line screen__title-line--game" data-text="pausedTop"></span>
+            <span class="screen__title-line" data-text="pausedBottom"></span>
+          </h2>
+          <button class="screen__button" type="button" data-action="resume">
+            <span class="screen__button-streaks" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <span class="screen__button-label" data-text="resume">Resume</span>
+          </button>
+          <button class="screen__abandon" type="button" data-action="abandon" data-text="abandon"></button>
+        </div>
+      </div>
+
+      <div class="screen screen--continue screen--dim" data-screen="continue" hidden>
+        <div class="screen__panel">
+          <h2 class="screen__title screen__title--paused screen__title--continue">
+            <span class="screen__title-line" data-text="continueTop"></span>
+            <span class="screen__title-line" data-text="continueBottom"></span>
+          </h2>
+          <button class="screen__button" type="button" data-action="continue">
+            <span class="screen__button-streaks" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <span class="screen__button-label" data-text="continueAd">Continue</span>
+          </button>
+          <button class="screen__abandon" type="button" data-action="decline" data-text="continueDecline"></button>
+        </div>
+      </div>
+
+      <div class="screen screen--dim" data-screen="gameover" hidden>
+        <div class="screen__panel">
+          <div class="screen__stats">
+            <p class="screen__stat screen__stat--side is-empty" data-rank>
+              <small data-text="ranking"></small>
+              <b><span data-rank-value></span><span class="screen__stat-suffix" data-rank-suffix></span></b>
+            </p>
+            <p class="screen__stat screen__stat--score">
+              <b data-field="score">0</b>
+              <small data-text="km"></small>
+            </p>
+            <p class="screen__stat screen__stat--side">
+              <small data-text="best"></small>
+              <b data-field="best">0</b>
+            </p>
+          </div>
+          <h2 class="screen__title screen__title--over" data-text="gameOver"></h2>
+          <div class="screen__verdict" data-verdict hidden>
+            <p class="screen__verdict-text" data-verdict-text></p>
+          </div>
+          <div class="screen__slot">
+            <div class="screen__modes" data-entry-target>
+              <button class="screen__button screen__button--mode" type="button" data-action="replay" data-mode="chill">
+                <span class="screen__button-streaks" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </span>
+                <span class="screen__button-label" data-text="modeChill">Chill</span>
+              </button>
+              <button class="screen__button screen__button--mode" type="button" data-action="replay" data-mode="kill">
+                <span class="screen__button-streaks" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </span>
+                <span class="screen__button-label" data-text="modeKill">Kill</span>
+              </button>
+            </div>
+            <form class="entry" data-entry hidden>
+              <button class="entry__dice" type="button" data-entry-dice data-label="reroll">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <rect x="7" y="7" width="18" height="18" rx="3" />
+                  <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+                  <circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none" />
+                  <circle cx="20" cy="20" r="1.6" fill="currentColor" stroke="none" />
+                </svg>
+              </button>
+              <input class="entry__name" name="nickname" maxlength="16" autocomplete="nickname" autocapitalize="characters" spellcheck="false" enterkeyhint="done" data-entry-name />
+              <button class="entry__cancel" type="button" data-entry-cancel data-text="cancel" hidden></button>
+              <button class="entry__cell entry__send" type="submit" data-entry-send data-label="saveNickname">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M25 7v13H9" />
+                  <path d="M14 15l-5 5 5 5" />
+                </svg>
+              </button>
+            </form>
+          </div>
+          <p class="entry__status" data-entry-status></p>
+        </div>
+      </div>
+
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" data-label="menu">
+        <svg class="menu-toggle__open" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="6" cy="6" r="1.7" />
+          <circle cx="16" cy="6" r="1.7" />
+          <circle cx="26" cy="6" r="1.7" />
+          <circle cx="6" cy="16" r="1.7" />
+          <circle cx="16" cy="16" r="1.7" />
+          <circle cx="26" cy="16" r="1.7" />
+          <circle cx="6" cy="26" r="1.7" />
+          <circle cx="26" cy="26" r="1.7" />
+        </svg>
+        <svg class="menu-toggle__close" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M5 5l22 22M27 5L5 27" />
+        </svg>
+      </button>
+
+      <nav class="links" data-links>
+        <button class="links__item" type="button" data-open-board>
+          <svg class="links__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.5384 9.61219C10.5073 9.51874 10.4948 9.42008 10.5018 9.32183C10.5088 9.22357 10.5351 9.12766 10.5791 9.03956C10.6232 8.95146 10.6841 8.87289 10.7586 8.80836C10.833 8.74382 10.9194 8.69458 11.0128 8.66344L12.1378 8.28844C12.2506 8.25085 12.3706 8.2406 12.4881 8.25852C12.6056 8.27645 12.7171 8.32203 12.8135 8.39152C12.91 8.46102 12.9885 8.55243 13.0426 8.65822C13.0968 8.76401 13.125 8.88115 13.125 9V12.75C13.125 12.9489 13.046 13.1397 12.9053 13.2803C12.7647 13.421 12.5739 13.5 12.375 13.5C12.1761 13.5 11.9853 13.421 11.8447 13.2803C11.704 13.1397 11.625 12.9489 11.625 12.75V10.0406L11.4872 10.0866C11.3937 10.1177 11.2951 10.1302 11.1968 10.1232C11.0986 10.1162 11.0027 10.0899 10.9146 10.0459C10.8265 10.0018 10.7479 9.94086 10.6834 9.86645C10.6188 9.79203 10.5696 9.70564 10.5384 9.61219ZM23.25 19.5C23.25 19.6989 23.171 19.8897 23.0303 20.0303C22.8897 20.171 22.6989 20.25 22.5 20.25H1.5C1.30109 20.25 1.11032 20.171 0.96967 20.0303C0.829018 19.8897 0.75 19.6989 0.75 19.5C0.75 19.3011 0.829018 19.1103 0.96967 18.9697C1.11032 18.829 1.30109 18.75 1.5 18.75H2.25V9.75C2.25 9.35218 2.40804 8.97064 2.68934 8.68934C2.97064 8.40804 3.35218 8.25 3.75 8.25H7.5V5.25C7.5 4.85218 7.65804 4.47064 7.93934 4.18934C8.22064 3.90804 8.60218 3.75 9 3.75H15C15.3978 3.75 15.7794 3.90804 16.0607 4.18934C16.342 4.47064 16.5 4.85218 16.5 5.25V12H20.25C20.6478 12 21.0294 12.158 21.3107 12.4393C21.592 12.7206 21.75 13.1022 21.75 13.5V18.75H22.5C22.6989 18.75 22.8897 18.829 23.0303 18.9697C23.171 19.1103 23.25 19.3011 23.25 19.5ZM16.5 13.5V18.75H20.25V13.5H16.5ZM9 18.75H15V5.25H9V18.75ZM3.75 18.75H7.5V9.75H3.75V18.75Z" />
+          </svg>
+          <span class="links__text" data-text="leaderboardLink">Leaderboard</span>
+        </button>
+        <span class="links__anchor" data-challenge-anchor>
+          <button class="links__item" type="button" data-challenge>
+            <svg class="links__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16.5002 15C15.9999 14.9998 15.5047 15.1 15.0438 15.2947C14.5829 15.4894 14.1658 15.7746 13.8171 16.1334L9.49523 13.3556C9.83519 12.4838 9.83519 11.5161 9.49523 10.6443L13.8171 7.86651C14.4663 8.5315 15.3392 8.93175 16.2668 8.98966C17.1943 9.04758 18.1103 8.75903 18.8371 8.17996C19.564 7.6009 20.0499 6.77257 20.2007 5.85557C20.3516 4.93857 20.1565 3.99823 19.6534 3.21686C19.1503 2.4355 18.375 1.86877 17.4778 1.62656C16.5806 1.38435 15.6254 1.48391 14.7975 1.90594C13.9695 2.32797 13.3277 3.0424 12.9966 3.91072C12.6655 4.77904 12.6685 5.73939 13.0052 6.60558L8.68335 9.38339C8.16291 8.84908 7.49496 8.48212 6.76489 8.3294C6.03481 8.17668 5.27578 8.24515 4.58481 8.52605C3.89385 8.80695 3.30235 9.28752 2.88592 9.90633C2.4695 10.5251 2.24707 11.2541 2.24707 12C2.24707 12.7458 2.4695 13.4748 2.88592 14.0936C3.30235 14.7124 3.89385 15.193 4.58481 15.4739C5.27578 15.7548 6.03481 15.8232 6.76489 15.6705C7.49496 15.5178 8.16291 15.1508 8.68335 14.6165L13.0052 17.3943C12.7157 18.1411 12.6729 18.9609 12.883 19.7338C13.0931 20.5066 13.5451 21.1919 14.1729 21.6893C14.8006 22.1866 15.5712 22.4699 16.3716 22.4977C17.172 22.5255 17.9603 22.2962 18.621 21.8436C19.2818 21.3909 19.7802 20.7386 20.0434 19.9822C20.3066 19.2258 20.3206 18.4049 20.0836 17.6399C19.8465 16.8749 19.3707 16.2059 18.7259 15.7308C18.0811 15.2558 17.3011 14.9997 16.5002 15ZM16.5002 2.99995C16.9452 2.99995 17.3802 3.13191 17.7503 3.37914C18.1203 3.62638 18.4087 3.97778 18.579 4.38891C18.7493 4.80005 18.7938 5.25245 18.707 5.6889C18.6202 6.12536 18.4059 6.52627 18.0912 6.84094C17.7765 7.15561 17.3756 7.3699 16.9392 7.45672C16.5027 7.54354 16.0503 7.49898 15.6392 7.32868C15.2281 7.15838 14.8767 6.86999 14.6294 6.49998C14.3822 6.12997 14.2502 5.69496 14.2502 5.24995C14.2502 4.65321 14.4873 4.08092 14.9092 3.65896C15.3312 3.237 15.9035 2.99995 16.5002 2.99995ZM6.00023 14.25C5.55522" />
+            </svg>
+            <span class="links__text" data-text="challengeLink">Challenge a friend</span>
+          </button>
+        </span>
+        <button class="links__item links__item--player" type="button" data-player-edit hidden>
+          <svg class="links__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.6484 19.875C20.2206 17.4065 18.0203 15.6365 15.4525 14.7975C16.7226 14.0414 17.7094 12.8892 18.2614 11.5179C18.8134 10.1467 18.8999 8.63211 18.5078 7.20688C18.1157 5.78165 17.2666 4.52454 16.0909 3.6286C14.9151 2.73266 13.4778 2.24744 11.9996 2.24744C10.5215 2.24744 9.08414 2.73266 7.90842 3.6286C6.73269 4.52454 5.88358 5.78165 5.49146 7.20688C5.09935 8.63211 5.18592 10.1467 5.73788 11.5179C6.28984 12.8892 7.27668 14.0414 8.54683 14.7975C5.97902 15.6356 3.77871 17.4056 2.35089 19.875C2.29853 19.9604 2.2638 20.0554 2.24875 20.1544C2.2337 20.2534 2.23863 20.3544 2.26326 20.4515C2.28789 20.5486 2.33171 20.6397 2.39214 20.7196C2.45257 20.7995 2.52838 20.8664 2.6151 20.9165C2.70183 20.9666 2.79771 20.9988 2.89709 21.0113C2.99647 21.0237 3.09733 21.0161 3.19373 20.989C3.29012 20.9618 3.3801 20.9156 3.45835 20.8531C3.5366 20.7906 3.60154 20.713 3.64933 20.625C5.41558 17.5725 8.53746 15.75 11.9996 15.75C15.4618 15.75 18.5837 17.5725 20.35 20.625C20.3977 20.713 20.4627 20.7906 20.5409 20.8531C20.6192 20.9156 20.7092 20.9618 20.8056 20.989C20.902 21.0161 21.0028 21.0237 21.1022 21.0113C21.2016 20.9988 21.2975 20.9666 21.3842 20.9165C21.4709 20.8664 21.5467 20.7995 21.6072 20.7196C21.6676 20.6397 21.7114 20.5486 21.736 20.4515C21.7607 20.3544 21.7656 20.2534 21.7505 20.1544C21.7355 20.0554 21.6484 19.9604 21.6484 19.875ZM6.74964 8.99999C6.74964 7.96164 7.05755 6.9466 7.63443 6.08324C8.21131 5.21989 9.03124 4.54698 9.99056 4.14962C10.9499 3.75226 12.0055 3.64829 13.0239 3.85086C14.0423 4.05344 14.9777 4.55345 15.712 5.28768C16.4462 6.0219 16.9462 6.95736 17.1488 7.97576C17.3513 8.99416 17.2474 10.0498 16.85 11.0091C16.4527 11.9684 15.7797 12.7883 14.9164 13.3652C14.053 13.9421 13.038 14.25 11.9996 14.25C10.6077 14.2485 9.27322 13.6949 8.28898 12.7107C7.30473 11.7264 6.75113 10.3919 6.74964 8.99999Z" />
+          </svg>
+          <span class="links__text" data-text="playerEdit">Edit player</span>
+        </button>
+        <a class="links__item links__item--yakudoo" href="https://yakudoo.games" target="_blank" rel="noopener" data-yakudoo>
+          <svg class="links__icon links__icon--yakudoo" viewBox="0 0 216.3067 170" aria-hidden="true">
+            <path d="M216.3067,117.4855l-21.1354-3.0894-19.0811-18.7003-.5611-24.7947-35.4389,37.5513-3.7266-2.5091c-.2321-.1562-.9525-.4423-.9506-.2048.0013.1585-.0568.8212.0535.9343l3.6514,3.7465-1.6375,4.7635c-1.7972-.7099-2.6349-1.7641-4.298-.1125l3.8481,1.9902.5277,9.4894,2.0551,10.5143-9.7253-18.5257-13.7566-48.9996-11.259.3204.4686,44.2281-12.0348,5.6163-2.592-19.2032,5.6097-34.0209-12.8838-1.0117-7.3247,25.4559-9.5127,26.0858-12.9472,32.2169-21.5777-20.3942,17.792-20.6558-5.1356-14.5214-20.7419-8.9279L3.9769,112.2864l7.5932,33.3918,37.0227,12.4186,12.4949,5h83.4971l27.7297-7.5388c.0533,1.7568.127,2.9035,1.6182,3.7537l-.1537-4.0245,3.5997-1.1443c.7097,1.7524,1.0494,2.591,2.4061,3.6317l-.2271-4.0903c-.015-1.0508,2.5445-2.5211,3.2472-2.375,1.3773.9451,1.9358,1.2839,3.4213,1.7998l-2.1429-3.3546,32.2234-32.269ZM170.9523,113.0411l-11.5533,13.8349-4.5203.9965-9.9108-9.2795,2.1763-8.7314,9.5632-8.8629c-.1977.018,8.0006,2.0316,8.0006,2.0316l6.2442,10.0109ZM176.9986,145.3824s-10.4278-5.1444-11.1137-6.233l-1.782-4.6333,12.7327-14.0552,9.819,4.0196,3.1001,9.1895-12.756,11.7124Z" />
+          </svg>
+          <span class="links__text" data-text="yakudooAgency">Yakudoo Games</span>
+        </a>
+        <button class="links__item links__item--privacy" type="button" data-privacy-options>
+          <svg class="links__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2 20 5v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3Zm0 1.6L5.5 6v5c0 4.2 2.9 7.6 6.5 9.4 3.6-1.8 6.5-5.2 6.5-9.4V6L12 3.6Z" />
+            <path d="M10.9 14.6 8.3 12l1.06-1.06 1.54 1.54 3.74-3.74 1.06 1.06-4.8 4.8Z" />
+          </svg>
+          <span class="links__text" data-text="privacyOptions">Privacy options</span>
+        </button>
+      </nav>
+
+      <section class="board" data-board hidden>
+        <button class="board__close" type="button" data-board-close data-label="close">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M8 8l16 16M24 8L8 24" />
+          </svg>
+        </button>
+        <div class="board__modes" role="tablist">
+          <button class="board__mode" type="button" role="tab" data-board-mode="chill" data-text="modeChill"></button>
+          <button class="board__mode" type="button" role="tab" data-board-mode="kill" data-text="modeKill"></button>
+        </div>
+        <ol class="board__list" data-board-list></ol>
+      </section>
+
+      <h2 class="level-title" data-level-title aria-live="polite"></h2>
+
+      <div class="tutorial" data-tutorial hidden>
+        <p class="tutorial__line tutorial__line--1" data-tutorial-collect></p>
+        <p class="tutorial__line tutorial__line--2" data-tutorial-avoid></p>
+      </div>
+
+      <div class="hud" data-hud hidden>
+        <div class="hud__veil"></div>
+        <div class="hud__stats">
+          <div class="hud__stat hud__stat--distance">
+            <b class="hud__value" data-field="distance">0</b>
+            <span class="hud__label" data-text="distance"></span>
+          </div>
+          <div class="hud__stat">
+            <b class="hud__value" data-field="level">01</b>
+            <span class="hud__label" data-text="level"></span>
+          </div>
+        </div>
+        <div class="hud__buttons">
+          <button class="hud__button" type="button" data-action="pause" data-label="pause">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 3C13.4288 3 10.9154 3.76244 8.77759 5.1909C6.63975 6.61935 4.97351 8.64968 3.98957 11.0251C3.00563 13.4006 2.74819 16.0144 3.2498 18.5362C3.75141 21.0579 4.98953 23.3743 6.80762 25.1924C8.6257 27.0105 10.9421 28.2486 13.4638 28.7502C15.9856 29.2518 18.5995 28.9944 20.9749 28.0104C23.3503 27.0265 25.3807 25.3603 26.8091 23.2224C28.2376 21.0846 29 18.5712 29 16C28.9964 12.5533 27.6256 9.24882 25.1884 6.81163C22.7512 4.37445 19.4467 3.00364 16 3ZM16 27C13.8244 27 11.6977 26.3549 9.88873 25.1462C8.07979 23.9375 6.66989 22.2195 5.83733 20.2095C5.00477 18.1995 4.78693 15.9878 5.21137 13.854C5.63581 11.7202 6.68345 9.7602 8.22183 8.22183C9.76021 6.68345 11.7202 5.6358 13.854 5.21136C15.9878 4.78692 18.1995 5.00476 20.2095 5.83733C22.2195 6.66989 23.9375 8.07979 25.1462 9.88873C26.3549 11.6977 27 13.8244 27 16C26.9967 18.9164 25.8367 21.7123 23.7745 23.7745C21.7123 25.8367 18.9164 26.9967 16 27ZM14 12V20C14 20.2652 13.8946 20.5196 13.7071 20.7071C13.5196 20.8946 13.2652 21 13 21C12.7348 21 12.4804 20.8946 12.2929 20.7071C12.1054 20.5196 12 20.2652 12 20V12C12 11.7348 12.1054 11.4804 12.2929 11.2929C12.4804 11.1054 12.7348 11 13 11C13.2652 11 13.5196 11.1054 13.7071 11.2929C13.8946 11.4804 14 11.7348 14 12ZM20 12V20C20 20.2652 19.8946 20.5196 19.7071 20.7071C19.5196 20.8946 19.2652 21 19 21C18.7348 21 18.4804 20.8946 18.2929 20.7071C18.1054 20.5196 18 20.2652 18 20V12C18 11.7348 18.1054 11.4804 18.2929 11.2929C18.4804 11.1054 18.7348 11 19 11C19.2652 11 19.5196 11.1054 19.7071 11.2929C19.8946 11.4804 20 11.7348 20 12Z" />
+            </svg>
+          </button>
+          <button class="hud__button hud__button--mute" type="button" data-action="mute" data-label="mute" aria-pressed="false">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M20.4387 3.10125C20.2706 3.0193 20.0828 2.98617 19.8968 3.00562C19.7107 3.02506 19.5338 3.0963 19.3862 3.21125L10.6562 10H5C4.46957 10 3.96086 10.2107 3.58579 10.5858C3.21071 10.9609 3 11.4696 3 12V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H10.6562L19.3862 28.7887C19.534 28.9036 19.711 28.9747 19.8971 28.9939C20.0832 29.0132 20.271 28.9798 20.4391 28.8977C20.6072 28.8155 20.7489 28.6878 20.8481 28.5291C20.9472 28.3704 20.9999 28.1871 21 28V4C21 3.81266 20.9474 3.62908 20.8482 3.47017C20.749 3.31127 20.6071 3.18344 20.4387 3.10125ZM19 25.955L11.6138 20.2112C11.4386 20.074 11.2225 19.9996 11 20H5V12H11C11.2225 12.0004 11.4386 11.926 11.6138 11.7887L19 6.045V25.955Z" />
+              <path class="hud__mute-x" d="M31.7075 18.2925C31.8951 18.4801 32.0006 18.7346 32.0006 19C32.0006 19.2654 31.8951 19.5199 31.7075 19.7075C31.5199 19.8951 31.2654 20.0006 31 20.0006C30.7346 20.0006 30.4801 19.8951 30.2925 19.7075L28 17.4137L25.7075 19.7075C25.5199 19.8951 25.2654 20.0006 25 20.0006C24.7346 20.0006 24.4801 19.8951 24.2925 19.7075C24.1049 19.5199 23.9994 19.2654 23.9994 19C23.9994 18.7346 24.1049 18.4801 24.2925 18.2925L26.5863 16L24.2925 13.7075C24.1049 13.5199 23.9994 13.2654 23.9994 13C23.9994 12.7346 24.1049 12.4801 24.2925 12.2925C24.4801 12.1049 24.7346 11.9994 25 11.9994C25.2654 11.9994 25.5199 12.1049 25.7075 12.2925L28 14.5862L30.2925 12.2925C30.4801 12.1049 30.7346 11.9994 31 11.9994C31.2654 11.9994 31.5199 12.1049 31.7075 12.2925C31.8951 12.4801 32.0006 12.7346 32.0006 13C32.0006 13.2654 31.8951 13.5199 31.7075 13.7075L29.4137 16L31.7075 18.2925Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+
+      <div class="rotate-hint" data-rotate-hint hidden>
+        <div class="rotate-hint__key">
+          <p class="rotate-hint__title">
+            <span data-text="titleThe"></span>
+            <span data-text="titleName"></span>
+          </p>
+          <img class="rotate-hint__plane" src="./assets/aviator_key_image-nlwTPRFQ.webp" alt="" width="384" height="309" />
+        </div>
+        <p class="rotate-hint__text" data-text="rotateHint"></p>
+        <svg class="rotate-hint__device" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 4H20C18.4087 4 16.8826 4.63214 15.7574 5.75736C14.6321 6.88258 14 8.4087 14 10V54C14 55.5913 14.6321 57.1174 15.7574 58.2426C16.8826 59.3679 18.4087 60 20 60H44C45.5913 60 47.1174 59.3679 48.2426 58.2426C49.3679 57.1174 50 55.5913 50 54V10C50 8.4087 49.3679 6.88258 48.2426 5.75736C47.1174 4.63214 45.5913 4 44 4ZM46 54C46 54.5304 45.7893 55.0391 45.4142 55.4142C45.0391 55.7893 44.5304 56 44 56H20C19.4696 56 18.9609 55.7893 18.5858 55.4142C18.2107 55.0391 18 54.5304 18 54V10C18 9.46957 18.2107 8.96086 18.5858 8.58579C18.9609 8.21071 19.4696 8 20 8H44C44.5304 8 45.0391 8.21071 45.4142 8.58579C45.7893 8.96086 46 9.46957 46 10V54ZM35 15C35 15.5933 34.8241 16.1734 34.4944 16.6667C34.1648 17.1601 33.6962 17.5446 33.148 17.7716C32.5999 17.9987 31.9967 18.0581 31.4147 17.9424C30.8328 17.8266 30.2982 17.5409 29.8787 17.1213C29.4591 16.7018 29.1734 16.1672 29.0576 15.5853C28.9419 15.0033 29.0013 14.4001 29.2284 13.8519C29.4554 13.3038 29.8399 12.8352 30.3333 12.5056C30.8266 12.1759 31.4067 12 32 12C32.7956 12 33.5587 12.3161 34.1213 12.8787C34.6839 13.4413 35 14.2044 35 15Z" />
+        </svg>
+        <p class="rotate-hint__text" data-text="rotateLockHint"></p>
+      </div>
+    </div>
+
+    <script type="module" crossorigin src="./js/main.js"></script>
+  </body>
+</html>

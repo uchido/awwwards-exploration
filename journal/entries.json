@@ -1,5 +1,30 @@
 [
   {
+    "date": "2026-12-24",
+    "slug": "2026-12-24-the-aviator",
+    "title": "The Aviator Clone — WebGL + GSAP Breakdown",
+    "site_name": "The Aviator",
+    "site_url": "https://aviator.yakudoo.games",
+    "awwwards_url": "https://www.awwwards.com/sites/the-aviator",
+    "excerpt": "This repository contains a complete static recreation of The Aviator website, rebuilt using only HTML/CSS/JS with no build step.",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "6 min",
+    "tags": [
+      "webgl",
+      "gsap",
+      "canvas"
+    ],
+    "stack": [
+      "WebGL",
+      "GSAP",
+      "ScrollTrigger",
+      "Canvas"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-24-the-aviator/screenshots/clone.png",
+    "content_path": "2026-12-24-the-aviator.html"
+  },
+  {
     "date": "2026-12-23",
     "slug": "2026-12-23-loopsii",
     "title": "Loopsii Clone — Astro + GSAP Breakdown",
