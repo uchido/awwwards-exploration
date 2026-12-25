@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surya Aditya Clone — WebGL + GSAP Breakdown</title>
+  <meta name="description" content="A faithful, self-contained static clone of the Surya Aditya — Web Developer website (Awwwards. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="keywords" content="Surya Aditya, Surya Aditya clone, awwwards site of the day, web design, front-end development, webgl, gsap, clip-path, preloader, split-text">
+  <meta name="author" content="Awwwards Exploration">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uchido.github.io/awwwards-exploration/journal/2026-12-25-surya-aditya-2.html">
+
+  <meta property="og:title" content="Surya Aditya Clone — WebGL + GSAP Breakdown">
+  <meta property="og:description" content="A faithful, self-contained static clone of the Surya Aditya — Web Developer website (Awwwards. Full breakdown: stack, typography, colour palette and motion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://uchido.github.io/awwwards-exploration/journal/2026-12-25-surya-aditya-2.html">
+  <meta property="og:site_name" content="Awwwards Exploration">
+  <meta property="article:published_time" content="2026-12-25T00:00:00+08:00">
+  <meta property="og:image" content="https://uchido.github.io/awwwards-exploration/2026-12-25-surya-aditya-2/screenshots/clone.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Surya Aditya Clone — WebGL + GSAP Breakdown">
+  <meta name="twitter:description" content="A faithful, self-contained static clone of the Surya Aditya — Web Developer website (Awwwards. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="twitter:image" content="https://uchido.github.io/awwwards-exploration/2026-12-25-surya-aditya-2/screenshots/clone.png">
+
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Surya Aditya Clone — WebGL + GSAP Breakdown", "description": "A faithful, self-contained static clone of the Surya Aditya — Web Developer website (Awwwards. Full breakdown: stack, typography, colour palette and motion.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Awwwards Exploration"}, "publisher": {"@type": "Organization", "name": "Awwwards Exploration", "url": "https://uchido.github.io/awwwards-exploration/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://uchido.github.io/awwwards-exploration/journal/2026-12-25-surya-aditya-2.html"}, "image": "https://uchido.github.io/awwwards-exploration/2026-12-25-surya-aditya-2/screenshots/clone.png", "keywords": "Surya Aditya, Surya Aditya clone, awwwards site of the day, web design, front-end development, webgl, gsap, clip-path, preloader, split-text", "about": {"@type": "WebSite", "name": "Surya Aditya", "url": "https://surya-aditya.com/"}, "isPartOf": {"@type": "WebSite", "name": "Awwwards Clone Journal", "url": "https://uchido.github.io/awwwards-exploration/journal/"}}</script>
+</head>
+<body>
+  <header><div class="container"><div class="header-inner">
+    <a href="../" class="logo">awwwards<span>.exploration</span></a>
+    <nav><a href="../">Sites</a><a href="./">Journal</a><a href="https://github.com/uchido/awwwards-exploration">GitHub</a></nav>
+  </div></div></header>
+  <main class="container">
+    <div class="hero">
+      <div class="entry-meta">
+        <span>2026-12-25</span>
+        <span class="tag">Surya Aditya</span>
+        <span>7 min read</span>
+      </div>
+      <h1>Surya Aditya — Clone Analysis &amp; Technical Breakdown</h1>
+      <p class="subtitle">A faithful, self-contained static clone of the Surya Aditya — Web Developer website (Awwwards. Full breakdown: stack, typography, colour palette and motion.</p>
+    </div>
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href="../2026-12-25-surya-aditya-2/">Open the live clone →</a>
+        <a class="btn" href="https://surya-aditya.com/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/surya-aditya-2" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+
+      <dl class="meta-card">
+        <div><dt>Original site</dt><dd><a href="https://surya-aditya.com/" target="_blank" rel="noopener">surya-aditya.com/</a></dd></div>
+        <div><dt>Awwwards</dt><dd><a href="https://www.awwwards.com/sites/surya-aditya-2" target="_blank" rel="noopener">awwwards.com/sites/surya-aditya-2</a></dd></div>
+        <div><dt>Clone</dt><dd><a href="../2026-12-25-surya-aditya-2/">2026-12-25-surya-aditya-2/</a></dd></div>
+        <div><dt>Published</dt><dd>2026-12-25</dd></div>
+        <div><dt>Stack</dt><dd><span class="tag">WebGL</span> <span class="tag">GSAP</span> <span class="tag">ScrollTrigger</span> <span class="tag">Canvas</span></dd></div>
+        <div><dt>Source</dt><dd><a href="../2026-12-25-surya-aditya-2/analysis.md">analysis.md</a> · <a href="../2026-12-25-surya-aditya-2/README.md">README.md</a></dd></div>
+      </dl>
+      <nav class="toc"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#stack">Stack</a></li><li><a href="#layout-system">Layout System</a></li><li><a href="#typography">Typography</a></li><li><a href="#color-palette">Color Palette</a></li><li><a href="#animation-techniques-gsap-scrolltrigger">Animation Techniques (GSAP + ScrollTrigger)</a></li><li><a href="#1-preloader-lo">1. Preloader (#lo)</a></li><li><a href="#2-scroll-based-sections-scrolltrigger">2. Scroll-Based Sections (ScrollTrigger)</a></li><li><a href="#3-hover-interactions">3. Hover Interactions</a></li><li><a href="#4-state-classes">4. State Classes</a></li><li><a href="#5-email-copy-interaction">5. Email Copy Interaction</a></li><li><a href="#notable-implementation-details">Notable Implementation Details</a></li></ul></nav>
+
+      <section class="doc" id="technical-analysis">
+        <p class="doc-label">Technical analysis</p>
+<h2 id="technical-analysis-surya-aditya-personal-website">Technical Analysis: Surya Aditya Personal Website</h2>
+<h3 id="stack">Stack</h3>
+<ul>
+<li><strong>HTML5</strong> with inline <code>&lt;style&gt;</code> tag and <code>&lt;script&gt;</code> modules</li>
+<li><strong>CSS</strong> with custom properties (CSS variables) for theming and spacing</li>
+<li><strong>Vanilla JavaScript</strong> with GSAP 3 (GreenSock Animation Platform) and ScrollTrigger from CDN</li>
+<li><strong>WebGL</strong> via <code>&lt;canvas id="gl"</code> for potential shader effects (GPU binaries referenced but not included in static clone)</li>
+<li><strong>SVG</strong> for logos and decorative elements</li>
+<li><strong>Google-font-style self-hosted</strong> Plakat Grotesk (regular + bold, woff2 format)</li>
+<li><strong>No build step</strong> — the site works by opening <code>index.html</code> directly</li>
+</ul>
+<h3 id="layout-system">Layout System</h3>
+<ul>
+<li><strong>CSS-based grid/layout</strong> using custom properties:</li>
+<li><code>--g</code>: gutter size, responsive via <code>max(1.6rem, env(safe-area-inset-left), env(safe-area-inset-right))</code></li>
+<li><code>--col</code>: column width calculation based on viewport and gutter</li>
+<li>At <code>min-width: 769px</code>: <code>--g</code> fixed to <code>1.6rem</code>, <code>--col</code> uses 12-column formula</li>
+<li>At <code>max-width: 768px</code>: font size reduces to <code>1.2rem</code> with <code>line-height: 1.2</code></li>
+<li><strong>Fixed/fixed-position elements</strong> for preloader, background, and avatar logo</li>
+<li><strong><code>position: fixed</code></strong> with <code>inset: 0</code> for <code>#lo</code>, <code>#lo-bg</code>, <code>#ho-wo-bg</code>, <code>#ho-wo-route-bg</code>, <code>#ho-wo-im</code></li>
+<li><strong><code>display: grid</code></strong> for project grid (<code>#ho-wo-l</code>) and accolades (<code>#ho-he-1-aw</code>): <code>grid-template-columns: repeat(auto-fit, minmax(0, 1fr))</code> with gutter via <code>var(--g)</code></li>
+<li><strong><code>grid-template-columns: repeat(6, 1fr)</code></strong> for the about section's award marks</li>
+<li><strong><code>overflow: hidden</code></strong> on <code>html</code>; <code>overflow-y: auto</code> on <code>body</code></li>
+<li><strong><code>overscroll-behavior: none</code></strong> to prevent bounce scrolling</li>
+<li><strong><code>clip-path: inset(50%)</code></strong> sr-only technique for visually hidden but accessible content</li>
+</ul>
+<h3 id="typography">Typography</h3>
+<ul>
+<li><strong>Font family: "Plakat Grotesk"</strong> (self-hosted, woff2)</li>
+<li>Regular (400) and Bold (700)</li>
+<li>Defined via <code>@font-face</code> with <code>font-display: swap</code></li>
+<li>Fallback: <code>monospace</code></li>
+<li><code>font-family: p, monospace</code> where <code>p</code> is the <code>@font-face</code> name</li>
+<li><strong>Responsive font size</strong>: <code>clamp(10px, 2.54453vw, 12px)</code> for <code>html</code>, <code>clamp(2.5rem, 10vw, 8rem)</code> for hero <code>h1</code></li>
+<li><strong>Line heights</strong>: <code>1.04</code> globally, <code>1.2</code> for mobile, <code>1.6</code> for about section paragraphs</li>
+<li><strong>Letter spacing</strong>: <code>.02em</code> on body, <code>.2em</code> on uppercase nav items, <code>.3em</code> on headings</li>
+<li><strong>Text transform</strong>: <code>uppercase</code> on nav labels and year spans</li>
+<li><strong><code>font-weight: 700</code></strong> for the hero name, <code>font-weight: 400</code> for body text</li>
+<li><strong><code>text-transform: uppercase</code></strong> on <code>.la</code> spans (labels), though <code>.la</code> is set to <code>display: none</code> in the CSS — likely used for icon fonts or SSR</li>
+</ul>
+<h3 id="color-palette">Color Palette</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Value</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--b</code></td>
+<td><code>#000</code></td>
+<td>Black — backgrounds, footers, project backgrounds</td>
+</tr>
+<tr>
+<td><code>--w</code></td>
+<td><code>#fff</code></td>
+<td>White — foreground text, contrast against <code>--b</code></td>
+</tr>
+<tr>
+<td><code>--a</code></td>
+<td><code>#75fe4f</code></td>
+<td>Aqua/chartreuse accent — focus states, hover, active links, highlights</td>
+</tr>
+<tr>
+<td><code>--g</code></td>
+<td><code>max(1.6rem, ...)</code></td>
+<td>Gutter/spacing unit, also used in <code>clamp()</code> calculations</td>
+</tr>
+<tr>
+<td><code>--col</code></td>
+<td>Fluid column formula</td>
+<td>Controls max width of grid columns</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>High contrast</strong>: <code>--b</code> on <code>--w</code> or inverted ensures readable text</li>
+<li><strong>Accent <code>--a</code></strong> (<code>#75fe4f</code>) used sparingly for: focus outlines, active links, hover states, accent bars, SVG fills</li>
+<li>**<code>#ffffff26**</code> (26% white overlay) used in preloader progress bar background</li>
+<li><strong><code>currentColor</code></strong> in SVG paths to inherit from the current text color, enabling white/accent toggling based on context</li>
+</ul>
+<h3 id="animation-techniques-gsap-scrolltrigger">Animation Techniques (GSAP + ScrollTrigger)</h3>
+<p>The site relies heavily on GSAP for all animations. Key implementations:</p>
+<h4 id="1-preloader-lo">1. Preloader (<code>#lo</code>)</h4>
+<ul>
+<li><strong>Progress bar animation</strong>: <code>gsap.fromTo(loPr.firstElementChild, { scaleX: 0 }, { scaleX: 1, duration: 1.5, ease: "power2.in" })</code></li>
+<li><strong>Logo mark fade/scale out</strong>: <code>gsap.fromTo(loMark, { scale: 1, opacity: 1 }, { scale: 0.8, opacity: 0, duration: 1, ease: "power2.in", delay: 0.5 })</code></li>
+<li><strong>SVG path reveal</strong>: Staggered animation of <code>#lo-mark-svg</code> path/rect elements</li>
+<li><strong>Reduced motion media query</strong>: <code>@media (prefers-reduced-motion: reduce)</code> disables transitions on <code>#lo-pr&gt;div</code> and makes SVG paths visible immediately</li>
+</ul>
+<h4 id="2-scroll-based-sections-scrolltrigger">2. Scroll-Based Sections (ScrollTrigger)</h4>
+<ul>
+<li><strong>Hero section</strong>: <code>ScrollTrigger.create({ trigger: hoHe, start: "top top", end: "bottom bottom" })</code> adds/removes <code>list-intro</code> and <code>gpu-pending</code> classes on <code>html</code></li>
+<li><strong>Section fades</strong>: Each <code>section</code> triggers fade-in from <code>opacity: 0, y: 20</code> to <code>opacity: 1, y: 0</code> as they enter the viewport</li>
+<li><strong>Progressive reveal</strong> as user scrolls down the page</li>
+</ul>
+<h4 id="3-hover-interactions">3. Hover Interactions</h4>
+<ul>
+<li><strong>Project items</strong> (<code>#ho-wo-l a.ho-wo-r</code>): <code>mouseenter</code>/<code>mouseleave</code> toggles background from <code>--a</code> (<code>#75fe4f</code>) to <code>--b</code> (<code>#000</code>), with a semi-transparent overlay <code>::after</code></li>
+<li><strong>Nav links</strong> (<code>.ho-fo-nav a</code>, <code>.ho-he-0-me-nav a</code>): <code>mouseenter</code>/<code>mouseleave</code> GSAP color tweens (<code>color: var(--a)</code> / <code>color: var(--w)</code>)</li>
+<li><strong>Email copy button</strong> (<code>#ho-fo-copy</code>): On click, copies <code>hello@surya-aditya.com</code> to clipboard via <code>navigator.clipboard.writeText()</code>, then shows "Copied" label with a 2-second auto-reset</li>
+</ul>
+<h4 id="4-state-classes">4. State Classes</h4>
+<ul>
+<li><code>list-intro</code>: Added to <code>html</code> when hero section enters viewport; controls <code>#gl</code> z-index, <code>#lo-bg</code> opacity, <code>#lo-mark</code> visibility</li>
+<li><code>gpu-pending</code>: Added immediately on page load; triggers GPU class styling</li>
+<li><code>project-intro</code>: Added when <code>location.pathname.startsWith("/work/")</code> — not applicable in the static clone (stays at <code>/</code>)</li>
+</ul>
+<h4 id="5-email-copy-interaction">5. Email Copy Interaction</h4>
+<ul>
+<li><code>click</code> event on <code>.copy-email</code> button</li>
+<li>Uses <code>navigator.clipboard.writeText()</code> to copy <code>hello@surya-aditya.com</code></li>
+<li>Updates <code>data-copy-status</code> and <code>data-gl-text</code> attributes on the label for visual feedback</li>
+<li>Auto-resets after 2 seconds</li>
+</ul>
+<h3 id="notable-implementation-details">Notable Implementation Details</h3>
+<ol>
+<li>
+<p><strong><code>data-gl-text</code> attributes</strong> throughout the HTML — appears to be a GSAP text animation plugin (SplitText or similar) that targets these attributes for character-by-character animation. The clone preserves these attributes but does not include the SplitText plugin; text animates as regular block elements.</p>
+</li>
+<li>
+<p><strong><code>#s</code> element</strong> (<code>position: absolute; width: 0; height: 0</code>) — likely for skip-link targeting or hidden interactive element, preserved in markup.</p>
+</li>
+<li>
+<p><strong><code>#ho-he-0-fo-lg</code> and <code>#ho-fo-lg</code> SVGs</strong> — decorative logo shapes (hexagon-like forms) used as visual accents. The clone includes the full SVG paths from the original.</p>
+</li>
+<li>
+<p><strong><code>#ho-wo-l</code> project grid</strong> uses <code>data-i</code> (0-14), <code>data-background</code> (<code>#000000</code>), and inner spans with <code>data-gl-text</code> for project name, year, and tags. The clone replicates the structure with static text content.</p>
+</li>
+<li>
+<p><strong><code>#ab</code> about dialog</strong> — modal dialog with <code>inert</code> attribute on parent, <code>tabindex="-1"</code>, <code>role="dialog"</code>. Not fully interactive in the static clone but markup preserved.</p>
+</li>
+<li>
+<p><strong><code>#ho-he-1-aw</code> accolades grid</strong> — 6 <code>.ct</code> (circle) elements arranged in a <code>grid-template-columns: repeat(6, 1fr)</code>, likely representing awards/recognitions. The clone includes this structure.</p>
+</li>
+<li>
+<p><strong><code>#lo-pr&gt;div</code></strong> animation — a single <code>div</code> inside the progress bar that scales from <code>scaleX: 0</code> to <code>scaleX: 1</code> to show loading progress. The easing is <code>.18s linear</code>.</p>
+</li>
+<li>
+<p><strong>WebGL canvas</strong> (<code>#gl</code>) — present in the markup but the GPU binaries (<code>/gpu/gl.e188a73b56eda4c6.bin</code>, <code>/gpu/gpu.c3040f928b5e4ffc.bin</code>) are not included in the static clone. The clone keeps the canvas element for completeness.</p>
+</li>
+<li>
+<p><strong>Responsive behavior</strong>: The layout shifts from a fluid gutter (<code>max(1.6rem, env(...))</code>) on mobile to a fixed <code>1.6rem</code> gutter at <code>min-width: 769px</code>. Column count adapts from auto-fit to a 12-column grid at wider widths.</p>
+</li>
+<li>
+<p><strong>Favicon preloads</strong> and <strong>font preloads</strong> in <code>&lt;head&gt;</code> ensure the Plakat Grotesk fonts load early. The clone includes these same preload links.</p>
+</li>
+</ol>
+      </section>
+
+      <section class="doc" id="readme">
+        <p class="doc-label">Clone README</p>
+<h2 id="surya-aditya-static-clone">Surya Aditya — Static Clone</h2>
+<h3 id="what-this-clone-is">What This Clone Is</h3>
+<p>A faithful, self-contained static clone of the <strong>Surya Aditya — Web Developer</strong> website (Awwwards Site of the Day, Dec 24, 2026). The clone replicates the layout, typography, color palette, animations, and interactions of the original site as a static page that works by opening <code>index.html</code> directly — no build step, no external APIs, no server required.</p>
+<h3 id="original-site">Original Site</h3>
+<ul>
+<li><strong>Original</strong>: https://surya-aditya.com/</li>
+<li><strong>Awwwards SOTD</strong>: https://www.awwwards.com/sites/surya-aditya-2</li>
+<li><strong>Designer/Developer</strong>: Surya Aditya (independent web developer, based in Bali, Indonesia)</li>
+<li><strong>Design Agency</strong>: Obys PRO</li>
+<li><strong>Year</strong>: 2026</li>
+</ul>
+<h3 id="directory-structure">Directory Structure</h3>
+<pre><code>/              → index.html
+/css/          → clone.css (all styles, organized)
+/js/           → clone.js (GSAP + ScrollTrigger initialization)
+/assets/fonts/ → Plakat Grotesk (regular + bold, woff2)
+/assets/images/→ ho.webp (hero portrait illustration)
+/favicon/      → (favicon files — not copied from original)
+</code></pre>
+<h3 id="faithfully-reproduced">Faithfully Reproduced</h3>
+<ul>
+<li><strong>HTML structure</strong>: All sections (hero, works grid, about, footer) with original element IDs and <code>data-gl-text</code> attributes</li>
+<li><strong>CSS custom properties</strong>: <code>--b</code> (#000), <code>--w</code> (#fff), <code>--a</code> (#75fe4f), <code>--g</code> (gutter), <code>--col</code> (column width), easing functions (<code>--o1</code>, <code>--o3</code>, <code>--o6</code>, <code>--io6</code>)</li>
+<li><strong>Typography</strong>: Plakat Grotesk font (regular &amp; bold, self-hosted woff2), responsive clamp() sizes, letter-spacing, line-height</li>
+<li><strong>Color palette</strong>: Exact <code>#000</code>, <code>#fff</code>, <code>#75fe4f</code> values from the original</li>
+<li><strong>Layout system</strong>: CSS grid with <code>var(--g)</code> gutter, <code>var(--col)</code> column formulas, responsive breakpoints at 768px/769px</li>
+<li><strong>Preloader animation</strong>: Progress bar growth, logo mark fade/scale out, SVG path reveal with <code>prefers-reduced-motion</code> support</li>
+<li><strong>ScrollTrigger animations</strong>: Hero section class toggles, section fade-ins on scroll</li>
+<li><strong>Project grid hover effects</strong>: Background color toggle on mouseenter/mouseleave</li>
+<li><strong>Nav link hover states</strong>: GSAP color tweens on hover</li>
+<li><strong>Email copy functionality</strong>: <code>navigator.clipboard.writeText()</code> with "Copied" visual feedback</li>
+<li><strong>Accolades grid</strong>: 6 <code>.ct</code> award marks in about section</li>
+<li><strong>SVG logos</strong>: Both hero (<code>#ho-he-0-fo-lg</code>) and footer (<code>#ho-fo-lg</code>) logo shapes</li>
+<li><strong>Skip link</strong> for keyboard accessibility</li>
+<li><strong>Meta tags</strong>: Open Graph and Twitter Card data</li>
+<li><strong>Favicon preload links</strong> and font preload hints</li>
+</ul>
+<h3 id="approximated-missing">Approximated / Missing</h3>
+<ul>
+<li><strong>GSAP SplitText plugin</strong>: The original uses <code>data-gl-text</code> attributes likely with SplitText for character-by-character animation. The clone preserves these attributes but animates text as regular block elements. Full SplitText recreation would require the commercial/community plugin.</li>
+<li><strong>WebGL/shader effects</strong>: The original references GPU binary files (<code>/gpu/gl.e188a73b56eda4c6.bin</code>, <code>/gpu/gpu.c3040f928b5e4ffc.bin</code>) for a WebGL canvas (<code>#gl</code>). The clone keeps the canvas element but does not include shader code — the page remains fully functional without it.</li>
+<li><strong>About modal dialog</strong> (<code>#ab</code>): The original has a modal about page with additional interaction. The clone preserves the markup but does not replicate the full modal behavior.</li>
+<li><strong>Dynamic project links</strong>: The original links to <code>/work/obys</code>, <code>/work/dwell</code>, etc. which load dynamic content. The clone has static project cards with the same names and years.</li>
+<li><strong>Favicon files</strong>: Original uses <code>/favicon/favicon-96x96.png</code>, <code>/favicon/favicon.svg</code>, <code>/favicon/favicon.ico</code>, <code>/favicon/apple-touch-icon.png</code>. These were not downloaded; placeholder favicons may render.</li>
+</ul>
+<h3 id="how-to-open">How to Open</h3>
+<ol>
+<li>
+<p>Ensure you are in the clone directory:
+   <code>bash
+   cd /path/to/2026-12-25-surya-aditya-2</code></p>
+</li>
+<li>
+<p>Open <code>index.html</code> in a modern browser:
+   <code>bash
+   open index.html</code>
+   Or double-click <code>index.html</code> in your file explorer.</p>
+</li>
+<li>
+<p>The page will load with:
+   - Preloader animation
+   - Hero section with name and description
+   - Projects grid with hover effects
+   - About section with accolades
+   - Footer with social links and email copy
+   - GSAP/ScrollTrigger-based scroll animations</p>
+</li>
+</ol>
+<h3 id="controls-interactions">Controls &amp; Interactions</h3>
+<ul>
+<li><strong>Scroll</strong> down the page → sections fade in via ScrollTrigger</li>
+<li><strong>Hover</strong> over project items → background toggles between black and aqua accent</li>
+<li><strong>Hover</strong> over navigation links → aqua color transition</li>
+<li><strong>Click</strong> the email address (<code>hello@surya-aditya.com</code>) → copies to clipboard with visual feedback</li>
+<li><strong>Reduce motion</strong>: Respects <code>prefers-reduced-motion</code> — preloader animations simplify, SVG paths render immediately</li>
+</ul>
+<h3 id="credits">Credits</h3>
+<ul>
+<li><strong>Original design</strong>: Surya Aditya by Obys Agency</li>
+<li><strong>Awwwards Site of the Day</strong>: Dec 24, 2026</li>
+<li><strong>Color palette extracted</strong> from the original source and Awwwards page</li>
+<li><strong>Font</strong>: Plakat Grotesk, self-hosted via woff2 files</li>
+</ul>
+      </section>
+
+      <div class="actions actions-bottom">
+        <a class="btn btn-primary" href="../2026-12-25-surya-aditya-2/">View the clone →</a>
+        <a class="btn" href="https://surya-aditya.com/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/surya-aditya-2" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer><div class="container"><p><a href="./">← Back to Journal</a> · <a href="../">All sites</a></p></div></footer>
+</body>
+</html>

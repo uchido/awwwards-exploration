@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-25",
+    "slug": "2026-12-25-surya-aditya-2",
+    "title": "Surya Aditya Clone — WebGL + GSAP Breakdown",
+    "site_name": "Surya Aditya",
+    "site_url": "https://surya-aditya.com/",
+    "awwwards_url": "https://www.awwwards.com/sites/surya-aditya-2",
+    "excerpt": "A faithful, self-contained static clone of the Surya Aditya — Web Developer website (Awwwards Site of the Day, Dec 24, 2026).",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "7 min",
+    "tags": [
+      "webgl",
+      "gsap",
+      "clip-path",
+      "preloader",
+      "split-text"
+    ],
+    "stack": [
+      "WebGL",
+      "GSAP",
+      "ScrollTrigger",
+      "Canvas"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-25-surya-aditya-2/screenshots/clone.png",
+    "content_path": "2026-12-25-surya-aditya-2.html"
+  },
+  {
     "date": "2026-12-24",
     "slug": "2026-12-24-the-aviator",
     "title": "The Aviator Clone — WebGL + GSAP Breakdown",

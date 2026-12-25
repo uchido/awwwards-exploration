@@ -5,8 +5,284 @@
     <link>https://uchido.github.io/awwwards-exploration/journal/</link>
     <description>Full technical analyses and clone READMEs from a daily Awwwards Site of the Day cloning practice — stack, layout, typography, colour palettes and GSAP animation breakdowns.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 03:05:08 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 03:00:51 GMT</lastBuildDate>
     <atom:link href="https://uchido.github.io/awwwards-exploration/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Surya Aditya Clone — WebGL + GSAP Breakdown</title>
+      <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-25-surya-aditya-2.html</link>
+      <guid>https://uchido.github.io/awwwards-exploration/journal/2026-12-25-surya-aditya-2.html</guid>
+      <description>A faithful, self-contained static clone of the Surya Aditya — Web Developer website (Awwwards Site of the Day, Dec 24, 2026).</description>
+      <content:encoded>
+      &lt;div class="actions"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-25-surya-aditya-2/"&gt;Open the live clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://surya-aditya.com/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/surya-aditya-2" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;dl class="meta-card"&gt;
+        &lt;div&gt;&lt;dt&gt;Original site&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://surya-aditya.com/" target="_blank" rel="noopener"&gt;surya-aditya.com/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Awwwards&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.awwwards.com/sites/surya-aditya-2" target="_blank" rel="noopener"&gt;awwwards.com/sites/surya-aditya-2&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Clone&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-25-surya-aditya-2/"&gt;2026-12-25-surya-aditya-2/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Published&lt;/dt&gt;&lt;dd&gt;2026-12-25&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Stack&lt;/dt&gt;&lt;dd&gt;&lt;span class="tag"&gt;WebGL&lt;/span&gt; &lt;span class="tag"&gt;GSAP&lt;/span&gt; &lt;span class="tag"&gt;ScrollTrigger&lt;/span&gt; &lt;span class="tag"&gt;Canvas&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-25-surya-aditya-2/analysis.md"&gt;analysis.md&lt;/a&gt; · &lt;a href="../2026-12-25-surya-aditya-2/README.md"&gt;README.md&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;nav class="toc"&gt;&lt;p class="toc-title"&gt;On this page&lt;/p&gt;&lt;ul class="toc-list"&gt;&lt;li&gt;&lt;a href="#stack"&gt;Stack&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#layout-system"&gt;Layout System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography"&gt;Typography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-palette"&gt;Color Palette&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animation-techniques-gsap-scrolltrigger"&gt;Animation Techniques (GSAP + ScrollTrigger)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#1-preloader-lo"&gt;1. Preloader (#lo)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#2-scroll-based-sections-scrolltrigger"&gt;2. Scroll-Based Sections (ScrollTrigger)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#3-hover-interactions"&gt;3. Hover Interactions&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#4-state-classes"&gt;4. State Classes&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#5-email-copy-interaction"&gt;5. Email Copy Interaction&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+
+      &lt;section class="doc" id="technical-analysis"&gt;
+        &lt;p class="doc-label"&gt;Technical analysis&lt;/p&gt;
+&lt;h2 id="technical-analysis-surya-aditya-personal-website"&gt;Technical Analysis: Surya Aditya Personal Website&lt;/h2&gt;
+&lt;h3 id="stack"&gt;Stack&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML5&lt;/strong&gt; with inline &lt;code&gt;&amp;lt;style&amp;gt;&lt;/code&gt; tag and &lt;code&gt;&amp;lt;script&amp;gt;&lt;/code&gt; modules&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS&lt;/strong&gt; with custom properties (CSS variables) for theming and spacing&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vanilla JavaScript&lt;/strong&gt; with GSAP 3 (GreenSock Animation Platform) and ScrollTrigger from CDN&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WebGL&lt;/strong&gt; via &lt;code&gt;&amp;lt;canvas id="gl"&lt;/code&gt; for potential shader effects (GPU binaries referenced but not included in static clone)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SVG&lt;/strong&gt; for logos and decorative elements&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Google-font-style self-hosted&lt;/strong&gt; Plakat Grotesk (regular + bold, woff2 format)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;No build step&lt;/strong&gt; — the site works by opening &lt;code&gt;index.html&lt;/code&gt; directly&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="layout-system"&gt;Layout System&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CSS-based grid/layout&lt;/strong&gt; using custom properties:&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--g&lt;/code&gt;: gutter size, responsive via &lt;code&gt;max(1.6rem, env(safe-area-inset-left), env(safe-area-inset-right))&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--col&lt;/code&gt;: column width calculation based on viewport and gutter&lt;/li&gt;
+&lt;li&gt;At &lt;code&gt;min-width: 769px&lt;/code&gt;: &lt;code&gt;--g&lt;/code&gt; fixed to &lt;code&gt;1.6rem&lt;/code&gt;, &lt;code&gt;--col&lt;/code&gt; uses 12-column formula&lt;/li&gt;
+&lt;li&gt;At &lt;code&gt;max-width: 768px&lt;/code&gt;: font size reduces to &lt;code&gt;1.2rem&lt;/code&gt; with &lt;code&gt;line-height: 1.2&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fixed/fixed-position elements&lt;/strong&gt; for preloader, background, and avatar logo&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;position: fixed&lt;/code&gt;&lt;/strong&gt; with &lt;code&gt;inset: 0&lt;/code&gt; for &lt;code&gt;#lo&lt;/code&gt;, &lt;code&gt;#lo-bg&lt;/code&gt;, &lt;code&gt;#ho-wo-bg&lt;/code&gt;, &lt;code&gt;#ho-wo-route-bg&lt;/code&gt;, &lt;code&gt;#ho-wo-im&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;display: grid&lt;/code&gt;&lt;/strong&gt; for project grid (&lt;code&gt;#ho-wo-l&lt;/code&gt;) and accolades (&lt;code&gt;#ho-he-1-aw&lt;/code&gt;): &lt;code&gt;grid-template-columns: repeat(auto-fit, minmax(0, 1fr))&lt;/code&gt; with gutter via &lt;code&gt;var(--g)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;grid-template-columns: repeat(6, 1fr)&lt;/code&gt;&lt;/strong&gt; for the about section's award marks&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;overflow: hidden&lt;/code&gt;&lt;/strong&gt; on &lt;code&gt;html&lt;/code&gt;; &lt;code&gt;overflow-y: auto&lt;/code&gt; on &lt;code&gt;body&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;overscroll-behavior: none&lt;/code&gt;&lt;/strong&gt; to prevent bounce scrolling&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;clip-path: inset(50%)&lt;/code&gt;&lt;/strong&gt; sr-only technique for visually hidden but accessible content&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="typography"&gt;Typography&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Font family: "Plakat Grotesk"&lt;/strong&gt; (self-hosted, woff2)&lt;/li&gt;
+&lt;li&gt;Regular (400) and Bold (700)&lt;/li&gt;
+&lt;li&gt;Defined via &lt;code&gt;@font-face&lt;/code&gt; with &lt;code&gt;font-display: swap&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Fallback: &lt;code&gt;monospace&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;font-family: p, monospace&lt;/code&gt; where &lt;code&gt;p&lt;/code&gt; is the &lt;code&gt;@font-face&lt;/code&gt; name&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive font size&lt;/strong&gt;: &lt;code&gt;clamp(10px, 2.54453vw, 12px)&lt;/code&gt; for &lt;code&gt;html&lt;/code&gt;, &lt;code&gt;clamp(2.5rem, 10vw, 8rem)&lt;/code&gt; for hero &lt;code&gt;h1&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Line heights&lt;/strong&gt;: &lt;code&gt;1.04&lt;/code&gt; globally, &lt;code&gt;1.2&lt;/code&gt; for mobile, &lt;code&gt;1.6&lt;/code&gt; for about section paragraphs&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Letter spacing&lt;/strong&gt;: &lt;code&gt;.02em&lt;/code&gt; on body, &lt;code&gt;.2em&lt;/code&gt; on uppercase nav items, &lt;code&gt;.3em&lt;/code&gt; on headings&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Text transform&lt;/strong&gt;: &lt;code&gt;uppercase&lt;/code&gt; on nav labels and year spans&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;font-weight: 700&lt;/code&gt;&lt;/strong&gt; for the hero name, &lt;code&gt;font-weight: 400&lt;/code&gt; for body text&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;text-transform: uppercase&lt;/code&gt;&lt;/strong&gt; on &lt;code&gt;.la&lt;/code&gt; spans (labels), though &lt;code&gt;.la&lt;/code&gt; is set to &lt;code&gt;display: none&lt;/code&gt; in the CSS — likely used for icon fonts or SSR&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="color-palette"&gt;Color Palette&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Variable&lt;/th&gt;
+&lt;th&gt;Value&lt;/th&gt;
+&lt;th&gt;Usage&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--b&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#000&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Black — backgrounds, footers, project backgrounds&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--w&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#fff&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;White — foreground text, contrast against &lt;code&gt;--b&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--a&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#75fe4f&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Aqua/chartreuse accent — focus states, hover, active links, highlights&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--g&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;max(1.6rem, ...)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Gutter/spacing unit, also used in &lt;code&gt;clamp()&lt;/code&gt; calculations&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--col&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Fluid column formula&lt;/td&gt;
+&lt;td&gt;Controls max width of grid columns&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;High contrast&lt;/strong&gt;: &lt;code&gt;--b&lt;/code&gt; on &lt;code&gt;--w&lt;/code&gt; or inverted ensures readable text&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Accent &lt;code&gt;--a&lt;/code&gt;&lt;/strong&gt; (&lt;code&gt;#75fe4f&lt;/code&gt;) used sparingly for: focus outlines, active links, hover states, accent bars, SVG fills&lt;/li&gt;
+&lt;li&gt;**&lt;code&gt;#ffffff26**&lt;/code&gt; (26% white overlay) used in preloader progress bar background&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;currentColor&lt;/code&gt;&lt;/strong&gt; in SVG paths to inherit from the current text color, enabling white/accent toggling based on context&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="animation-techniques-gsap-scrolltrigger"&gt;Animation Techniques (GSAP + ScrollTrigger)&lt;/h3&gt;
+&lt;p&gt;The site relies heavily on GSAP for all animations. Key implementations:&lt;/p&gt;
+&lt;h4 id="1-preloader-lo"&gt;1. Preloader (&lt;code&gt;#lo&lt;/code&gt;)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Progress bar animation&lt;/strong&gt;: &lt;code&gt;gsap.fromTo(loPr.firstElementChild, { scaleX: 0 }, { scaleX: 1, duration: 1.5, ease: "power2.in" })&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Logo mark fade/scale out&lt;/strong&gt;: &lt;code&gt;gsap.fromTo(loMark, { scale: 1, opacity: 1 }, { scale: 0.8, opacity: 0, duration: 1, ease: "power2.in", delay: 0.5 })&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SVG path reveal&lt;/strong&gt;: Staggered animation of &lt;code&gt;#lo-mark-svg&lt;/code&gt; path/rect elements&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reduced motion media query&lt;/strong&gt;: &lt;code&gt;@media (prefers-reduced-motion: reduce)&lt;/code&gt; disables transitions on &lt;code&gt;#lo-pr&amp;gt;div&lt;/code&gt; and makes SVG paths visible immediately&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="2-scroll-based-sections-scrolltrigger"&gt;2. Scroll-Based Sections (ScrollTrigger)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Hero section&lt;/strong&gt;: &lt;code&gt;ScrollTrigger.create({ trigger: hoHe, start: "top top", end: "bottom bottom" })&lt;/code&gt; adds/removes &lt;code&gt;list-intro&lt;/code&gt; and &lt;code&gt;gpu-pending&lt;/code&gt; classes on &lt;code&gt;html&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Section fades&lt;/strong&gt;: Each &lt;code&gt;section&lt;/code&gt; triggers fade-in from &lt;code&gt;opacity: 0, y: 20&lt;/code&gt; to &lt;code&gt;opacity: 1, y: 0&lt;/code&gt; as they enter the viewport&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Progressive reveal&lt;/strong&gt; as user scrolls down the page&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="3-hover-interactions"&gt;3. Hover Interactions&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Project items&lt;/strong&gt; (&lt;code&gt;#ho-wo-l a.ho-wo-r&lt;/code&gt;): &lt;code&gt;mouseenter&lt;/code&gt;/&lt;code&gt;mouseleave&lt;/code&gt; toggles background from &lt;code&gt;--a&lt;/code&gt; (&lt;code&gt;#75fe4f&lt;/code&gt;) to &lt;code&gt;--b&lt;/code&gt; (&lt;code&gt;#000&lt;/code&gt;), with a semi-transparent overlay &lt;code&gt;::after&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Nav links&lt;/strong&gt; (&lt;code&gt;.ho-fo-nav a&lt;/code&gt;, &lt;code&gt;.ho-he-0-me-nav a&lt;/code&gt;): &lt;code&gt;mouseenter&lt;/code&gt;/&lt;code&gt;mouseleave&lt;/code&gt; GSAP color tweens (&lt;code&gt;color: var(--a)&lt;/code&gt; / &lt;code&gt;color: var(--w)&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Email copy button&lt;/strong&gt; (&lt;code&gt;#ho-fo-copy&lt;/code&gt;): On click, copies &lt;code&gt;hello@surya-aditya.com&lt;/code&gt; to clipboard via &lt;code&gt;navigator.clipboard.writeText()&lt;/code&gt;, then shows "Copied" label with a 2-second auto-reset&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="4-state-classes"&gt;4. State Classes&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;list-intro&lt;/code&gt;: Added to &lt;code&gt;html&lt;/code&gt; when hero section enters viewport; controls &lt;code&gt;#gl&lt;/code&gt; z-index, &lt;code&gt;#lo-bg&lt;/code&gt; opacity, &lt;code&gt;#lo-mark&lt;/code&gt; visibility&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;gpu-pending&lt;/code&gt;: Added immediately on page load; triggers GPU class styling&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;project-intro&lt;/code&gt;: Added when &lt;code&gt;location.pathname.startsWith("/work/")&lt;/code&gt; — not applicable in the static clone (stays at &lt;code&gt;/&lt;/code&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="5-email-copy-interaction"&gt;5. Email Copy Interaction&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;click&lt;/code&gt; event on &lt;code&gt;.copy-email&lt;/code&gt; button&lt;/li&gt;
+&lt;li&gt;Uses &lt;code&gt;navigator.clipboard.writeText()&lt;/code&gt; to copy &lt;code&gt;hello@surya-aditya.com&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Updates &lt;code&gt;data-copy-status&lt;/code&gt; and &lt;code&gt;data-gl-text&lt;/code&gt; attributes on the label for visual feedback&lt;/li&gt;
+&lt;li&gt;Auto-resets after 2 seconds&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="notable-implementation-details"&gt;Notable Implementation Details&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;data-gl-text&lt;/code&gt; attributes&lt;/strong&gt; throughout the HTML — appears to be a GSAP text animation plugin (SplitText or similar) that targets these attributes for character-by-character animation. The clone preserves these attributes but does not include the SplitText plugin; text animates as regular block elements.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;#s&lt;/code&gt; element&lt;/strong&gt; (&lt;code&gt;position: absolute; width: 0; height: 0&lt;/code&gt;) — likely for skip-link targeting or hidden interactive element, preserved in markup.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;#ho-he-0-fo-lg&lt;/code&gt; and &lt;code&gt;#ho-fo-lg&lt;/code&gt; SVGs&lt;/strong&gt; — decorative logo shapes (hexagon-like forms) used as visual accents. The clone includes the full SVG paths from the original.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;#ho-wo-l&lt;/code&gt; project grid&lt;/strong&gt; uses &lt;code&gt;data-i&lt;/code&gt; (0-14), &lt;code&gt;data-background&lt;/code&gt; (&lt;code&gt;#000000&lt;/code&gt;), and inner spans with &lt;code&gt;data-gl-text&lt;/code&gt; for project name, year, and tags. The clone replicates the structure with static text content.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;#ab&lt;/code&gt; about dialog&lt;/strong&gt; — modal dialog with &lt;code&gt;inert&lt;/code&gt; attribute on parent, &lt;code&gt;tabindex="-1"&lt;/code&gt;, &lt;code&gt;role="dialog"&lt;/code&gt;. Not fully interactive in the static clone but markup preserved.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;#ho-he-1-aw&lt;/code&gt; accolades grid&lt;/strong&gt; — 6 &lt;code&gt;.ct&lt;/code&gt; (circle) elements arranged in a &lt;code&gt;grid-template-columns: repeat(6, 1fr)&lt;/code&gt;, likely representing awards/recognitions. The clone includes this structure.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;#lo-pr&amp;gt;div&lt;/code&gt;&lt;/strong&gt; animation — a single &lt;code&gt;div&lt;/code&gt; inside the progress bar that scales from &lt;code&gt;scaleX: 0&lt;/code&gt; to &lt;code&gt;scaleX: 1&lt;/code&gt; to show loading progress. The easing is &lt;code&gt;.18s linear&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;WebGL canvas&lt;/strong&gt; (&lt;code&gt;#gl&lt;/code&gt;) — present in the markup but the GPU binaries (&lt;code&gt;/gpu/gl.e188a73b56eda4c6.bin&lt;/code&gt;, &lt;code&gt;/gpu/gpu.c3040f928b5e4ffc.bin&lt;/code&gt;) are not included in the static clone. The clone keeps the canvas element for completeness.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Responsive behavior&lt;/strong&gt;: The layout shifts from a fluid gutter (&lt;code&gt;max(1.6rem, env(...))&lt;/code&gt;) on mobile to a fixed &lt;code&gt;1.6rem&lt;/code&gt; gutter at &lt;code&gt;min-width: 769px&lt;/code&gt;. Column count adapts from auto-fit to a 12-column grid at wider widths.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Favicon preloads&lt;/strong&gt; and &lt;strong&gt;font preloads&lt;/strong&gt; in &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt; ensure the Plakat Grotesk fonts load early. The clone includes these same preload links.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+      &lt;/section&gt;
+
+      &lt;section class="doc" id="readme"&gt;
+        &lt;p class="doc-label"&gt;Clone README&lt;/p&gt;
+&lt;h2 id="surya-aditya-static-clone"&gt;Surya Aditya — Static Clone&lt;/h2&gt;
+&lt;h3 id="what-this-clone-is"&gt;What This Clone Is&lt;/h3&gt;
+&lt;p&gt;A faithful, self-contained static clone of the &lt;strong&gt;Surya Aditya — Web Developer&lt;/strong&gt; website (Awwwards Site of the Day, Dec 24, 2026). The clone replicates the layout, typography, color palette, animations, and interactions of the original site as a static page that works by opening &lt;code&gt;index.html&lt;/code&gt; directly — no build step, no external APIs, no server required.&lt;/p&gt;
+&lt;h3 id="original-site"&gt;Original Site&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Original&lt;/strong&gt;: https://surya-aditya.com/&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards SOTD&lt;/strong&gt;: https://www.awwwards.com/sites/surya-aditya-2&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Designer/Developer&lt;/strong&gt;: Surya Aditya (independent web developer, based in Bali, Indonesia)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Design Agency&lt;/strong&gt;: Obys PRO&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Year&lt;/strong&gt;: 2026&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="directory-structure"&gt;Directory Structure&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;/              → index.html
+/css/          → clone.css (all styles, organized)
+/js/           → clone.js (GSAP + ScrollTrigger initialization)
+/assets/fonts/ → Plakat Grotesk (regular + bold, woff2)
+/assets/images/→ ho.webp (hero portrait illustration)
+/favicon/      → (favicon files — not copied from original)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id="faithfully-reproduced"&gt;Faithfully Reproduced&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML structure&lt;/strong&gt;: All sections (hero, works grid, about, footer) with original element IDs and &lt;code&gt;data-gl-text&lt;/code&gt; attributes&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS custom properties&lt;/strong&gt;: &lt;code&gt;--b&lt;/code&gt; (#000), &lt;code&gt;--w&lt;/code&gt; (#fff), &lt;code&gt;--a&lt;/code&gt; (#75fe4f), &lt;code&gt;--g&lt;/code&gt; (gutter), &lt;code&gt;--col&lt;/code&gt; (column width), easing functions (&lt;code&gt;--o1&lt;/code&gt;, &lt;code&gt;--o3&lt;/code&gt;, &lt;code&gt;--o6&lt;/code&gt;, &lt;code&gt;--io6&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Typography&lt;/strong&gt;: Plakat Grotesk font (regular &amp;amp; bold, self-hosted woff2), responsive clamp() sizes, letter-spacing, line-height&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Color palette&lt;/strong&gt;: Exact &lt;code&gt;#000&lt;/code&gt;, &lt;code&gt;#fff&lt;/code&gt;, &lt;code&gt;#75fe4f&lt;/code&gt; values from the original&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Layout system&lt;/strong&gt;: CSS grid with &lt;code&gt;var(--g)&lt;/code&gt; gutter, &lt;code&gt;var(--col)&lt;/code&gt; column formulas, responsive breakpoints at 768px/769px&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preloader animation&lt;/strong&gt;: Progress bar growth, logo mark fade/scale out, SVG path reveal with &lt;code&gt;prefers-reduced-motion&lt;/code&gt; support&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ScrollTrigger animations&lt;/strong&gt;: Hero section class toggles, section fade-ins on scroll&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Project grid hover effects&lt;/strong&gt;: Background color toggle on mouseenter/mouseleave&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Nav link hover states&lt;/strong&gt;: GSAP color tweens on hover&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Email copy functionality&lt;/strong&gt;: &lt;code&gt;navigator.clipboard.writeText()&lt;/code&gt; with "Copied" visual feedback&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Accolades grid&lt;/strong&gt;: 6 &lt;code&gt;.ct&lt;/code&gt; award marks in about section&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SVG logos&lt;/strong&gt;: Both hero (&lt;code&gt;#ho-he-0-fo-lg&lt;/code&gt;) and footer (&lt;code&gt;#ho-fo-lg&lt;/code&gt;) logo shapes&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Skip link&lt;/strong&gt; for keyboard accessibility&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Meta tags&lt;/strong&gt;: Open Graph and Twitter Card data&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Favicon preload links&lt;/strong&gt; and font preload hints&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="approximated-missing"&gt;Approximated / Missing&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GSAP SplitText plugin&lt;/strong&gt;: The original uses &lt;code&gt;data-gl-text&lt;/code&gt; attributes likely with SplitText for character-by-character animation. The clone preserves these attributes but animates text as regular block elements. Full SplitText recreation would require the commercial/community plugin.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WebGL/shader effects&lt;/strong&gt;: The original references GPU binary files (&lt;code&gt;/gpu/gl.e188a73b56eda4c6.bin&lt;/code&gt;, &lt;code&gt;/gpu/gpu.c3040f928b5e4ffc.bin&lt;/code&gt;) for a WebGL canvas (&lt;code&gt;#gl&lt;/code&gt;). The clone keeps the canvas element but does not include shader code — the page remains fully functional without it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;About modal dialog&lt;/strong&gt; (&lt;code&gt;#ab&lt;/code&gt;): The original has a modal about page with additional interaction. The clone preserves the markup but does not replicate the full modal behavior.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dynamic project links&lt;/strong&gt;: The original links to &lt;code&gt;/work/obys&lt;/code&gt;, &lt;code&gt;/work/dwell&lt;/code&gt;, etc. which load dynamic content. The clone has static project cards with the same names and years.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Favicon files&lt;/strong&gt;: Original uses &lt;code&gt;/favicon/favicon-96x96.png&lt;/code&gt;, &lt;code&gt;/favicon/favicon.svg&lt;/code&gt;, &lt;code&gt;/favicon/favicon.ico&lt;/code&gt;, &lt;code&gt;/favicon/apple-touch-icon.png&lt;/code&gt;. These were not downloaded; placeholder favicons may render.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="how-to-open"&gt;How to Open&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;Ensure you are in the clone directory:
+   &lt;code&gt;bash
+   cd /path/to/2026-12-25-surya-aditya-2&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Open &lt;code&gt;index.html&lt;/code&gt; in a modern browser:
+   &lt;code&gt;bash
+   open index.html&lt;/code&gt;
+   Or double-click &lt;code&gt;index.html&lt;/code&gt; in your file explorer.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;The page will load with:
+   - Preloader animation
+   - Hero section with name and description
+   - Projects grid with hover effects
+   - About section with accolades
+   - Footer with social links and email copy
+   - GSAP/ScrollTrigger-based scroll animations&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="controls-interactions"&gt;Controls &amp;amp; Interactions&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Scroll&lt;/strong&gt; down the page → sections fade in via ScrollTrigger&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hover&lt;/strong&gt; over project items → background toggles between black and aqua accent&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hover&lt;/strong&gt; over navigation links → aqua color transition&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Click&lt;/strong&gt; the email address (&lt;code&gt;hello@surya-aditya.com&lt;/code&gt;) → copies to clipboard with visual feedback&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reduce motion&lt;/strong&gt;: Respects &lt;code&gt;prefers-reduced-motion&lt;/code&gt; — preloader animations simplify, SVG paths render immediately&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="credits"&gt;Credits&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Original design&lt;/strong&gt;: Surya Aditya by Obys Agency&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards Site of the Day&lt;/strong&gt;: Dec 24, 2026&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Color palette extracted&lt;/strong&gt; from the original source and Awwwards page&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font&lt;/strong&gt;: Plakat Grotesk, self-hosted via woff2 files&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;div class="actions actions-bottom"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-25-surya-aditya-2/"&gt;View the clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://surya-aditya.com/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/surya-aditya-2" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+    </content:encoded>
+      <category>webgl</category>
+      <category>gsap</category>
+      <category>clip-path</category>
+      <category>preloader</category>
+      <category>split-text</category>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>The Aviator Clone — WebGL + GSAP Breakdown</title>
       <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-24-the-aviator.html</link>
