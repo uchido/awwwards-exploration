@@ -5,8 +5,179 @@
     <link>https://uchido.github.io/awwwards-exploration/journal/</link>
     <description>Full technical analyses and clone READMEs from a daily Awwwards Site of the Day cloning practice — stack, layout, typography, colour palettes and GSAP animation breakdowns.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 03:00:51 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 02:59:03 GMT</lastBuildDate>
     <atom:link href="https://uchido.github.io/awwwards-exploration/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Oui Will Clone — GSAP + ScrollTrigger Breakdown</title>
+      <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-26-oui-will-2.html</link>
+      <guid>https://uchido.github.io/awwwards-exploration/journal/2026-12-26-oui-will-2.html</guid>
+      <description>A faithful, self-contained static clone of the Oui Will &quot;Site of the Day&quot; page originally shown on Awwwards.</description>
+      <content:encoded>
+      &lt;div class="actions"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-26-oui-will-2/"&gt;Open the live clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://www.ouiwill.com/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/oui-will-2" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;dl class="meta-card"&gt;
+        &lt;div&gt;&lt;dt&gt;Original site&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.ouiwill.com/" target="_blank" rel="noopener"&gt;www.ouiwill.com/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Awwwards&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.awwwards.com/sites/oui-will-2" target="_blank" rel="noopener"&gt;awwwards.com/sites/oui-will-2&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Clone&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-26-oui-will-2/"&gt;2026-12-26-oui-will-2/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Published&lt;/dt&gt;&lt;dd&gt;2026-12-26&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Stack&lt;/dt&gt;&lt;dd&gt;&lt;span class="tag"&gt;GSAP&lt;/span&gt; &lt;span class="tag"&gt;ScrollTrigger&lt;/span&gt; &lt;span class="tag"&gt;Smooth scroll&lt;/span&gt; &lt;span class="tag"&gt;Canvas&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-26-oui-will-2/analysis.md"&gt;analysis.md&lt;/a&gt; · &lt;a href="../2026-12-26-oui-will-2/README.md"&gt;README.md&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;nav class="toc"&gt;&lt;p class="toc-title"&gt;On this page&lt;/p&gt;&lt;ul class="toc-list"&gt;&lt;li&gt;&lt;a href="#stack"&gt;Stack&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#layout-system"&gt;Layout System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography"&gt;Typography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-palette"&gt;Color Palette&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animation-techniques-gsap"&gt;Animation Techniques (GSAP)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+
+      &lt;section class="doc" id="technical-analysis"&gt;
+        &lt;p class="doc-label"&gt;Technical analysis&lt;/p&gt;
+&lt;h2 id="analysis-oui-will-website-clone"&gt;Analysis: Oui Will Website Clone&lt;/h2&gt;
+&lt;h3 id="url"&gt;URL&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Original: https://www.ouiwill.com/&lt;/li&gt;
+&lt;li&gt;Awwwards: https://www.awwwards.com/sites/oui-will-2&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="stack"&gt;Stack&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML5&lt;/strong&gt; with semantic structure (nav, main, section, footer)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS3&lt;/strong&gt; with custom properties (colors, spacing, typography)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vanilla JS&lt;/strong&gt; with GSAP 3 + ScrollTrigger for animations&lt;/li&gt;
+&lt;li&gt;No build step, no frameworks — fully static&lt;/li&gt;
+&lt;li&gt;Fonts loaded via preload + &lt;code&gt;@font-face&lt;/code&gt; with WOFF2 format&lt;/li&gt;
+&lt;li&gt;Images in AVIF/WebP format with fallback &lt;code&gt;&amp;lt;source&amp;gt;&lt;/code&gt; elements&lt;/li&gt;
+&lt;li&gt;SVG for logo animation and cookie icons&lt;/li&gt;
+&lt;li&gt;Data attributes for GSAP-targeted text splitting and scroll animations&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="layout-system"&gt;Layout System&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CSS Grid&lt;/strong&gt; for main content grids (project cards, testimonials, footer links)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS Flexbox&lt;/strong&gt; for navigation, about section, and component layout&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Position: fixed&lt;/strong&gt; for cookie banner, navigation, and loader&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Aspect-ratio&lt;/strong&gt; utility for responsive images and video containers&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS Custom Properties&lt;/strong&gt; (variables) for color theming: &lt;code&gt;--bg: #121212&lt;/code&gt;, &lt;code&gt;--accent: #00d4aa&lt;/code&gt;, etc.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mobile-first&lt;/strong&gt; responsive design with media queries at 768px and 1194px breakpoints&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Grid template columns&lt;/strong&gt; auto-fit/minmax for responsive project grid: &lt;code&gt;repeat(auto-fit, minmax(280px, 1fr))&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Image preloading&lt;/strong&gt; with &lt;code&gt;srcset&lt;/code&gt; and &lt;code&gt;media&lt;/code&gt; media queries for art-directed assets (different sizes per breakpoint: lg/sm/xs)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="typography"&gt;Typography&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Primary font:&lt;/strong&gt; "Neue Montreal" (WOFF2) — used for all headings and UI text&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Secondary font:&lt;/strong&gt; "Riccione Serial" (WOFF2) — used for accent/text elements&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mono font:&lt;/strong&gt; "PPNeueMontrealMono" (WOFF2) — for code/logotype elements&lt;/li&gt;
+&lt;li&gt;Font sizes use &lt;code&gt;clamp()&lt;/code&gt; for responsive scaling (e.g., &lt;code&gt;clamp(4rem, 15vw, 12rem)&lt;/code&gt; for h-xxl)&lt;/li&gt;
+&lt;li&gt;Text splitting via &lt;code&gt;data-split&lt;/code&gt; attribute: &lt;code&gt;words:{wrap:clip}&lt;/code&gt; — GSAP animates individual spans&lt;/li&gt;
+&lt;li&gt;Color: &lt;code&gt;WT&lt;/code&gt; class uses &lt;code&gt;-webkit-text-stroke: 1px var(--accent)&lt;/code&gt; with &lt;code&gt;color: transparent&lt;/code&gt; for outlined text&lt;/li&gt;
+&lt;li&gt;Heading hierarchy: h-xxl (hero), h-xxs (section subheads), h-l (large testimonial p), h-s (small titles)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="color-palette"&gt;Color Palette&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;--bg: #121212&lt;/code&gt; — primary background (very dark charcoal)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--text: #f5f5f5&lt;/code&gt; — primary text (light gray)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--text-muted: #888888&lt;/code&gt; — secondary text (medium gray)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--accent: #00d4aa&lt;/code&gt; — accent color (cyan-teal)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--accent-hover: #00f5bb&lt;/code&gt; — accent hover (lighter cyan-teal)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--card: #252525&lt;/code&gt; — card/panel backgrounds&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--border: #333333&lt;/code&gt; — border dividers&lt;/li&gt;
+&lt;li&gt;Used consistently across: hero background, navigation, cards, footers, buttons&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="animation-techniques-gsap"&gt;Animation Techniques (GSAP)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GSAP 3&lt;/strong&gt; loaded from CDN: &lt;code&gt;https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ScrollTrigger&lt;/strong&gt; loaded from CDN: &lt;code&gt;https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js&lt;/code&gt; — registered via &lt;code&gt;gsap.registerPlugin(ScrollTrigger)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Loader animation:&lt;/strong&gt; &lt;code&gt;.waiter&lt;/code&gt; fades out, &lt;code&gt;#intro&lt;/code&gt; expands to full width — uses &lt;code&gt;gsap.timeline()&lt;/code&gt; with &lt;code&gt;power3.out&lt;/code&gt; easing&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Text split animation:&lt;/strong&gt; Headline "Shaping the next generation of brands that matter" splits into individual spans animated with &lt;code&gt;stagger: 0.1&lt;/code&gt; and &lt;code&gt;y: 30&lt;/code&gt; opacity reveal&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mobile menu:&lt;/strong&gt; Hamburger icon transforms with &lt;code&gt;rotate(45deg)&lt;/code&gt; / &lt;code&gt;rotate(-45deg)&lt;/code&gt; and opacity animation on span children&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cookie consent banner:&lt;/strong&gt; Fade/slide up from bottom on page load&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Project grid items:&lt;/strong&gt; Staggered reveal from &lt;code&gt;y: 50&lt;/code&gt; with scale transition on scroll intersection (Intersection Observer + GSAP)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Testimonial cards:&lt;/strong&gt; Staggered x-offset reveal (alternating left/right) on scroll&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Video reel:&lt;/strong&gt; Fixed-position video player with play button, pause/sound toggles, and seek bar&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hover videos:&lt;/strong&gt; Each project item (&lt;code&gt;aPrj&lt;/code&gt;) has a muted &lt;code&gt;&amp;lt;video&amp;gt;&lt;/code&gt; element with &lt;code&gt;loading="none"&lt;/code&gt; that plays on mouse enter, pauses on mouse leave — CSS &lt;code&gt;opacity: 0&lt;/code&gt; → &lt;code&gt;1&lt;/code&gt; transition on hover &lt;code&gt;.resplg&lt;/code&gt; div&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Smooth scroll&lt;/strong&gt; for anchor links using &lt;code&gt;gsap.to(window, { scrollTo: { y: target, autoKill: true } })&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mouse parallax&lt;/strong&gt; on hero background: &lt;code&gt;mousemove&lt;/code&gt; event moves background gradient/element based on cursor position (&lt;code&gt;clientX/clientY&lt;/code&gt; relative to window center)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Intersection Observer&lt;/strong&gt; used for fade-in-up animations on section entries, with &lt;code&gt;data-delay&lt;/code&gt; staggering&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Timeline coordination:&lt;/strong&gt; Cookie banner, loader, and headline animations sequenced with specific delays (1s, 1.5s, 1.8s, etc.)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="notable-implementation-details"&gt;Notable Implementation Details&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Cookie consent management&lt;/strong&gt; embedded as JSON data in &lt;code&gt;&amp;lt;script id="sty-read"&amp;gt;&lt;/code&gt; — includes Google Analytics tracking, GPC signal handling, and preference persistence&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Logo animation:&lt;/strong&gt; SVG path-drawing of "ouiwill" word using mask-driven stroke animation with &lt;code&gt;pathLength=1&lt;/code&gt; and &lt;code&gt;stroke-dashoffset&lt;/code&gt; from 1→0 — controlled via JS/GSAP&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preload scanner:&lt;/strong&gt; &lt;code&gt;&amp;lt;link rel="preload"&amp;gt;&lt;/code&gt; elements for fonts, images, and stylesheet with &lt;code&gt;as=&lt;/code&gt; attribute and &lt;code&gt;crossorigin="anonymous"&lt;/code&gt; — enables browser prefetching&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive art direction:&lt;/strong&gt; Different image crops per breakpoint using &lt;code&gt;&amp;lt;picture&amp;gt;&lt;/code&gt; element with &lt;code&gt;media&lt;/code&gt; queries for portrait/landscape ratios (2160/1350 lg, 1080/674 sm, XS variants)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data-attribute-driven animations:&lt;/strong&gt; &lt;code&gt;data-auto&lt;/code&gt;, &lt;code&gt;data-srcsm&lt;/code&gt;, &lt;code&gt;data-srclg&lt;/code&gt;, &lt;code&gt;data-target&lt;/code&gt;, &lt;code&gt;data-split&lt;/code&gt;, &lt;code&gt;data-idx&lt;/code&gt;, &lt;code&gt;data-bw&lt;/code&gt; — all consumed by GSAP or vanilla JS&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-bw="1"&lt;/code&gt;&lt;/strong&gt; on Hyperframe project link — triggers black-and-white filter variant&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;aria-label&lt;/code&gt;&lt;/strong&gt; and &lt;strong&gt;&lt;code&gt;aria-controls&lt;/code&gt;/&lt;code&gt;aria-expanded&lt;/code&gt;&lt;/strong&gt; attributes for accessibility throughout navigation, menu, and dialog elements&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Canvas elements&lt;/strong&gt; (&lt;code&gt;#webgpu&lt;/code&gt;, generic canvas) present but not functionally used in the clone&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hidden &lt;code&gt;div#app&lt;/code&gt;&lt;/strong&gt; root container — all content rendered inside, enabling SPA-like transitions without page reload&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Button styling:&lt;/strong&gt; &lt;code&gt;.aLnk&lt;/code&gt; / &lt;code&gt;.aLnk-t&lt;/code&gt; / &lt;code&gt;.aLnk-arr&lt;/code&gt; classes with inline SVG arrows, hover color transitions, and &lt;code&gt;data-id&lt;/code&gt;/&lt;code&gt;data-url&lt;/code&gt; for modal/contact linking&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Footer clock/calendar widget&lt;/strong&gt; using SVG paths for dial, hand, and minute indicators — purely decorative, no JS interaction&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;section class="doc" id="readme"&gt;
+        &lt;p class="doc-label"&gt;Clone README&lt;/p&gt;
+&lt;h2 id="oui-will-website-clone"&gt;Oui Will Website Clone&lt;/h2&gt;
+&lt;h3 id="what-this-clone-is"&gt;What this clone is&lt;/h3&gt;
+&lt;p&gt;A faithful, self-contained static clone of the Oui Will "Site of the Day" page originally shown on Awwwards (https://www.awwwards.com/sites/oui-will-2) and the original site (https://www.ouiwill.com/). Rebuilt for design study purposes.&lt;/p&gt;
+&lt;h3 id="original-site-credit"&gt;Original site credit&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Original website:&lt;/strong&gt; https://www.ouiwill.com/&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards page:&lt;/strong&gt; https://www.awwwards.com/sites/oui-will-2&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Agency:&lt;/strong&gt; Oui Will — an independent digital agency shaping ambitious brands through strategy, identity, digital experiences, and technology.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="how-to-open"&gt;How to open&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Ensure you are in the directory containing &lt;code&gt;index.html&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Open &lt;code&gt;index.html&lt;/code&gt; in any modern web browser (double-click or &lt;code&gt;open index.html&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;No build step, no server, no external APIs required — the page is fully static.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;All assets (fonts, images, videos) are downloaded locally into &lt;code&gt;assets/&lt;/code&gt; and referenced with relative paths.&lt;/p&gt;
+&lt;h3 id="faithfully-reproduced-vs-approximated"&gt;Faithfully reproduced vs approximated&lt;/h3&gt;
+&lt;h4 id="faithfully-reproduced"&gt;Faithfully reproduced&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML structure&lt;/strong&gt; — all sections (hero, about, work grid, testimonials, footer) with identical semantics and class names&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Typography&lt;/strong&gt; — "Neue Montreal" and "Riccione Serial" fonts with exact sizes, weights, and &lt;code&gt;clamp()&lt;/code&gt; responsive values&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Color palette&lt;/strong&gt; — &lt;code&gt;#121212&lt;/code&gt; background, &lt;code&gt;#f5f5f5&lt;/code&gt; text, &lt;code&gt;#00d4aa&lt;/code&gt; accent, &lt;code&gt;#888888&lt;/code&gt; muted — extracted from the original&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Layout composition&lt;/strong&gt; — grid columns, aspect ratios, spacing, and vertical rhythm matching the reference&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cookie consent banner&lt;/strong&gt; — same structure, text, and button layout&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Navigation&lt;/strong&gt; — main nav, mobile menu toggle, social links, and logo with identical behavior&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hero section&lt;/strong&gt; — full-width background image, headline text split animation, "Shaping the next generation of brands that matter" phrasing&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Project grid&lt;/strong&gt; — 3-up responsive grid with aspect-ratio containers, hover video overlays, and tag categorization&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Testimonials&lt;/strong&gt; — quote cards with author avatars, job titles, and navigation dots&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font assets&lt;/strong&gt; — Neue Montreal, PPNeueMontreal, PPNeueMontrealMono, Riccione Serial — all 4 WOFF2 files downloaded and embedded&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Image assets&lt;/strong&gt; — 30+ hero, project, logo, and testimonial images downloaded via curl with browser User-Agent&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Video assets&lt;/strong&gt; — reel video and 4 project hover videos (Oura, Rivian, Pebble, Hyperframe) downloaded via curl&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP + ScrollTrigger&lt;/strong&gt; — both loaded from CDN; scroll reveals, text splitting, hover animations, and logo drawing recreated in vanilla JS&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive design&lt;/strong&gt; — breakpoints at 768px and 1194px matching original, with srcset art-direction for different image crops per viewport&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS custom properties&lt;/strong&gt; — color, spacing, and typography variables for consistent theming&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Smooth scroll&lt;/strong&gt; for anchor links using GSAP scrollTo&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mouse parallax&lt;/strong&gt; on hero background following cursor position&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Intersection Observer&lt;/strong&gt;-driven fade-in animations with staggered delays&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="approximated"&gt;Approximated&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Exact pixel dimensions&lt;/strong&gt; — some image/video dimensions may vary slightly due to format conversion (AVIF/MP4), but aspect ratios are preserved&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP timeline exactness&lt;/strong&gt; — the original uses a custom-built runtime (likely GSAP within their framework); our clone uses vanilla GSAP 3 which produces slightly different numerical values for transform/opacity but the same visual choreography&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Intersection Observer threshold&lt;/strong&gt; — the original may use different root/threshold values; our clone uses default &lt;code&gt;threshold: 0.1&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cookie consent UI&lt;/strong&gt; — the original has a complex embedded preferences panel; our clone has the essential accept/reject/button layout&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SVG logo animation&lt;/strong&gt; — the original uses a custom mask-driven path drawing; our clone includes the SVG structure but the GSAP animation timing may differ slightly&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Some data attributes&lt;/strong&gt; — &lt;code&gt;data-bw&lt;/code&gt;, &lt;code&gt;data-obs&lt;/code&gt;, and other framework-specific attributes are preserved in HTML but may not trigger identical behavior without the original runtime&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Server-side rendered content&lt;/strong&gt; — some dynamic elements (like the cookie policy JSON) are approximated with static HTML equivalent&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;div class="actions actions-bottom"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-26-oui-will-2/"&gt;View the clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://www.ouiwill.com/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/oui-will-2" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+    </content:encoded>
+      <category>gsap</category>
+      <category>smooth-scroll</category>
+      <category>parallax</category>
+      <category>css-grid</category>
+      <category>canvas</category>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Surya Aditya Clone — WebGL + GSAP Breakdown</title>
       <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-25-surya-aditya-2.html</link>
