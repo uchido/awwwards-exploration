@@ -1,0 +1,229 @@
+/* Fitosauna — cta
+   Extracted & reorganised from the original theme stylesheet (custom.css),
+   URLs rewritten to local assets/. Original design by MUDRAVA for Fitosauna. */
+
+
+
+.cta-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+
+.cta-container:before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(39, 34, 26, 0.24);
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+
+@media screen and (max-width: 768px) {
+  .cta-container {
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+}
+
+
+.cta-container_bg {
+  position: absolute;
+  width: 100%;
+  height: 160%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+
+@media screen and (max-width: 768px) {
+  .cta-container_bg {
+    height: 165%;
+  }
+}
+
+
+.cta-container .words {
+  position: absolute;
+  top: 57%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  z-index: 2;
+  pointer-events: none;
+}
+
+
+@media screen and (max-width: 768px) {
+  .cta-container .words {
+    position: unset;
+    transform: none;
+    gap: 5px;
+  }
+}
+
+
+.cta-container .words .left-word,
+.cta-container .words .right-word {
+  display: flex;
+  align-items: center;
+}
+
+
+.cta-container .words .left-word h2,
+.cta-container .words .right-word h2 {
+  margin: 0;
+  white-space: nowrap;
+  color: #FCF6EC;
+}
+
+
+@media screen and (max-width: 768px) {
+  .cta-container .words .left-word h2,
+  .cta-container .words .right-word h2 {
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+}
+
+
+@media screen and (min-width: 769px) {
+  body .cta-container.fitosauna-overlay-surface > .words {
+    position: absolute;
+    z-index: 2;
+  }
+  body .cta-container.fitosauna-overlay-surface > .cta-info {
+    position: absolute;
+    z-index: 3;
+  }
+}
+
+
+.cta-container .cta-info {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 100%;
+  max-width: 26rem;
+  padding: 1rem;
+  background-color: #FCF6EC;
+}
+
+
+.cta-container .cta-info .eyebrow {
+  color: #FCF6EC;
+  background-color: #27221A;
+  padding: 0.125rem 0.25rem;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  width: fit-content;
+}
+
+
+.cta-container .cta-info h3 {
+  margin-bottom: 4.722vw;
+}
+
+
+@media screen and (max-width: 768px) {
+  .cta-container .cta-info h3 {
+    margin-bottom: 2.3125rem;
+  }
+}
+
+
+.cta-container .cta-info img {
+  display: block;
+  max-width: 9.5rem;
+  width: 100%;
+  max-height: 9.5rem;
+  height: 100%;
+  object-fit: cover;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 4.722vw;
+}
+
+
+@media screen and (max-width: 768px) {
+  .cta-container .cta-info img {
+    max-width: 7rem;
+    max-height: 7rem;
+    margin-bottom: 2.75rem;
+  }
+}
+
+
+@media screen and (min-width: 1440px) {
+  .cta-container .cta-info {
+    max-width: 28.889vw;
+    padding: 1.111vw;
+  }
+  .cta-container .cta-info .eyebrow {
+    margin-bottom: 0.833vw;
+  }
+  .cta-container .cta-info img {
+    max-width: 10.556vw;
+    max-height: 10.556vw;
+  }
+}
+
+
+.cta-container .cta-info .features h5 {
+  padding: 0.5rem 0.625rem;
+  padding-left: 1.5rem;
+  border-top: 1px solid rgba(39, 34, 26, 0.2);
+  text-transform: uppercase;
+  position: relative;
+}
+
+
+.cta-container .cta-info .features h5:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-55%);
+  width: 1rem;
+  height: 1rem;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url("../assets/img/check-circle.svg");
+}
+
+
+.cta-container .cta-info .features h5:nth-last-child(1) {
+  border-bottom: 1px solid rgba(39, 34, 26, 0.2);
+}
+
+
+.cta-container .cta-info .arrow-btn {
+  margin-top: 1.5rem;
+}
+
+
+.cta-container .cta-info .arrow-btn a {
+  width: 100%;
+  background-color: #27221A;
+  justify-content: space-between;
+  border-color: #27221A;
+  padding: 0.8125rem 0.625rem 0.8125rem 0.75rem;
+}

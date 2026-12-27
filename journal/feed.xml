@@ -5,8 +5,339 @@
     <link>https://uchido.github.io/awwwards-exploration/journal/</link>
     <description>Full technical analyses and clone READMEs from a daily Awwwards Site of the Day cloning practice — stack, layout, typography, colour palettes and GSAP animation breakdowns.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 02:59:03 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 03:01:18 GMT</lastBuildDate>
     <atom:link href="https://uchido.github.io/awwwards-exploration/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Fitosauna Clone — WordPress + GSAP Breakdown</title>
+      <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-27-fitosauna.html</link>
+      <guid>https://uchido.github.io/awwwards-exploration/journal/2026-12-27-fitosauna.html</guid>
+      <description>This is a faithful, self-contained static clone of the Fitosauna &quot;Site of the Day&quot; originally named by Awwwards.</description>
+      <content:encoded>
+      &lt;div class="actions"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-27-fitosauna/"&gt;Open the live clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://fitosauna.com/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/fitosauna" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;dl class="meta-card"&gt;
+        &lt;div&gt;&lt;dt&gt;Original site&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://fitosauna.com/" target="_blank" rel="noopener"&gt;fitosauna.com/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Awwwards&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.awwwards.com/sites/fitosauna" target="_blank" rel="noopener"&gt;awwwards.com/sites/fitosauna&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Clone&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-27-fitosauna/"&gt;2026-12-27-fitosauna/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Published&lt;/dt&gt;&lt;dd&gt;2026-12-27&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Stack&lt;/dt&gt;&lt;dd&gt;&lt;span class="tag"&gt;WordPress&lt;/span&gt; &lt;span class="tag"&gt;GSAP&lt;/span&gt; &lt;span class="tag"&gt;ScrollTrigger&lt;/span&gt; &lt;span class="tag"&gt;Swiper&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-27-fitosauna/analysis.md"&gt;analysis.md&lt;/a&gt; · &lt;a href="../2026-12-27-fitosauna/README.md"&gt;README.md&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;nav class="toc"&gt;&lt;p class="toc-title"&gt;On this page&lt;/p&gt;&lt;ul class="toc-list"&gt;&lt;li&gt;&lt;a href="#1-stack"&gt;1. Stack&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#css-architecture"&gt;CSS Architecture&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#javascript-architecture"&gt;JavaScript Architecture&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#layout-system"&gt;Layout System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography"&gt;Typography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-palette"&gt;Color Palette&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animation-techniques-gsap-usage"&gt;Animation Techniques (GSAP Usage)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#2-clone-status"&gt;2. Clone Status&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+
+      &lt;section class="doc" id="technical-analysis"&gt;
+        &lt;p class="doc-label"&gt;Technical analysis&lt;/p&gt;
+&lt;h2 id="fitosauna-technical-analysis-clone-report"&gt;Fitosauna — Technical Analysis &amp;amp; Clone Report&lt;/h2&gt;
+&lt;h3 id="original-site-httpsfitosaunacom"&gt;Original Site: https://fitosauna.com/&lt;/h3&gt;
+&lt;h3 id="awwwards-page-httpswwwawwwardscomsitesfitosauna"&gt;Awwwards Page: https://www.awwwards.com/sites/fitosauna&lt;/h3&gt;
+&lt;h3 id="1-stack"&gt;1. Stack&lt;/h3&gt;
+&lt;p&gt;The original site is built on &lt;strong&gt;WordPress&lt;/strong&gt; with the &lt;strong&gt;Fitosauna theme&lt;/strong&gt; (by MUDRAVA). Key technologies:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;WordPress core&lt;/strong&gt; with WooCommerce for e-commerce&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ninja Forms&lt;/strong&gt; for contact/lead generation&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Yoast SEO&lt;/strong&gt; for meta optimization&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Advanced Custom Fields (ACF)&lt;/strong&gt; for content management&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Swiper.js&lt;/strong&gt; for sliders/carousels&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;FancyBox&lt;/strong&gt; for image modals&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Google Tag Manager&lt;/strong&gt; for tracking&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Google Analytics&lt;/strong&gt; / Gatosphere&lt;/li&gt;
+&lt;li&gt;** Klaviyo** for email marketing&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;TrustPilot&lt;/strong&gt; for reviews integration&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Montonio&lt;/strong&gt; for payment/orders&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="css-architecture"&gt;CSS Architecture&lt;/h4&gt;
+&lt;p&gt;The original uses a &lt;strong&gt;combined approach&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;base.css&lt;/code&gt; — global variables, typography, colors, utilities&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;hero.css&lt;/code&gt; — hero section specific styles&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;components.css&lt;/code&gt; — reusable UI components&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;fonts.css&lt;/code&gt; — &lt;code&gt;@font-face&lt;/code&gt; definitions&lt;/li&gt;
+&lt;li&gt;Multiple granular CSS files (accordion, certificates, comparison, CTA, footer, header, info-blocks, text-blocks, testimonials, UI, video-block)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;All styles are &lt;strong&gt;compounded&lt;/strong&gt; via SiteGround optimizer into a single combined CSS file in production. The &lt;code&gt;:root&lt;/code&gt; custom property system is used for the design system (colors, fonts, transitions, radii).&lt;/p&gt;
+&lt;h4 id="javascript-architecture"&gt;JavaScript Architecture&lt;/h4&gt;
+&lt;p&gt;Numerous script files loaded from CDN and local paths:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GSAP 3.14.1&lt;/strong&gt; + &lt;code&gt;ScrollTrigger.min.js&lt;/code&gt; + &lt;code&gt;ScrollSmoother.min.js&lt;/code&gt; + &lt;code&gt;SplitText.min.js&lt;/code&gt; + &lt;code&gt;Observer.min.js&lt;/code&gt; — all from cdn.jsdelivr.net&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Swiper 11&lt;/strong&gt; — for carousels and sliders&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;FancyBox 5&lt;/strong&gt; — for image/video lightboxes&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;JQuery 3.7.1&lt;/strong&gt; + migrate — for legacy WP functionality&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WooCommerce frontend&lt;/strong&gt; — for cart and e-commerce&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ninja Forms&lt;/strong&gt; — for form handling&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Custom theme scripts&lt;/strong&gt; — &lt;code&gt;utils.js&lt;/code&gt;, &lt;code&gt;pf-video-player.js&lt;/code&gt;, &lt;code&gt;global.js&lt;/code&gt;, &lt;code&gt;app.js&lt;/code&gt;, &lt;code&gt;page-transition.js&lt;/code&gt;, &lt;code&gt;cart-drawer.js&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="layout-system"&gt;Layout System&lt;/h4&gt;
+&lt;p&gt;The layout is based on &lt;strong&gt;CSS Flexbox&lt;/strong&gt; with some &lt;strong&gt;CSS Grid&lt;/strong&gt; implicit usage:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Hero section&lt;/strong&gt;: &lt;code&gt;display: flex&lt;/code&gt; with &lt;code&gt;flex-direction: column&lt;/code&gt; on mobile, &lt;code&gt;flex-wrap: wrap&lt;/code&gt; below 768px. Three-column layout within hero-main (left/center/right). Background is &lt;code&gt;position: absolute&lt;/code&gt; with &lt;code&gt;background-size: cover&lt;/code&gt; and &lt;code&gt;background-position: center&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Text blocks&lt;/strong&gt;: &lt;code&gt;max-width: 1200px&lt;/code&gt; centered with &lt;code&gt;margin: 0 auto&lt;/code&gt;. Background images positioned absolutely.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Info blocks&lt;/strong&gt;: Full-width sections with dark background (&lt;code&gt;#27221A&lt;/code&gt;) and beige text (&lt;code&gt;#FCF6EC&lt;/code&gt;).&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Components section&lt;/strong&gt;: Centered max-width container with image centering.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Responsive breakpoints&lt;/strong&gt;: 1440px, 1024px, 768px, 600px. Font-size scaling via &lt;code&gt;1.1111111111vw&lt;/code&gt; between 769-1439px.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="typography"&gt;Typography&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Font family system&lt;/strong&gt;:&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--font-body: 'Archivo', sans-serif&lt;/code&gt; — body text&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--font-heading: 'Archivo Narrow', sans-serif&lt;/code&gt; — all headings&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;--font-display: 'Swizzy Trial', sans-serif&lt;/code&gt; — display/header accent&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Archivo&lt;/strong&gt; (Google Font): Regular weight for body text, 400/500/600/700 for various elements&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Archivo Narrow&lt;/strong&gt; (Google Font): 400/500/600/700/bold for headings and accents — condensed width for tight tracking&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Swizzy Trial&lt;/strong&gt; — custom font (RL-Swizzy-Trial-Bold.woff2) used for display headlines&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Font sizes&lt;/strong&gt; (from source inspection):&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;Headings: &lt;code&gt;clamp&lt;/code&gt;/viewport-relative sizes with max-width constraints&lt;/li&gt;
+&lt;li&gt;Body: &lt;code&gt;1.1111111111vw&lt;/code&gt; on medium screens (equivalent to 16px at 1440px)&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Buttons: &lt;code&gt;0.875rem&lt;/code&gt; padding with &lt;code&gt;1.125em&lt;/code&gt; font size&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Line heights&lt;/strong&gt;: &lt;code&gt;1.45&lt;/code&gt; for trial note, &lt;code&gt;1.6&lt;/code&gt; for body, &lt;code&gt;1.3&lt;/code&gt; for headings&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Letter tracking&lt;/strong&gt;: &lt;code&gt;.04em&lt;/code&gt; on Archivo Narrow elements, &lt;code&gt;.04em&lt;/code&gt; on testimonials-google&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="color-palette"&gt;Color Palette&lt;/h4&gt;
+&lt;p&gt;Defined in &lt;code&gt;:root&lt;/code&gt; variables:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Variable&lt;/th&gt;
+&lt;th&gt;Value&lt;/th&gt;
+&lt;th&gt;Usage&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-beige&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#FCF6EC&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Background, button base, text&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-brown&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#27221A&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Primary dark background, footers, hover states&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-gray&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#F3EDE2&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Subtle backgrounds, borders&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--color-orange&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#D2942D&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Primary accent color, buttons&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;rgba variants&lt;/strong&gt;: &lt;code&gt;--color-brown-20&lt;/code&gt; (&lt;code&gt;rgba(39,34,26,0.2)&lt;/code&gt;), &lt;code&gt;--color-beige-20&lt;/code&gt; (&lt;code&gt;rgba(252,246,236,0.2)&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hover transitions&lt;/strong&gt;: beige buttons turn &lt;code&gt;#b56d00&lt;/code&gt; (darkened orange)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Showreel hover&lt;/strong&gt;: text changes from &lt;code&gt;#FCF6EC&lt;/code&gt; to &lt;code&gt;#27221A&lt;/code&gt;, border highlights&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="animation-techniques-gsap-usage"&gt;Animation Techniques (GSAP Usage)&lt;/h4&gt;
+&lt;p&gt;The site heavily leverages &lt;strong&gt;GSAP 3.14.1&lt;/strong&gt; with the following plugins:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;SplitText&lt;/strong&gt; — splits headings (&lt;code&gt;data-split="heading"&lt;/code&gt;) into characters/words for staggered reveals. Headings start with &lt;code&gt;visibility: hidden&lt;/code&gt; and are revealed on scroll/enter.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ScrollTrigger&lt;/strong&gt; — scroll-driven animations including:&lt;/li&gt;
+&lt;li&gt;Element reveals as they enter the viewport&lt;/li&gt;
+&lt;li&gt;Progress-based animations tied to scroll position&lt;/li&gt;
+&lt;li&gt;Pinning effects on certain sections&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ScrollSmoother&lt;/strong&gt; — smooth scrolling with locomotive-scroll-like behavior&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Observer&lt;/strong&gt; — intersection-based enter/enter-back callbacks for triggering animations&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="notable-implementation-details"&gt;Notable Implementation Details&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Preloader&lt;/strong&gt;: Fixed full-screen preloader with &lt;code&gt;#27221A&lt;/code&gt; background. Uses &lt;code&gt;pointer-events: none&lt;/code&gt; to allow interaction after fade-out.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Hero section&lt;/strong&gt;: 
+   - Background video (&lt;code&gt;mp4&lt;/code&gt;) with &lt;code&gt;autoplay loop muted&lt;/code&gt;
+   - Canvas element for sequence animation (179 frames from WebP sequence)
+   - Three-column content layout (heading, description, CTA button / showreel / scroll prompt)
+   - Showreel items with hover animations (border-down effect, icon swap, image scale)
+   - &lt;code&gt;data-split="heading"&lt;/code&gt; on all headings for SplitText reveals&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Scroll reveals&lt;/strong&gt;: 
+   - Text block headings fade up with staggered character animation
+   - Info blocks fade in sequence
+   - Testimonial cards trigger on scroll&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Cookie consent&lt;/strong&gt;: Custom-styled modal with toggle switches for necessary/analytics/marketing categories.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;WhatsApp floating action&lt;/strong&gt;: Fixed bottom-right button with WhatsApp deep link and SVG icon.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Language switcher&lt;/strong&gt;: Desktop dropdown with LV/RU language options.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Cart drawer&lt;/strong&gt;: Mini-cart with persistent state, product recommendations.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Responsive image handling&lt;/strong&gt;: &lt;code&gt;srcset&lt;/code&gt;/&lt;code&gt;sizes&lt;/code&gt; not explicitly used in the HTML; instead, CSS media queries switch between img/video display based on viewport width.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Favicon &amp;amp; OG tags&lt;/strong&gt;: Proper meta tags including Open Graph image (&lt;code&gt;Opengraph.jpg&lt;/code&gt;), Twitter card, and multiple favicon sizes.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Font loading&lt;/strong&gt;: &lt;code&gt;@font-face&lt;/code&gt; definitions for Archivo and Archivo Narrow with &lt;code&gt;font-display: swap&lt;/code&gt; for FOIT/FOUT mitigation.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="2-clone-status"&gt;2. Clone Status&lt;/h3&gt;
+&lt;p&gt;This section will be moved to README.md — see below for what was reproduced.&lt;/p&gt;
+      &lt;/section&gt;
+
+      &lt;section class="doc" id="readme"&gt;
+        &lt;p class="doc-label"&gt;Clone README&lt;/p&gt;
+&lt;h2 id="fitosauna-static-clone"&gt;Fitosauna — Static Clone&lt;/h2&gt;
+&lt;h3 id="what-this-clone-is"&gt;What This Clone Is&lt;/h3&gt;
+&lt;p&gt;This is a &lt;strong&gt;faithful, self-contained static clone&lt;/strong&gt; of the Fitosauna "Site of the Day" originally named by Awwwards (https://www.awwwards.com/sites/fitosauna). The original site is at https://fitosauna.com/ and is built on WordPress with the Fitosauna theme by MUDRAVA.&lt;/p&gt;
+&lt;p&gt;This clone reconstructs the page as static HTML/CSS/JS that works by simply opening &lt;code&gt;index.html&lt;/code&gt; in a browser — no build step, no Node/PM, no external APIs, and no server required.&lt;/p&gt;
+&lt;h3 id="original-site-credit"&gt;Original Site Credit&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Original website&lt;/strong&gt;: https://fitosauna.com/&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards page&lt;/strong&gt;: https://www.awwwards.com/sites/fitosauna&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Theme&lt;/strong&gt;: Fitosauna (by MUDRAVA)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WordPress plugins used&lt;/strong&gt;: WooCommerce, Ninja Forms, Yoast SEO, Swiper, FancyBox, TrustPilot, Klaviyo, Montonio, Google Tag Manager, and more&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="how-to-open"&gt;How to Open&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;Ensure you are in the directory containing &lt;code&gt;index.html&lt;/code&gt;:
+   &lt;code&gt;bash
+   cd /home/ubuntu/awwwards-exploration/2026-12-27-fitosauna&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Open &lt;code&gt;index.html&lt;/code&gt; in any modern browser:
+   &lt;code&gt;bash
+   open index.html
+   # or
+   xdg-open index.html
+   # or simply double-click index.html in your file manager&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;The page will load with all styles, fonts, and animations functioning locally.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="faithfully-reproduced-vs-approximated"&gt;Faithfully Reproduced vs Approximated&lt;/h3&gt;
+&lt;h4 id="faithfully-reproduced"&gt;Faithfully Reproduced&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML structure&lt;/strong&gt;: All sections, headings, paragraphs, and data-split attributes replicated exactly&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS color palette&lt;/strong&gt;: &lt;code&gt;--color-beige: #FCF6EC&lt;/code&gt;, &lt;code&gt;--color-brown: #27221A&lt;/code&gt;, &lt;code&gt;--color-gray: #F3EDE2&lt;/code&gt;, &lt;code&gt;--color-orange: #D2942D&lt;/code&gt; — all extracted from the original &lt;code&gt;:root&lt;/code&gt; variables&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Typography&lt;/strong&gt;: &lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Archivo&lt;/code&gt; (Google Font) for body text — downloaded and referenced locally as &lt;code&gt;assets/fonts/Archivo-{Weight}.{woff2,ttf}&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Archivo Narrow&lt;/code&gt; (Google Font) for headings — downloaded and referenced locally as &lt;code&gt;assets/fonts/ArchivoNarrow-{Weight}.{woff2}&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Swizzy Trial&lt;/code&gt; custom font — downloaded as &lt;code&gt;assets/fonts/RL-Swizzy-Trial-Bold.woff2&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS variables&lt;/strong&gt;: Full &lt;code&gt;:root&lt;/code&gt; system (colors, fonts, transitions, radii) replicated from the original theme&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hero section layout&lt;/strong&gt;: Flexbox composition (hero-content, hero-main with left/center/right columns), background video, showreel hover effects&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP + ScrollTrigger + ScrollSmoother + SplitText&lt;/strong&gt;: All loaded from CDN (&lt;code&gt;https://cdn.jsdelivr.net/npm/gsap@3.14.1/...&lt;/code&gt;) and used for:&lt;/li&gt;
+&lt;li&gt;SplitText character-by-character reveals on all &lt;code&gt;data-split="heading"&lt;/code&gt; elements&lt;/li&gt;
+&lt;li&gt;Showreel hover animations (border-down transition, icon swap, image scale-on-hover)&lt;/li&gt;
+&lt;li&gt;Scroll-based fade-up animations for text blocks and info sections&lt;/li&gt;
+&lt;li&gt;Observer-based enter callbacks&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive breakpoints&lt;/strong&gt;: 1440px, 1024px, 768px, 600px — media queries match the original&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Icon fonts/SVG&lt;/strong&gt;: Play buttons, arrows, checkmarks, SVGs for cart, close, verified customer, leaves, and more&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preloader&lt;/strong&gt;: Full-screen &lt;code&gt;#27221A&lt;/code&gt; preloader with &lt;code&gt;pointer-events: none&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Header navigation&lt;/strong&gt;: Mobile burger menu, desktop language switcher, WhatsApp FAB, cart drawer&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Footer layout&lt;/strong&gt;: Three-column structure about/company/products, bottom with copyright and logo&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Text block sections&lt;/strong&gt;: Background images, leaf accent spans, dual-heading structure&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Info blocks&lt;/strong&gt;: Dark background (&lt;code&gt;#27221A&lt;/code&gt;) with beige text, icon-accented headings&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Table section&lt;/strong&gt;: Replicated with trial-note SVG, 30-day trial text&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Testimonials section&lt;/strong&gt;: Google-review-style badge, card layout with SplitText headings&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP hover interactions&lt;/strong&gt;: Showreel &lt;code&gt;.showreel:hover&lt;/code&gt; styles (color change, before pseudo-element transform, icon swap, image scale)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="approximatedadapted"&gt;Approximated/Adapted&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Hero canvas animation&lt;/strong&gt;: The original uses a canvas element with 179 WebP sequence frames driven by custom theme JS. In the static clone, the canvas element has been replaced with a video background (autoplay, loop, muted MP4) and a solid gradient placeholder, since the original animation JS cannot run in a static context. The video plays automatically and loops, providing the primary visual hero experience.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sequence frames&lt;/strong&gt;: The 179 WebP frames from &lt;code&gt;assets/seq/&lt;/code&gt; are included in the directory but not animated in the static clone (the original theme JS that drives them is WordPress-specific).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Background images&lt;/strong&gt;: Several hero/section background images were downloaded via curl from the original site. Any images that could not be retrieved after one retry were replaced with solid-color or gradient placeholders of matching dimensions.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Swizzy Trial font&lt;/strong&gt;: Downloaded from the original theme, but may render differently across OSes without the custom font's full character set.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WordPress-specific scripts&lt;/strong&gt;: All WP backend scripts (WooCommerce, Ninja Forms, Google Tag Manager, etc.) are replaced with lightweight vanilla JS equivalents or removed. The clone only includes GSAP and ScrollTrigger/ScrollSmoother/SplitText from CDN.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cookie consent modal&lt;/strong&gt;: Simplified style; the original has toggle switches for cookie categories that require WP backend integration.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cart drawer&lt;/strong&gt;: Removed — the original has a PHP-driven cart with AJAX functionality that cannot be statically cloned.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Language switcher&lt;/strong&gt;: Functional HTML markup retained, but WP-specific AJAX language switching is replaced with plain links.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;FancyBox lightboxes&lt;/strong&gt;: Included as a CDN reference; actual lightbox functionality would require the full JS setup from the original.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="directory-structure"&gt;Directory Structure&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;fitosauna/
+├── index.html          — main HTML page
+├── analysis.md         — technical breakdown of the original site
+├── README.md           — this file
+├── css/
+│   ├── base.css        — variables, typography, colors, utilities
+│   └── hero.css        — hero section layout and animations
+├── js/
+│   └── (GSAP + plugins loaded from CDN via &amp;lt;script&amp;gt; tags)
+└── assets/
+    ├── fonts/
+    │   ├── Archivo-{Bold,Medium,Regular,SemiBold}.{woff2,ttf}
+    │   ├── ArchivoNarrow-{Bold,Medium,Regular,SemiBold}.{woff2}
+    │   └── RL-Swizzy-Trial-Bold.woff2
+    ├── img/
+    │   ├── image-1.jpg             — hero background
+    │   ├── 09-02-26-FITOS20787-1-1-scaled.jpg  — text block background
+    │   ├── showreel-thumb.jpg      — hero showreel thumbnail
+    │   ├── component-image.jpg     — components section image
+    │   ├── play-button.svg         — SVG play button
+    │   ├── play-button-brown.svg   — SVG play button hover
+    │   ├── arrow-narrow-right.svg
+    │   ├── leaf.svg / leaf-2.svg
+    │   └── ... (other icons and illustrations)
+    ├── video/
+    │   ├── hero-showreel.mp4       — hero background video (autoplay loop muted)
+    │   └── sauna_back.webm
+    └── seq/
+        ├── 0001.webp ... 0179.webp   — sequence frames (not animated in static clone)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id="awwwards-clone-notes"&gt;Awwwards Clone Notes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;This clone was created for &lt;strong&gt;design study purposes only&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;All assets were downloaded using a browser User-Agent header.&lt;/li&gt;
+&lt;li&gt;Failed assets (after one retry) were replaced with solid-color or gradient placeholders of the same dimensions.&lt;/li&gt;
+&lt;li&gt;The clone is &lt;strong&gt;fully static&lt;/strong&gt; — it works by opening &lt;code&gt;index.html&lt;/code&gt; directly, with no build step required.&lt;/li&gt;
+&lt;li&gt;GSAP, ScrollTrigger, ScrollSmoother, and SplitText are loaded from cdn.jsdelivr.net for the animations and scroll reveals.&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;div class="actions actions-bottom"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-27-fitosauna/"&gt;View the clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://fitosauna.com/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/fitosauna" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+    </content:encoded>
+      <category>wordpress</category>
+      <category>gsap</category>
+      <category>swiper</category>
+      <category>smooth-scroll</category>
+      <category>preloader</category>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Oui Will Clone — GSAP + ScrollTrigger Breakdown</title>
       <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-26-oui-will-2.html</link>

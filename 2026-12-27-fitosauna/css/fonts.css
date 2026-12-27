@@ -1,0 +1,246 @@
+/* Fitosauna — fonts
+   Extracted & reorganised from the original theme stylesheet (custom.css),
+   URLs rewritten to local assets/. Original design by MUDRAVA for Fitosauna. */
+
+
+@font-face {
+  font-family: "Archivo Narrow";
+  src: url("../assets/fonts/ArchivoNarrow-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo Narrow";
+  src: url("../assets/fonts/ArchivoNarrow-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo Narrow";
+  src: url("../assets/fonts/ArchivoNarrow-Italic.woff2") format("woff2");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo Narrow";
+  src: url("../assets/fonts/ArchivoNarrow-BoldItalic.woff2") format("woff2");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo Narrow";
+  src: url("../assets/fonts/ArchivoNarrow-Bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo Narrow";
+  src: url("../assets/fonts/ArchivoNarrow-MediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo Narrow";
+  src: url("../assets/fonts/ArchivoNarrow-SemiBoldItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo Narrow";
+  src: url("../assets/fonts/ArchivoNarrow-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-MediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-Italic.woff2") format("woff2");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-LightItalic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-BoldItalic.woff2") format("woff2");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-Thin.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-SemiBoldItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-ExtraBold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-BlackItalic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-ThinItalic.woff2") format("woff2");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-ExtraLightItalic.woff2") format("woff2");
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-ExtraBoldItalic.woff2") format("woff2");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-Bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-ExtraLight.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Swizzy Trial";
+  src: url("../assets/fonts/RL-Swizzy-Trial-Bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}

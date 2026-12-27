@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-27",
+    "slug": "2026-12-27-fitosauna",
+    "title": "Fitosauna Clone — WordPress + GSAP Breakdown",
+    "site_name": "Fitosauna",
+    "site_url": "https://fitosauna.com/",
+    "awwwards_url": "https://www.awwwards.com/sites/fitosauna",
+    "excerpt": "This is a faithful, self-contained static clone of the Fitosauna \"Site of the Day\" originally named by Awwwards.",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "7 min",
+    "tags": [
+      "wordpress",
+      "gsap",
+      "swiper",
+      "smooth-scroll",
+      "preloader"
+    ],
+    "stack": [
+      "WordPress",
+      "GSAP",
+      "ScrollTrigger",
+      "Swiper"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-27-fitosauna/screenshots/clone.png",
+    "content_path": "2026-12-27-fitosauna.html"
+  },
+  {
     "date": "2026-12-26",
     "slug": "2026-12-26-oui-will-2",
     "title": "Oui Will Clone — GSAP + ScrollTrigger Breakdown",

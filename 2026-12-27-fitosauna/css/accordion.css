@@ -1,0 +1,407 @@
+/* Fitosauna — accordion
+   Extracted & reorganised from the original theme stylesheet (custom.css),
+   URLs rewritten to local assets/. Original design by MUDRAVA for Fitosauna. */
+
+
+
+.accordion-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  padding-top: 5.5rem;
+  display: flex;
+  gap: 24px;
+  background-color: #FCF6EC;
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section {
+    padding-top: 5.5rem !important;
+  }
+}
+
+
+.accordion-section .image-block, .accordion-section .accordion-block {
+  max-width: 50%;
+  width: 100%;
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section .image-block, .accordion-section .accordion-block {
+    max-width: 100%;
+  }
+}
+
+
+.accordion-section .image-block {
+  position: relative;
+  overflow: hidden;
+}
+
+
+.accordion-section .image-block .image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  clip-path: inset(100% 0% 0% 0%);
+  transform: scale(1.1);
+  transition: clip-path 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+  opacity: 1;
+}
+
+
+.accordion-section .image-block .image.is-active {
+  clip-path: inset(0% 0% 0% 0%);
+  transform: scale(1);
+  z-index: 3;
+}
+
+
+.accordion-section .image-block .image.was-active {
+  z-index: 2;
+  clip-path: inset(0% 0% 0% 0%);
+  transform: scale(1);
+}
+
+
+.accordion-section .image-block .image:nth-child(3) {
+  background-position: 55%;
+}
+
+
+.accordion-section .image-block .image:nth-child(5) {
+  background-position: 0%;
+}
+
+
+.accordion-section .image-block.icons {
+  display: block;
+  position: absolute;
+  right: 1.5rem;
+  top: 1.5rem;
+  width: 6.3125rem;
+  height: 7.5rem;
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section .image-block.icons {
+    display: none;
+  }
+}
+
+
+.accordion-section .image-block.icons .image {
+  left: unset;
+}
+
+
+.accordion-section .image-block img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.accordion-section .accordion-eyebrow h5 {
+  text-transform: uppercase;
+}
+
+
+.accordion-section .accordion-eyebrow.desktop {
+  display: block;
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section .accordion-eyebrow.desktop {
+    display: none;
+    margin-bottom: 1.25rem;
+  }
+}
+
+
+.accordion-section .accordion-eyebrow.mobile {
+  display: none;
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section .accordion-eyebrow.mobile {
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+}
+
+
+.accordion-section .accordion-block {
+  padding-top: 1.5rem;
+  padding-right: 1.5rem;
+  padding-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section .accordion-block {
+    padding-top: 0;
+    padding-right: 0;
+    margin-bottom: 1rem;
+    flex: 1;
+    justify-content: flex-end;
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section .accordion-block_info {
+    padding-bottom: 1rem;
+  }
+}
+
+
+.accordion-section .accordion-block_info__title {
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  display: none;
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section .accordion-block_info__title {
+    display: none !important;
+  }
+}
+
+
+.accordion-section .accordion-block_info__title.is-active {
+  display: block;
+}
+
+
+.accordion-section .accordion-block_info__desc {
+  margin-bottom: 4.5rem;
+  max-width: 28.3125rem;
+  display: none;
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section .accordion-block_info__desc {
+    margin-bottom: 3rem;
+  }
+}
+
+
+@media screen and (min-width: 1440px) {
+  .accordion-section .accordion-block_info__desc {
+    max-width: 31.458vw;
+  }
+}
+
+
+.accordion-section .accordion-block_info__desc.is-active {
+  display: block;
+}
+
+
+.accordion-section .accordion-block_info__desc--rich {
+  max-width: 28.3125rem;
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section .accordion-block_info__desc--rich {
+    max-width: 100%;
+  }
+}
+
+
+.accordion-section .accordion-block_info__desc--rich > * {
+  margin: 0;
+  max-width: 100%;
+}
+
+
+.accordion-section .accordion-block_info__desc--rich > * + * {
+  margin-top: 0.5rem;
+}
+
+
+.accordion-section .accordion-block_info__desc--rich h4 {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem 0.3125rem;
+  border-radius: 0.125rem;
+  background-color: #27221A;
+  color: #FCF6EC;
+  font-family: "Archivo Narrow", sans-serif;
+  font-size: 0.75rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section .accordion-block_info__desc--rich h4 {
+    padding: 0.25rem 0.4375rem 0.3125rem;
+  }
+}
+
+
+.accordion-section .accordion-block_info__desc--rich p + h4,
+.accordion-section .accordion-block_info__desc--rich ul + h4,
+.accordion-section .accordion-block_info__desc--rich ol + h4 {
+  margin-top: 1.5rem;
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section .accordion-block_info__desc--rich p + h4,
+  .accordion-section .accordion-block_info__desc--rich ul + h4,
+  .accordion-section .accordion-block_info__desc--rich ol + h4 {
+    margin-top: 1rem;
+  }
+}
+
+
+.accordion-section .accordion-block_info__desc--rich p + p,
+.accordion-section .accordion-block_info__desc--rich ul + p,
+.accordion-section .accordion-block_info__desc--rich ol + p,
+.accordion-section .accordion-block_info__desc--rich p + ul,
+.accordion-section .accordion-block_info__desc--rich p + ol,
+.accordion-section .accordion-block_info__desc--rich ul + ul,
+.accordion-section .accordion-block_info__desc--rich ol + ol,
+.accordion-section .accordion-block_info__desc--rich ul + ol,
+.accordion-section .accordion-block_info__desc--rich ol + ul {
+  margin-top: 0.5rem;
+}
+
+
+.accordion-section .accordion-block_info__desc--rich p,
+.accordion-section .accordion-block_info__desc--rich li {
+  font-size: 1.125rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section .accordion-block_info__desc--rich p,
+  .accordion-section .accordion-block_info__desc--rich li {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+}
+
+
+.accordion-section .accordion-block_info__desc--rich strong,
+.accordion-section .accordion-block_info__desc--rich b {
+  font-weight: 700;
+}
+
+
+.accordion-section .accordion-block_info__desc--rich ul,
+.accordion-section .accordion-block_info__desc--rich ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+
+.accordion-section .accordion-block_info .accordion .accordion-item {
+  width: 100%;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-top: 1px solid rgba(39, 34, 26, 0.2);
+  transition: 1s;
+  cursor: pointer;
+  position: relative;
+}
+
+
+.accordion-section .accordion-block_info .accordion .accordion-item:nth-last-child(1) {
+  border-bottom: 1px solid rgba(39, 34, 26, 0.2);
+}
+
+
+.accordion-section .accordion-block_info .accordion .accordion-item h5 {
+  transition: 1s;
+  color: rgba(39, 34, 26, 0.2);
+  text-transform: uppercase;
+}
+
+
+.accordion-section .accordion-block_info .accordion .accordion-item h5 span {
+  padding-right: 1rem;
+  display: inline-block;
+}
+
+
+.accordion-section .accordion-block_info .accordion .accordion-item:after {
+  content: "";
+  width: 0.3125rem;
+  height: 0.4375rem;
+  background-color: rgba(39, 34, 26, 0.2);
+  transition: 1s;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 5px;
+}
+
+
+.accordion-section .accordion-block_info .accordion .accordion-item.is-active h5 {
+  color: #27221A;
+}
+
+
+.accordion-section .accordion-block_info .accordion .accordion-item.is-active:after {
+  background-color: #27221A;
+}
+
+
+@media screen and (max-width: 768px) {
+  .accordion-section {
+    padding: 1rem;
+    padding-top: 5.75rem;
+    flex-direction: column;
+    gap: 0;
+  }
+  .accordion-section .image-block {
+    margin-bottom: 2.5625rem;
+    height: 17.625rem;
+    width: 100%;
+  }
+}
+
+
+
+.accordion-item .progress {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 1px;
+  width: 0%;
+  background: #27221A;
+  transition: width linear;
+}

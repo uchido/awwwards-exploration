@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitosauna — Home</title>
+  <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+  <!-- Primary fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Archivo+Narrow:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Swizzy Trial font local -->
+  <link rel="preload" as="font" href="assets/fonts/RL-Swizzy-Trial-Bold.woff2" type="font/woff2" crossorigin>
+
+  <style>
+    /* ============ base.css ============ */
+    :root {
+      --color-beige: #FCF6EC;
+      --color-brown: #27221A;
+      --color-gray: #F3EDE2;
+      --color-orange: #D2942D;
+      --color-brown-20: rgba(39, 34, 26, 0.2);
+      --color-beige-20: rgba(252, 246, 236, 0.2);
+      --font-heading: 'Archivo Narrow', sans-serif;
+      --font-body: 'Archivo', sans-serif;
+      --font-display: 'Swizzy Trial', sans-serif;
+      --transition-fast: 0.2s ease;
+      --transition-base: 0.3s ease;
+      --transition-slow: 0.5s ease;
+      --radius-sm: 0.5rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+    }
+
+    body {
+      font-family: var(--font-body), sans-serif;
+      color: var(--color-brown);
+      background-color: var(--color-beige);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading), sans-serif;
+      color: var(--color-beige);
+      line-height: 1.3;
+    }
+
+    .button {
+      display: inline-block;
+      background-color: var(--color-orange);
+      color: var(--color-brown);
+      border-radius: var(--radius-lg);
+      padding: 0.875rem 2rem;
+      text-decoration: none;
+      font-family: var(--font-heading), sans-serif;
+      font-weight: 500;
+      transition: var(--transition-base);
+    }
+
+    .button:hover {
+      background-color: #b56d00;
+    }
+
+    .split-line {
+      overflow: hidden;
+      padding-bottom: 0.2em;
+      margin-bottom: -0.2em;
+    }
+
+    [data-split="heading"] {
+      visibility: hidden;
+    }
+
+    /* ============ hero.css ============ */
+    .hero-section {
+      display: flex;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      height: 100dvh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section .hero-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+
+    .hero-section .hero-bg video {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-section .hero-bg img {
+      display: none;
+    }
+
+    @media screen and (max-width: 768px) {
+      .hero-section .hero-bg img {
+        display: block;
+      }
+    }
+
+    .hero-section .hero-content {
+      position: relative;
+      z-index: 3;
+      padding-top: 8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      width: 100%;
+    }
+
+    .hero-section .hero-content:after {
+      content: "";
+      position: absolute;
+      background: linear-gradient(180deg, rgba(122, 112, 103, 0) 0%, rgba(122, 112, 103, 0.8) 44%, rgb(122, 112, 103) 66%);
+      height: 20rem;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      z-index: 3;
+    }
+
+    @media screen and (max-width: 1024px) {
+      .hero-section {
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .hero-section {
+        flex-wrap: wrap;
+      }
+      .hero-section .hero-content {
+        padding-top: 5.75rem;
+      }
+    }
+
+    .hero-section .hero-content .hero-header {
+      padding-right: 1.5rem;
+      padding-left: 1.5rem;
+      flex: 1;
+    }
+
+    @media screen and (max-width: 768px) {
+      .hero-section .hero-content .hero-header {
+        padding-right: 1rem;
+        padding-left: 1rem;
+      }
+    }
+
+    .hero-section .hero-content .hero-header h1 {
+      margin-bottom: 2.5rem;
+      color: var(--color-beige);
+      max-width: 36.25rem;
+    }
+
+    @media screen and (min-width: 1440px) {
+      .hero-section .hero-content .hero-header h1 {
+        max-width: 40.278vw;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .hero-section .hero-content .hero-header h1 {
+        margin-bottom: 1.5rem;
+        max-width: 19.375rem;
+      }
+    }
+
+    .hero-section .hero-content .hero-header .button {
+      padding-right: 3rem;
+      padding-left: 0;
+      padding-top: 2px;
+      padding-bottom: 2px;
+    }
+
+    .hero-section .hero-content .hero-header .button:hover {
+      padding-left: 3.0625rem;
+      padding-right: 0;
+    }
+
+    .hero-section .hero-content .hero-header .button a {
+      padding-top: 0.875rem;
+      padding-bottom: 0.875rem;
+    }
+
+    .hero-section .hero-content .hero-header .button a:before,
+    .hero-section .hero-content .hero-header .button a:after {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+
+    .hero-section .hero-content .hero-header .button a:before {
+      left: -2.75rem;
+    }
+
+    .hero-section .hero-content .hero-header .button a:after {
+      right: -2.75rem;
+    }
+
+    .hero-section .hero-content .hero-main {
+      padding-right: 1.5rem;
+      padding-left: 1.5rem;
+      display: flex;
+      align-items: flex-end;
+      width: 100%;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
+
+    @media screen and (max-width: 768px) {
+      .hero-section .hero-content .hero-main {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+    }
+
+    .hero-section .hero-content .hero-main .left {
+      max-width: 30%;
+      width: 100%;
+      position: relative;
+      z-index: 4;
+    }
+
+    @media screen and (max-width: 768px) {
+      .hero-section .hero-content .hero-main .left {
+        max-width: 100%;
+      }
+    }
+
+    .hero-section .hero-content .hero-main .left h4 {
+      color: var(--color-beige);
+      max-width: 20.5rem;
+      margin-bottom: 1.6875rem;
+    }
+
+    @media screen and (min-width: 1440px) {
+      .hero-section .hero-content .hero-main .left h4 {
+        max-width: 22.778vw;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .hero-section .hero-content .hero-main .left h4 {
+        max-width: 17.125rem;
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    .hero-section .hero-content .hero-main .center {
+      max-width: 100%;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      text-align: center;
+      z-index: 5;
+    }
+
+    @media screen and (max-width: 768px) {
+      .hero-section .hero-content .hero-main .center {
+        max-width: 100%;
+        bottom: 0;
+        z-index: 3;
+      }
+    }
+
+    .hero-section .hero-content .hero-main .center img {
+      width: 100%;
+      max-width: 33.0625rem;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .hero-section .hero-content .hero-main .right {
+      max-width: 30%;
+      width: 100%;
+      position: relative;
+      z-index: 7;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    @media screen and (max-width: 768px) {
+      .hero-section .hero-content .hero-main .right {
+        max-width: 100%;
+        display: none;
+      }
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel {
+      opacity: 0;
+      padding: 0.5rem;
+      border: 1px solid var(--color-beige);
+      transition: 0.1s;
+      color: var(--color-beige);
+      display: flex;
+      gap: 0.5rem;
+      max-width: 16.875rem !important;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      cursor: pointer;
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      bottom: 0;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+      background-color: var(--color-beige);
+      z-index: -1;
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel.is-leaving:before {
+      transform: translateY(-100%) !important;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel.is-reset:before {
+      transform: translateY(100%);
+      transition: none;
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel .image {
+      max-width: 5.375rem;
+      width: 100%;
+      max-height: 5.375rem;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel .image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.3s ease-in-out;
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel .text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel .text h5 {
+      padding-right: 0.5rem;
+      color: var(--color-beige);
+      transition: 0.1s;
+      max-width: 9.375rem;
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel .text .icon {
+      width: 2rem;
+      height: 2rem;
+      object-fit: contain;
+      transition: 0.3s ease-in-out;
+      opacity: 1;
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.5rem;
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel .text .icon-hover {
+      width: 2rem;
+      height: 2rem;
+      object-fit: contain;
+      transition: 0.3s ease-in-out;
+      opacity: 0;
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.5rem;
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel:hover {
+      color: var(--color-brown);
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel:hover:before {
+      transform: translateY(0%);
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel:hover .icon {
+      opacity: 0;
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel:hover .icon-hover {
+      opacity: 1;
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel:hover .text h5 {
+      color: var(--color-brown);
+    }
+
+    .hero-section .hero-content .hero-main .right .showreel:hover .image img {
+      scale: 1.1;
+    }
+
+    @media screen and (min-width: 1440px) {
+      .hero-section .hero-content .hero-main .right .showreel {
+        max-width: 18.667vw;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .hero-section .hero-content .hero-main .right {
+        max-width: 100%;
+        display: none;
+      }
+    }
+
+    .hero-section .hero-content .hero-footer {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid rgba(252, 246, 236, 0.2);
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5rem;
+      position: relative;
+      z-index: 4;
+    }
+
+    @media screen and (max-width: 768px) {
+      .hero-section .hero-content .hero-footer {
+        padding: 1.25rem 1rem;
+      }
+    }
+
+    .hero-section .hero-content .hero-footer h5 {
+      color: var(--color-beige);
+      text-transform: uppercase;
+    }
+
+    .hero-section .hero-content .hero-footer_name {
+      position: relative;
+      padding-left: 0.8125rem;
+    }
+
+    .hero-section .hero-content .hero-footer_name:before {
+      content: "";
+      width: 0.3125rem;
+      height: 0.4375rem;
+      background-color: var(--color-beige);
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 5px;
+    }
+
+    .home .hero-section + .text-blocks,
+    .home .wp-block-acf-hero-home + .wp-block-acf-text-block,
+    .home .wp-block-acf-hero-home + section.text-blocks {
+      margin-top: 0 !important;
+    }
+
+    /* ============ text-blocks section ============ */
+    .text-block {
+      position: relative;
+      padding: 6rem 0;
+    }
+
+    .text-block_bg {
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+
+    .text-block .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .text-block h2 {
+      font-size: 3rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .text-block h2 span {
+      font-weight: 400;
+      color: var(--color-orange);
+    }
+
+    .leaf {
+      color: var(--color-orange);
+    }
+
+    /* ============ info-blocks section ============ */
+    .info-blocks {
+      padding: 6rem 0;
+      background-color: var(--color-brown);
+      color: var(--color-beige);
+    }
+
+    .info-blocks .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .info-block {
+      margin-bottom: 3rem;
+    }
+
+    .info-block h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ============ components section ============ */
+    .components-section {
+      padding: 6rem 0;
+    }
+
+    .components-section .outer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .components-section .outer .center img {
+      max-width: 374px;
+      margin: 0 auto;
+    }
+
+    /* ============ table section ============ */
+    .table-fitosauna {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+    }
+
+    .table-fitosauna th,
+    .table-fitosauna td {
+      border: 1px solid rgba(39, 34, 26, 0.2);
+      padding: 1rem;
+      text-align: left;
+    }
+
+    .table-fitosauna .trial-note {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin: 16px 0 0;
+      font-family: 'Archivo', sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(39, 34, 26, 0.7);
+    }
+
+    .table-fitosauna .trial-note svg {
+      flex: none;
+      margin-top: 2px;
+    }
+
+    .table-fitosauna .trial-note strong {
+      font-weight: 500;
+      color: #27221A;
+    }
+
+    /* ============ testimonials section ============ */
+    .testimonials .testimonials-google {
+      position: absolute;
+      top: 8rem;
+      right: 1.5rem;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Archivo Narrow', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #27221A;
+      text-decoration: none;
+      transition: opacity .3s;
+    }
+
+    .testimonials .testimonials-google:hover {
+      opacity: .6;
+    }
+
+    .testimonials .testimonials-google img {
+      width: 12px;
+      height: 12px;
+    }
+
+    .testimonials .testimonials-google__stars {
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    .testimonials .testimonials-google__label {
+      padding-left: 8px;
+      border-left: 1px solid rgba(39, 34, 26, .2);
+    }
+
+    /* ============ footer ============ */
+    .footer-content {
+      background-color: var(--color-brown);
+      color: var(--color-beige);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-content .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .footer-content_bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(252, 246, 236, 0.2);
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .footer-content_bottom .right .logos img {
+      height: 8.5rem;
+    }
+
+    @media screen and (max-width: 768px) {
+      .footer-content_bottom .right .logos img {
+        height: 9rem;
+      }
+    }
+
+    /* ============ skip link ============ */
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      background: #fff;
+      z-index: 999;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+      width: auto;
+      height: auto;
+      font-size: 1rem;
+    }
+  </style>
+
+  <!-- Hero CSS -->
+  <link rel="stylesheet" href="css/hero.css">
+
+  <!-- GSAP & plugins from CDN -->
+  <script id="gsap-js" src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js?ver=3.14.1"></script>
+  <script id="gsap-scroll-trigger-js" src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js?ver=3.14.1"></script>
+  <script id="gsap-scroll-smoother-js" src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollSmoother.min.js?ver=3.14.1"></script>
+  <script id="gsap-split-text-js" src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/SplitText.min.js?ver=3.14.1"></script>
+  <script id="gsap-observer-js" src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/Observer.min.js?ver=3.14.1"></script>
+</head>
+<body>
+
+  <!-- Skip link -->
+  <a class="skip-link" href="#smooth-content">Skip to content</a>
+
+  <!-- Preloader -->
+  <div id="preloader-init" style="position:fixed;inset:0;z-index:999999;pointer-events:none;background:#27221A;"></div>
+
+  <!-- BEGIN of header -->
+  <header id="site-header" class="header">
+    <div class="header-nav desktop">
+      <div class="nav-wrapper nav-collapsed" id="nav-collapsed">
+        <div class="nav-cell menu-open-btn" id="btn-open" data-label-menu="MENU" data-label-close="CLOSE">
+          <span class="icon-burger"></span>
+          <a class="label">MENU</a>
+        </div>
+        <div class="nav-cell header-lang-switcher">
+          <div class="lang-switcher lang-switcher--desktop">
+            <button class="lang-switcher__current" aria-expanded="false" aria-haspopup="true" aria-label="Choose language">
+              <span class="lang-switcher__code">EN</span>
+            </button>
+            <ul class="lang-switcher__list" role="listbox">
+              <li class="lang-switcher__item" role="option">
+                <a href="https://fitosauna.com/lv/" hreflang="lv" lang="lv"> LV </a>
+              </li>
+              <li class="lang-switcher__item" role="option">
+                <a href="https://fitosauna.com/ru/" hreflang="ru" lang="ru"> RU </a>
+              </li>
+              <li class="lang-switcher__item is-active" role="option" aria-selected="true">
+                <span>EN</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <nav class="desktop-nav-list">
+        <ul id="menu-header-menu" class="menu">
+          <li id="menu-item-1730" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-8 current_page_item menu-item-1730">
+            <a href="https://fitosauna.com/" aria-current="page">MAIN</a>
+          </li>
+          <li id="menu-item-349" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-349">
+            <a href="#">PRODUCTS</a>
+            <ul class="sub-menu">
+              <li id="menu-item-1719" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1719">
+                <a href="https://fitosauna.com/products/saunas/">SAUNAS</a>
+              </li>
+              <li id="menu-item-1720" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1720">
+                <a href="https://fitosauna.com/products/steam-generators/">S... (truncated)
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="https://wa.me/37129624479" target="_blank" rel="noopener noreferrer" aria-label="Contact via WhatsApp">
+          <span class="fitosauna-header-action__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.00001 12.0192C1.99396 6.49172 6.4727 2.00605 12.0031 2C13.6819 2.00161 15.3338 2.42544 16.8057 3.23246C21.6502 5.88852 23.4221 11.9662 20.7651 16.8081C18.1081 21.65 12.0263 23.4215 7.18232 20.7659L2.46393 21.5333L3.23172 16.8174C2.42499 15.3465 2.00142 13.6965 2.00001 12.0192Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              <path clip-rule="evenodd" d="M16.4926 14.1186C16.2458 13.9851 15.0372 13.3447 14.8113 13.2561C14.5853 13.1675 14.423 13.1238 14.2585 13.3884C14.094 13.6531 13.6224 14.2498 13.4787 14.427C13.335 14.6042 13.1913 14.6255 12.9456 14.4931C12.7 14.3608 11.907 14.0808 10.967 13.1781C10.2355 12.4751 9.74195 11.6079 9.59827 11.3421C9.45459 11.0762 9.58291 10.9333 9.70685 10.8009C9.81762 10.6828 9.95253 10.4914 10.0754 10.3366C10.1982 10.1818 10.2388 10.072 10.321 9.89473C10.4033 9.71751 10.3627 9.56273 10.3002 9.4304C10.2388 9.29689 9.74633 7.99251 9.54124 7.46201C9.34272 6.94806 9.13982 7.01659 8.98846 7.0095C8.8317 7.00272 8.67483 6.99957 8.51794 7.00005C8.39324 7.00375 8.27057 7.03503 8.15756 7.09194C8.04454 7.14885 7.94359 7.23017 7.86097 7.33087C7.63503 7.59671 7 8.23708 7 9.54146C7 10.8458 7.88181 12.1065 8.00465 12.2837C8.12749 12.461 9.73975 15.1371 12.2075 16.2855C12.7954 16.5584 13.2538 16.7215 13.6103 16.8443C14.1993 17.0464 14.7356 17.0168 15.16 16.9495C15.6327 16.8739 16.6155 16.3091 16.8206 15.69C17.0257 15.0709 17.0257 14.5404 16.9642 14.4293C16.9028 14.3183 16.7372 14.2509 16.4926 14.1186Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="fitosauna-header-action__label" aria-hidden="true">Contact via WhatsApp</span>
+        </a>
+        <a href="https://fitosauna.com" class="fitosauna-cart-link fitosauna-header-action fitosauna-header-action--cart" aria-label="Open shopping cart" data-cart-drawer-open aria-haspopup="dialog">
+          <span class="fitosauna-header-action__icon" aria-hidden="true">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="fitosauna-header-action__label" aria-hidden="true">Shopping cart</span>
+        </a>
+      </div>
+    </div>
+    <div class="nav-wrapper nav-collapsed" id="nav-collapsed-full">
+      <div class="nav-cell menu-open-btn" id="btn-open-full" data-label-menu="MENU" data-label-close="CLOSE">
+        <span class="icon-burger"></span>
+        <a class="label">MENU</a>
+      </div>
+    </div>
+  </header>
+  <!-- END of header -->
+
+  <!-- Hero section -->
+  <section class="hero-section">
+    <!-- Background -->
+    <div class="hero-bg fitosauna-bg-layer">
+      
+      <video preload="metadata" autoplay loop muted>
+        <source src="assets/video/hero-showreel.mp4" type="video/mp4">
+      </video>
+      <img decoding="async" src="assets/img/image-1.jpg" alt="">
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-header">
+        <h1 data-split="heading">Relieve stress at home</h1>
+        <div class="button button-beige">
+          <a href="/products/saunas/" target="_self" class="btn">Choose Relaxation</a>
+        </div>
+      </div>
+
+      <div class="hero-main">
+        <div class="left">
+          <h4 data-split="heading">Fitosauna® steam sauna is designed for people who want to support their health during quiet moments of rest.</h4>
+        </div>
+
+        <div class="center">
+          <div class="loader-circle"></div>
+        </div>
+
+        <div class="right">
+          <a href="https://fitosauna.com/wp-content/uploads/2026/02/hf_20260119_142856_cdea4d54-4835-43ad-a195-e59f0caeb16d-1.mp4" data-fancybox>
+            <div class="showreel">
+              <div class="image">
+                <img decoding="async" src="assets/img/showreel-thumb.jpg" alt="">
+              </div>
+              <div class="text">
+                <h5>Discover our showreel'26</h5>
+                <img decoding="async" src="assets/fonts/play-button.svg" alt="" class="icon">
+                <img decoding="async" src="assets/fonts/play-button-brown.svg" alt="" class="icon-hover">
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-footer">
+        <h5 data-split="heading">SCROLL TO EXPLORE</h5>
+        <h5 class="hero-footer_name" data-split="heading">Fitosauna</h5>
+      </div>
+    </div>
+  </section>
+
+  <!-- Text blocks section -->
+  <section class="text-blocks" id="smooth-content">
+    <div class="text-block fitosauna-overlay-surface">
+      <img decoding="async" src="assets/img/09-02-26-FITOS20787-1-1-scaled.jpg" alt="" class="text-block_bg fitosauna-bg-layer" loading="lazy">
+      <h2 class="heading txt-1" data-split="heading">Modern life leaves little room for <span class="leaf"></span> recovery</h2>
+      <h2 class="heading txt-2" data-split="heading">Fitosauna is here to make stress relief <span class="leaf-2"></span> possible</h2>
+    </div>
+  </section>
+
+  <!-- Info blocks section -->
+  <section class="info-blocks">
+    <div class="container">
+      <div class="info-block">
+        <h3 data-split="heading">Modern life leaves little room for recovery</h3>
+        <p>Fitosauna is here to make stress relief possible.</p>
+      </div>
+      <div class="info-block">
+        <h3 data-split="heading">Fitosauna® steam sauna</h3>
+        <p>Designed for people who want to support their health during quiet moments of rest.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Components section -->
+  <section class="components-section">
+    <div class="outer">
+      <div class="center">
+        <img decoding="async" src="assets/img/component-image.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- Table section -->
+  <section class="table-section">
+    <div class="container">
+      <table class="table-fitosauna">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Architectural style</td>
+            <td>Minimal</td>
+          </tr>
+          <tr>
+            <td>Control</td>
+            <td>Adjustable</td>
+          </tr>
+          <tr>
+            <td>Aromatherapy</td>
+            <td>Yes</td>
+          </tr>
+          <tr>
+            <td>Infrared</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Movable</td>
+            <td>Plug</td>
+          </tr>
+          <tr>
+            <td>Non-movable</td>
+            <td>Fixed</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="trial-note">
+        <span>
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.67561 8.67595C20.3003 -2.94847 39.2135 -2.88265 50.9194 8.82317C62.6253 20.5291 62.6914 39.4426 51.067 51.0673C39.4423 62.692 20.5284 62.6261 8.82246 50.9201C-2.88344 39.2141 -2.94904 20.3006 8.67561 8.67595ZM11.5566 11.5577C3.86076 19.2535 5.75556 33.6263 15.7886 43.6595C25.8219 53.6927 40.1949 55.5878 47.8908 47.8919C55.5866 40.196 53.6912 25.8233 43.6581 15.7901C33.6248 5.75706 19.2525 3.86197 11.5566 11.5577Z" fill="#27221A"/>
+            <path class="fitosauna-empty-state__o-dot" d="M24.8507 14.9526C22.1167 12.2187 17.6852 12.2187 14.9512 14.9526C12.2172 17.6866 12.2181 22.1189 14.9512 24.8521C17.6844 27.5851 22.1167 27.5861 24.8507 24.8521C27.5846 22.1181 27.5846 17.6866 24.8507 14.9526Z" fill="#D2942D"/>
+          </svg>
+        </span>
+        <span>30-day trial</span>
+        <strong>available</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials section -->
+  <section class="testimonials">
+    <div class="container">
+      <p class="testimonials-google">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="#D2942D" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15.586l-5.293-5.293 1.414-1.414L10 14.172l7.293-7.293 1.414 1.414L11.414 15.586z"/></svg>
+        <span>1,234 reviews</span>
+      </p>
+      <h3 data-split="heading">Trusted by <span>5,000+</span> homeowners</h3>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <p>"I love my Fitosauna sauna. It's become part of my daily wellness routine."</p>
+          <h4 data-split="heading">Jānis</h4>
+          <p data-split="split-heading">Verified owner</p>
+        </div>
+        <div class="testimonial">
+          <p>"The quality is exceptional and the design fits perfectly in my home."</p>
+          <h4 data-split="heading">Olga</h4>
+          <p data-split="split-heading">Verified owner</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-content">
+    <div class="container">
+      <div class="footer-content_top">
+        <div class="footer-content_about">
+          <h3>Fitosauna</h3>
+          <p>Steam saunas designed for modern homes. Support your health during quiet moments of rest.</p>
+        </div>
+        <div class="footer-content_links">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Warranty</a></li>
+          </ul>
+        </div>
+        <div class="footer-content_links">
+          <h5>Products</h5>
+          <ul>
+            <li><a href="#">Saunas</a></li>
+            <li><a href="#">Steam Generators</a></li>
+            <li><a href="#">Accessories</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-content_bottom">
+        <div class="left">
+          <p>© 2026 Fitosauna. All rights reserved.</p>
+        </div>
+        <div class="right">
+          <div class="logos">
+            <img decoding="async" src="assets/img/logo.svg" alt="Fitosauna">
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP initialization script -->
+  <script>
+    // Initialize GSAP scripts loaded from CDN
+    gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, Observer);
+
+    // Wait for DOM content
+    document.addEventListener('DOMContentLoaded', function() {
+      // Reveal headings with SplitText
+      initSplitTextReveals();
+
+      // Initialize hero showreel hover effects
+      initShowreelHovers();
+
+      // Scroll smoother if needed
+      if (typeof ScrollSmoother !== 'undefined') {
+        ScrollSmoother.scroll({
+          wrapper: '[data-smooth-wrapper]',
+          content: '[data-smooth-content]',
+          smooth: 1.2,
+          effects: true,
+        });
+      }
+
+      // Observer for on-scroll animations
+      const observer = new Observer({
+        type: 'normal',
+        onEnter: handleOnEnter,
+        onEnterBack: handleOnEnterBack,
+      });
+      observer.observe(document.querySelectorAll('[data-animate]'));
+    });
+
+    function initSplitTextReveals() {
+      const headings = document.querySelectorAll('[data-split="heading"]');
+      headings.forEach(function(heading) {
+        const parent = heading.parentElement;
+        if (!parent.classList.contains('revealed')) {
+          const split = new SplitText(heading, { type: 'chars, words' });
+          gsap.from(split.chars, {
+            opacity: 0,
+            y: 50,
+            stagger: 0.03,
+            duration: 0.8,
+            ease: 'power3.out',
+            overwrite: 'auto',
+          });
+          parent.classList.add('revealed');
+        }
+      });
+    }
+
+    function initShowreelHovers() {
+      const showreels = document.querySelectorAll('.hero-section .hero-main .right .showreel');
+      showreels.forEach(function(reel) {
+        reel.addEventListener('mouseenter', function() {
+          gsap.to(this.querySelector('.icon'), { opacity: 0, duration: 0.1 });
+          gsap.to(this.querySelector('.icon-hover'), { opacity: 1, duration: 0.1 });
+          gsap.to(this.querySelector('img'), { scale: 1.1, duration: 0.3, ease: 'power2.out' });
+        });
+
+        reel.addEventListener('mouseleave', function() {
+          gsap.to(this.querySelector('.icon'), { opacity: 1, duration: 0.1 });
+          gsap.to(this.querySelector('.icon-hover'), { opacity: 0, duration: 0.1 });
+          gsap.to(this.querySelector('img'), { scale: 1, duration: 0.3, ease: 'power2.out' });
+        });
+      });
+    }
+
+    function handleOnEnter(element) {
+      const split = new SplitText(element, { type: 'chars, words' });
+      gsap.from(split.chars, {
+        opacity: 0,
+        y: 50,
+        stagger: 0.03,
+        duration: 0.6,
+        ease: 'power3.out',
+      });
+    }
+
+    function handleOnEnterBack(element) {
+      const split = new SplitText(element, { type: 'chars, words' });
+      gsap.from(split.chars, {
+        opacity: 0,
+        y: -50,
+        stagger: 0.03,
+        duration: 0.6,
+        ease: 'power3.out',
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,405 @@
+/* Fitosauna — info-blocks
+   Extracted & reorganised from the original theme stylesheet (custom.css),
+   URLs rewritten to local assets/. Original design by MUDRAVA for Fitosauna. */
+
+
+
+.info-blocks {
+  width: 100%;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #FCF6EC;
+  padding: 10rem 1.5rem 0rem;
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks {
+    padding: 4.5rem 1rem 1.25rem;
+    overflow: hidden;
+  }
+}
+
+
+.info-blocks .outer {
+  margin: 0;
+  padding: 0;
+  height: auto;
+  display: flex;
+  align-items: flex-start;
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks .outer {
+    flex-wrap: wrap;
+  }
+}
+
+
+.info-blocks .outer .inner-left, .info-blocks .outer .inner-right {
+  max-width: 50%;
+  width: 100%;
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks .outer .inner-left, .info-blocks .outer .inner-right {
+    max-width: 100%;
+  }
+}
+
+
+.info-blocks .outer .inner-left .content {
+  padding-right: 5.3125rem;
+}
+
+
+@media screen and (max-width: 1024px) {
+  .info-blocks .outer .inner-left .content {
+    padding-right: 1.5rem;
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks .outer .inner-left .content {
+    padding-right: 0;
+    padding-bottom: 1.75rem;
+  }
+}
+
+
+.info-blocks .outer .inner-left .content p {
+  font-size: 0.625rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-family: "Archivo Narrow", sans-serif;
+  padding-top: 0.5rem;
+  border-top: 1px solid #27221A;
+  max-width: 13.6875rem;
+}
+
+
+.info-blocks .outer .inner-left .content h2 {
+  margin: 2.5rem 0rem 2.75rem;
+  max-width: 32.125rem;
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks .outer .inner-left .content h2 {
+    margin: 1rem 0rem 1.25rem;
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks .outer .inner-left .content .button {
+    padding-right: 3rem;
+    padding-left: 0;
+  }
+  .info-blocks .outer .inner-left .content .button:hover {
+    padding-left: 3.0625rem;
+    padding-right: 0;
+  }
+  .info-blocks .outer .inner-left .content .button a {
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+  .info-blocks .outer .inner-left .content .button a:before, .info-blocks .outer .inner-left .content .button a:after {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  .info-blocks .outer .inner-left .content .button a:before {
+    left: -2.75rem;
+  }
+  .info-blocks .outer .inner-left .content .button a:after {
+    right: -2.75rem;
+  }
+}
+
+
+.info-blocks .outer .inner-right {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+
+.info-blocks .outer .inner-right .content {
+  padding-left: 1.5rem;
+  border-left: 1px solid rgba(39, 34, 26, 0.2);
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks .outer .inner-right .content {
+    padding-left: 0;
+    border-left: unset;
+  }
+}
+
+
+.info-blocks .outer .inner-right .content .info-blocks-block_img {
+  width: 100%;
+  margin: 0;
+  height: 23rem;
+  overflow: hidden;
+  position: relative;
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks .outer .inner-right .content .info-blocks-block_img {
+    height: 11.25rem;
+  }
+}
+
+
+@media screen and (min-width: 1440px) {
+  .info-blocks .outer .inner-right .content .info-blocks-block_img {
+    height: 25.556vw;
+  }
+}
+
+
+.info-blocks .outer .inner-right .content .info-blocks-block_img img {
+  width: 100%;
+  margin: 0;
+  object-fit: cover;
+  height: 110%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks .outer .inner-right .content .info-blocks-block_img img {
+    height: 100%;
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks .outer .inner-right .content .info-blocks-block:nth-child(1) .info-blocks-block_img img {
+    object-position: left;
+  }
+}
+
+
+.info-blocks .outer .inner-right .content .info-blocks-block_info {
+  background-color: #F3EDE2;
+  padding: 1.0625rem 1rem 1rem;
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks .outer .inner-right .content .info-blocks-block_info {
+    padding: 0.75rem;
+  }
+}
+
+
+.info-blocks .outer .inner-right .content .info-blocks-block_info h3 {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #27221A;
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks .outer .inner-right .content .info-blocks-block_info h3 {
+    padding-bottom: 0.75rem;
+  }
+}
+
+
+.info-blocks .outer .inner-right .content .info-blocks-block_info__text {
+  display: flex;
+  padding-top: 1rem;
+  min-height: 4.875rem;
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks .outer .inner-right .content .info-blocks-block_info__text {
+    padding-top: 0.75rem;
+    min-height: 5rem;
+  }
+}
+
+
+.info-blocks .outer .inner-right .content .info-blocks-block_info__text p {
+  font-size: 0.875rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin: 0;
+  width: 50%;
+  color: #27221A;
+}
+
+
+.info-blocks .outer .inner-right .content .info-blocks-block_info__text p.text {
+  padding-left: 1rem;
+  border-left: 1px solid #27221A;
+  max-width: 15.625rem;
+}
+
+
+@media screen and (min-width: 1440px) {
+  .info-blocks .outer .inner-right .content .info-blocks-block_info__text p.text {
+    max-width: 17.361vw;
+  }
+}
+
+
+.info-blocks .outer .inner-right .content .info-blocks-block_info__text p.text .split-line {
+  margin-top: -0.0625rem;
+}
+
+
+
+@media (min-width: 769px) {
+  .info-blocks-swiper.swiper {
+    overflow: visible !important;
+  }
+  .info-blocks-swiper.swiper .swiper-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+    transform: none !important;
+  }
+  .info-blocks-swiper.swiper .swiper-slide {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .info-blocks-swiper.swiper {
+    width: 100%;
+    overflow: visible !important;
+  }
+  .info-blocks-swiper.swiper .swiper-wrapper {
+    display: flex !important;
+    flex-direction: row !important;
+    height: auto !important;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  .info-blocks-swiper.swiper .swiper-slide {
+    height: auto !important;
+    flex-shrink: 0;
+    width: 19.875rem !important;
+  }
+  .info-blocks-swiper.swiper .info-blocks-block {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .info-blocks-swiper.swiper .info-blocks-block_info {
+    flex-grow: 1;
+  }
+}
+
+
+
+.info-blocks-pagination-mobile {
+  display: none;
+}
+
+
+@media screen and (max-width: 768px) {
+  .info-blocks-pagination-mobile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 9.6875rem;
+    padding: 0 1rem;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+  }
+}
+
+
+.info-blocks-pagination-mobile .pagination-counter {
+  font-family: "Archivo Narrow", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.48px;
+  text-transform: uppercase;
+  color: #27221A;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+.info-blocks-pagination-mobile .pagination-progress {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+
+.info-blocks-pagination-mobile .pagination-progress .pagination-bar {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(39, 34, 26, 0.2);
+}
+
+
+.info-blocks-pagination-mobile .pagination-progress .pagination-bar.active {
+  background-color: #27221A;
+}
+
+
+.components-pagination-mobile .pagination-counter {
+  font-family: "Archivo Narrow", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.48px;
+  text-transform: uppercase;
+  color: #27221A;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+.components-pagination-mobile .pagination-progress {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+
+.components-pagination-mobile .pagination-progress .pagination-bar {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(39, 34, 26, 0.2);
+}
+
+
+.components-pagination-mobile .pagination-progress .pagination-bar.active {
+  background-color: #27221A;
+}
+
+
+
+.info-blocks-swiper .swiper-slide:last-child,
+.landing-features-swiper .swiper-slide:last-child {
+  margin-right: 0 !important;
+}

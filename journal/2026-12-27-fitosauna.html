@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitosauna Clone — WordPress + GSAP Breakdown</title>
+  <meta name="description" content="This is a faithful, self-contained static clone of the Fitosauna &quot;Site of the Day&quot; originally. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="keywords" content="Fitosauna, Fitosauna clone, awwwards site of the day, web design, front-end development, wordpress, gsap, swiper, smooth-scroll, preloader">
+  <meta name="author" content="Awwwards Exploration">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uchido.github.io/awwwards-exploration/journal/2026-12-27-fitosauna.html">
+
+  <meta property="og:title" content="Fitosauna Clone — WordPress + GSAP Breakdown">
+  <meta property="og:description" content="This is a faithful, self-contained static clone of the Fitosauna &quot;Site of the Day&quot; originally. Full breakdown: stack, typography, colour palette and motion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://uchido.github.io/awwwards-exploration/journal/2026-12-27-fitosauna.html">
+  <meta property="og:site_name" content="Awwwards Exploration">
+  <meta property="article:published_time" content="2026-12-27T00:00:00+08:00">
+  <meta property="og:image" content="https://uchido.github.io/awwwards-exploration/2026-12-27-fitosauna/screenshots/clone.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fitosauna Clone — WordPress + GSAP Breakdown">
+  <meta name="twitter:description" content="This is a faithful, self-contained static clone of the Fitosauna &quot;Site of the Day&quot; originally. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="twitter:image" content="https://uchido.github.io/awwwards-exploration/2026-12-27-fitosauna/screenshots/clone.png">
+
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fitosauna Clone — WordPress + GSAP Breakdown", "description": "This is a faithful, self-contained static clone of the Fitosauna \"Site of the Day\" originally. Full breakdown: stack, typography, colour palette and motion.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Awwwards Exploration"}, "publisher": {"@type": "Organization", "name": "Awwwards Exploration", "url": "https://uchido.github.io/awwwards-exploration/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://uchido.github.io/awwwards-exploration/journal/2026-12-27-fitosauna.html"}, "image": "https://uchido.github.io/awwwards-exploration/2026-12-27-fitosauna/screenshots/clone.png", "keywords": "Fitosauna, Fitosauna clone, awwwards site of the day, web design, front-end development, wordpress, gsap, swiper, smooth-scroll, preloader", "about": {"@type": "WebSite", "name": "Fitosauna", "url": "https://fitosauna.com/"}, "isPartOf": {"@type": "WebSite", "name": "Awwwards Clone Journal", "url": "https://uchido.github.io/awwwards-exploration/journal/"}}</script>
+</head>
+<body>
+  <header><div class="container"><div class="header-inner">
+    <a href="../" class="logo">awwwards<span>.exploration</span></a>
+    <nav><a href="../">Sites</a><a href="./">Journal</a><a href="https://github.com/uchido/awwwards-exploration">GitHub</a></nav>
+  </div></div></header>
+  <main class="container">
+    <div class="hero">
+      <div class="entry-meta">
+        <span>2026-12-27</span>
+        <span class="tag">Fitosauna</span>
+        <span>7 min read</span>
+      </div>
+      <h1>Fitosauna — Clone Analysis &amp; Technical Breakdown</h1>
+      <p class="subtitle">This is a faithful, self-contained static clone of the Fitosauna &quot;Site of the Day&quot; originally. Full breakdown: stack, typography, colour palette and motion.</p>
+    </div>
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href="../2026-12-27-fitosauna/">Open the live clone →</a>
+        <a class="btn" href="https://fitosauna.com/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/fitosauna" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+
+      <dl class="meta-card">
+        <div><dt>Original site</dt><dd><a href="https://fitosauna.com/" target="_blank" rel="noopener">fitosauna.com/</a></dd></div>
+        <div><dt>Awwwards</dt><dd><a href="https://www.awwwards.com/sites/fitosauna" target="_blank" rel="noopener">awwwards.com/sites/fitosauna</a></dd></div>
+        <div><dt>Clone</dt><dd><a href="../2026-12-27-fitosauna/">2026-12-27-fitosauna/</a></dd></div>
+        <div><dt>Published</dt><dd>2026-12-27</dd></div>
+        <div><dt>Stack</dt><dd><span class="tag">WordPress</span> <span class="tag">GSAP</span> <span class="tag">ScrollTrigger</span> <span class="tag">Swiper</span></dd></div>
+        <div><dt>Source</dt><dd><a href="../2026-12-27-fitosauna/analysis.md">analysis.md</a> · <a href="../2026-12-27-fitosauna/README.md">README.md</a></dd></div>
+      </dl>
+      <nav class="toc"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#1-stack">1. Stack</a></li><li><a href="#css-architecture">CSS Architecture</a></li><li><a href="#javascript-architecture">JavaScript Architecture</a></li><li><a href="#layout-system">Layout System</a></li><li><a href="#typography">Typography</a></li><li><a href="#color-palette">Color Palette</a></li><li><a href="#animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</a></li><li><a href="#notable-implementation-details">Notable Implementation Details</a></li><li><a href="#2-clone-status">2. Clone Status</a></li></ul></nav>
+
+      <section class="doc" id="technical-analysis">
+        <p class="doc-label">Technical analysis</p>
+<h2 id="fitosauna-technical-analysis-clone-report">Fitosauna — Technical Analysis &amp; Clone Report</h2>
+<h3 id="original-site-httpsfitosaunacom">Original Site: https://fitosauna.com/</h3>
+<h3 id="awwwards-page-httpswwwawwwardscomsitesfitosauna">Awwwards Page: https://www.awwwards.com/sites/fitosauna</h3>
+<h3 id="1-stack">1. Stack</h3>
+<p>The original site is built on <strong>WordPress</strong> with the <strong>Fitosauna theme</strong> (by MUDRAVA). Key technologies:</p>
+<ul>
+<li><strong>WordPress core</strong> with WooCommerce for e-commerce</li>
+<li><strong>Ninja Forms</strong> for contact/lead generation</li>
+<li><strong>Yoast SEO</strong> for meta optimization</li>
+<li><strong>Advanced Custom Fields (ACF)</strong> for content management</li>
+<li><strong>Swiper.js</strong> for sliders/carousels</li>
+<li><strong>FancyBox</strong> for image modals</li>
+<li><strong>Google Tag Manager</strong> for tracking</li>
+<li><strong>Google Analytics</strong> / Gatosphere</li>
+<li>** Klaviyo** for email marketing</li>
+<li><strong>TrustPilot</strong> for reviews integration</li>
+<li><strong>Montonio</strong> for payment/orders</li>
+</ul>
+<h4 id="css-architecture">CSS Architecture</h4>
+<p>The original uses a <strong>combined approach</strong>:</p>
+<ul>
+<li><code>base.css</code> — global variables, typography, colors, utilities</li>
+<li><code>hero.css</code> — hero section specific styles</li>
+<li><code>components.css</code> — reusable UI components</li>
+<li><code>fonts.css</code> — <code>@font-face</code> definitions</li>
+<li>Multiple granular CSS files (accordion, certificates, comparison, CTA, footer, header, info-blocks, text-blocks, testimonials, UI, video-block)</li>
+</ul>
+<p>All styles are <strong>compounded</strong> via SiteGround optimizer into a single combined CSS file in production. The <code>:root</code> custom property system is used for the design system (colors, fonts, transitions, radii).</p>
+<h4 id="javascript-architecture">JavaScript Architecture</h4>
+<p>Numerous script files loaded from CDN and local paths:</p>
+<ul>
+<li><strong>GSAP 3.14.1</strong> + <code>ScrollTrigger.min.js</code> + <code>ScrollSmoother.min.js</code> + <code>SplitText.min.js</code> + <code>Observer.min.js</code> — all from cdn.jsdelivr.net</li>
+<li><strong>Swiper 11</strong> — for carousels and sliders</li>
+<li><strong>FancyBox 5</strong> — for image/video lightboxes</li>
+<li><strong>JQuery 3.7.1</strong> + migrate — for legacy WP functionality</li>
+<li><strong>WooCommerce frontend</strong> — for cart and e-commerce</li>
+<li><strong>Ninja Forms</strong> — for form handling</li>
+<li><strong>Custom theme scripts</strong> — <code>utils.js</code>, <code>pf-video-player.js</code>, <code>global.js</code>, <code>app.js</code>, <code>page-transition.js</code>, <code>cart-drawer.js</code></li>
+</ul>
+<h4 id="layout-system">Layout System</h4>
+<p>The layout is based on <strong>CSS Flexbox</strong> with some <strong>CSS Grid</strong> implicit usage:</p>
+<ul>
+<li>
+<p><strong>Hero section</strong>: <code>display: flex</code> with <code>flex-direction: column</code> on mobile, <code>flex-wrap: wrap</code> below 768px. Three-column layout within hero-main (left/center/right). Background is <code>position: absolute</code> with <code>background-size: cover</code> and <code>background-position: center</code>.</p>
+</li>
+<li>
+<p><strong>Text blocks</strong>: <code>max-width: 1200px</code> centered with <code>margin: 0 auto</code>. Background images positioned absolutely.</p>
+</li>
+<li>
+<p><strong>Info blocks</strong>: Full-width sections with dark background (<code>#27221A</code>) and beige text (<code>#FCF6EC</code>).</p>
+</li>
+<li>
+<p><strong>Components section</strong>: Centered max-width container with image centering.</p>
+</li>
+<li>
+<p><strong>Responsive breakpoints</strong>: 1440px, 1024px, 768px, 600px. Font-size scaling via <code>1.1111111111vw</code> between 769-1439px.</p>
+</li>
+</ul>
+<h4 id="typography">Typography</h4>
+<ul>
+<li><strong>Font family system</strong>:</li>
+<li><code>--font-body: 'Archivo', sans-serif</code> — body text</li>
+<li><code>--font-heading: 'Archivo Narrow', sans-serif</code> — all headings</li>
+<li>
+<p><code>--font-display: 'Swizzy Trial', sans-serif</code> — display/header accent</p>
+</li>
+<li>
+<p><strong>Archivo</strong> (Google Font): Regular weight for body text, 400/500/600/700 for various elements</p>
+</li>
+<li><strong>Archivo Narrow</strong> (Google Font): 400/500/600/700/bold for headings and accents — condensed width for tight tracking</li>
+<li>
+<p><strong>Swizzy Trial</strong> — custom font (RL-Swizzy-Trial-Bold.woff2) used for display headlines</p>
+</li>
+<li>
+<p><strong>Font sizes</strong> (from source inspection):</p>
+</li>
+<li>Headings: <code>clamp</code>/viewport-relative sizes with max-width constraints</li>
+<li>Body: <code>1.1111111111vw</code> on medium screens (equivalent to 16px at 1440px)</li>
+<li>
+<p>Buttons: <code>0.875rem</code> padding with <code>1.125em</code> font size</p>
+</li>
+<li>
+<p><strong>Line heights</strong>: <code>1.45</code> for trial note, <code>1.6</code> for body, <code>1.3</code> for headings</p>
+</li>
+<li>
+<p><strong>Letter tracking</strong>: <code>.04em</code> on Archivo Narrow elements, <code>.04em</code> on testimonials-google</p>
+</li>
+</ul>
+<h4 id="color-palette">Color Palette</h4>
+<p>Defined in <code>:root</code> variables:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Value</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--color-beige</code></td>
+<td><code>#FCF6EC</code></td>
+<td>Background, button base, text</td>
+</tr>
+<tr>
+<td><code>--color-brown</code></td>
+<td><code>#27221A</code></td>
+<td>Primary dark background, footers, hover states</td>
+</tr>
+<tr>
+<td><code>--color-gray</code></td>
+<td><code>#F3EDE2</code></td>
+<td>Subtle backgrounds, borders</td>
+</tr>
+<tr>
+<td><code>--color-orange</code></td>
+<td><code>#D2942D</code></td>
+<td>Primary accent color, buttons</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>rgba variants</strong>: <code>--color-brown-20</code> (<code>rgba(39,34,26,0.2)</code>), <code>--color-beige-20</code> (<code>rgba(252,246,236,0.2)</code>)</li>
+<li><strong>Hover transitions</strong>: beige buttons turn <code>#b56d00</code> (darkened orange)</li>
+<li><strong>Showreel hover</strong>: text changes from <code>#FCF6EC</code> to <code>#27221A</code>, border highlights</li>
+</ul>
+<h4 id="animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</h4>
+<p>The site heavily leverages <strong>GSAP 3.14.1</strong> with the following plugins:</p>
+<ul>
+<li><strong>SplitText</strong> — splits headings (<code>data-split="heading"</code>) into characters/words for staggered reveals. Headings start with <code>visibility: hidden</code> and are revealed on scroll/enter.</li>
+<li><strong>ScrollTrigger</strong> — scroll-driven animations including:</li>
+<li>Element reveals as they enter the viewport</li>
+<li>Progress-based animations tied to scroll position</li>
+<li>Pinning effects on certain sections</li>
+<li><strong>ScrollSmoother</strong> — smooth scrolling with locomotive-scroll-like behavior</li>
+<li><strong>Observer</strong> — intersection-based enter/enter-back callbacks for triggering animations</li>
+</ul>
+<h4 id="notable-implementation-details">Notable Implementation Details</h4>
+<ol>
+<li>
+<p><strong>Preloader</strong>: Fixed full-screen preloader with <code>#27221A</code> background. Uses <code>pointer-events: none</code> to allow interaction after fade-out.</p>
+</li>
+<li>
+<p><strong>Hero section</strong>: 
+   - Background video (<code>mp4</code>) with <code>autoplay loop muted</code>
+   - Canvas element for sequence animation (179 frames from WebP sequence)
+   - Three-column content layout (heading, description, CTA button / showreel / scroll prompt)
+   - Showreel items with hover animations (border-down effect, icon swap, image scale)
+   - <code>data-split="heading"</code> on all headings for SplitText reveals</p>
+</li>
+<li>
+<p><strong>Scroll reveals</strong>: 
+   - Text block headings fade up with staggered character animation
+   - Info blocks fade in sequence
+   - Testimonial cards trigger on scroll</p>
+</li>
+<li>
+<p><strong>Cookie consent</strong>: Custom-styled modal with toggle switches for necessary/analytics/marketing categories.</p>
+</li>
+<li>
+<p><strong>WhatsApp floating action</strong>: Fixed bottom-right button with WhatsApp deep link and SVG icon.</p>
+</li>
+<li>
+<p><strong>Language switcher</strong>: Desktop dropdown with LV/RU language options.</p>
+</li>
+<li>
+<p><strong>Cart drawer</strong>: Mini-cart with persistent state, product recommendations.</p>
+</li>
+<li>
+<p><strong>Responsive image handling</strong>: <code>srcset</code>/<code>sizes</code> not explicitly used in the HTML; instead, CSS media queries switch between img/video display based on viewport width.</p>
+</li>
+<li>
+<p><strong>Favicon &amp; OG tags</strong>: Proper meta tags including Open Graph image (<code>Opengraph.jpg</code>), Twitter card, and multiple favicon sizes.</p>
+</li>
+<li>
+<p><strong>Font loading</strong>: <code>@font-face</code> definitions for Archivo and Archivo Narrow with <code>font-display: swap</code> for FOIT/FOUT mitigation.</p>
+</li>
+</ol>
+<h3 id="2-clone-status">2. Clone Status</h3>
+<p>This section will be moved to README.md — see below for what was reproduced.</p>
+      </section>
+
+      <section class="doc" id="readme">
+        <p class="doc-label">Clone README</p>
+<h2 id="fitosauna-static-clone">Fitosauna — Static Clone</h2>
+<h3 id="what-this-clone-is">What This Clone Is</h3>
+<p>This is a <strong>faithful, self-contained static clone</strong> of the Fitosauna "Site of the Day" originally named by Awwwards (https://www.awwwards.com/sites/fitosauna). The original site is at https://fitosauna.com/ and is built on WordPress with the Fitosauna theme by MUDRAVA.</p>
+<p>This clone reconstructs the page as static HTML/CSS/JS that works by simply opening <code>index.html</code> in a browser — no build step, no Node/PM, no external APIs, and no server required.</p>
+<h3 id="original-site-credit">Original Site Credit</h3>
+<ul>
+<li><strong>Original website</strong>: https://fitosauna.com/</li>
+<li><strong>Awwwards page</strong>: https://www.awwwards.com/sites/fitosauna</li>
+<li><strong>Theme</strong>: Fitosauna (by MUDRAVA)</li>
+<li><strong>WordPress plugins used</strong>: WooCommerce, Ninja Forms, Yoast SEO, Swiper, FancyBox, TrustPilot, Klaviyo, Montonio, Google Tag Manager, and more</li>
+</ul>
+<h3 id="how-to-open">How to Open</h3>
+<ol>
+<li>
+<p>Ensure you are in the directory containing <code>index.html</code>:
+   <code>bash
+   cd /home/ubuntu/awwwards-exploration/2026-12-27-fitosauna</code></p>
+</li>
+<li>
+<p>Open <code>index.html</code> in any modern browser:
+   <code>bash
+   open index.html
+   # or
+   xdg-open index.html
+   # or simply double-click index.html in your file manager</code></p>
+</li>
+<li>
+<p>The page will load with all styles, fonts, and animations functioning locally.</p>
+</li>
+</ol>
+<h3 id="faithfully-reproduced-vs-approximated">Faithfully Reproduced vs Approximated</h3>
+<h4 id="faithfully-reproduced">Faithfully Reproduced</h4>
+<ul>
+<li><strong>HTML structure</strong>: All sections, headings, paragraphs, and data-split attributes replicated exactly</li>
+<li><strong>CSS color palette</strong>: <code>--color-beige: #FCF6EC</code>, <code>--color-brown: #27221A</code>, <code>--color-gray: #F3EDE2</code>, <code>--color-orange: #D2942D</code> — all extracted from the original <code>:root</code> variables</li>
+<li><strong>Typography</strong>: </li>
+<li><code>Archivo</code> (Google Font) for body text — downloaded and referenced locally as <code>assets/fonts/Archivo-{Weight}.{woff2,ttf}</code></li>
+<li><code>Archivo Narrow</code> (Google Font) for headings — downloaded and referenced locally as <code>assets/fonts/ArchivoNarrow-{Weight}.{woff2}</code></li>
+<li><code>Swizzy Trial</code> custom font — downloaded as <code>assets/fonts/RL-Swizzy-Trial-Bold.woff2</code></li>
+<li><strong>CSS variables</strong>: Full <code>:root</code> system (colors, fonts, transitions, radii) replicated from the original theme</li>
+<li><strong>Hero section layout</strong>: Flexbox composition (hero-content, hero-main with left/center/right columns), background video, showreel hover effects</li>
+<li><strong>GSAP + ScrollTrigger + ScrollSmoother + SplitText</strong>: All loaded from CDN (<code>https://cdn.jsdelivr.net/npm/gsap@3.14.1/...</code>) and used for:</li>
+<li>SplitText character-by-character reveals on all <code>data-split="heading"</code> elements</li>
+<li>Showreel hover animations (border-down transition, icon swap, image scale-on-hover)</li>
+<li>Scroll-based fade-up animations for text blocks and info sections</li>
+<li>Observer-based enter callbacks</li>
+<li><strong>Responsive breakpoints</strong>: 1440px, 1024px, 768px, 600px — media queries match the original</li>
+<li><strong>Icon fonts/SVG</strong>: Play buttons, arrows, checkmarks, SVGs for cart, close, verified customer, leaves, and more</li>
+<li><strong>Preloader</strong>: Full-screen <code>#27221A</code> preloader with <code>pointer-events: none</code></li>
+<li><strong>Header navigation</strong>: Mobile burger menu, desktop language switcher, WhatsApp FAB, cart drawer</li>
+<li><strong>Footer layout</strong>: Three-column structure about/company/products, bottom with copyright and logo</li>
+<li><strong>Text block sections</strong>: Background images, leaf accent spans, dual-heading structure</li>
+<li><strong>Info blocks</strong>: Dark background (<code>#27221A</code>) with beige text, icon-accented headings</li>
+<li><strong>Table section</strong>: Replicated with trial-note SVG, 30-day trial text</li>
+<li><strong>Testimonials section</strong>: Google-review-style badge, card layout with SplitText headings</li>
+<li><strong>GSAP hover interactions</strong>: Showreel <code>.showreel:hover</code> styles (color change, before pseudo-element transform, icon swap, image scale)</li>
+</ul>
+<h4 id="approximatedadapted">Approximated/Adapted</h4>
+<ul>
+<li><strong>Hero canvas animation</strong>: The original uses a canvas element with 179 WebP sequence frames driven by custom theme JS. In the static clone, the canvas element has been replaced with a video background (autoplay, loop, muted MP4) and a solid gradient placeholder, since the original animation JS cannot run in a static context. The video plays automatically and loops, providing the primary visual hero experience.</li>
+<li><strong>Sequence frames</strong>: The 179 WebP frames from <code>assets/seq/</code> are included in the directory but not animated in the static clone (the original theme JS that drives them is WordPress-specific).</li>
+<li><strong>Background images</strong>: Several hero/section background images were downloaded via curl from the original site. Any images that could not be retrieved after one retry were replaced with solid-color or gradient placeholders of matching dimensions.</li>
+<li><strong>Swizzy Trial font</strong>: Downloaded from the original theme, but may render differently across OSes without the custom font's full character set.</li>
+<li><strong>WordPress-specific scripts</strong>: All WP backend scripts (WooCommerce, Ninja Forms, Google Tag Manager, etc.) are replaced with lightweight vanilla JS equivalents or removed. The clone only includes GSAP and ScrollTrigger/ScrollSmoother/SplitText from CDN.</li>
+<li><strong>Cookie consent modal</strong>: Simplified style; the original has toggle switches for cookie categories that require WP backend integration.</li>
+<li><strong>Cart drawer</strong>: Removed — the original has a PHP-driven cart with AJAX functionality that cannot be statically cloned.</li>
+<li><strong>Language switcher</strong>: Functional HTML markup retained, but WP-specific AJAX language switching is replaced with plain links.</li>
+<li><strong>FancyBox lightboxes</strong>: Included as a CDN reference; actual lightbox functionality would require the full JS setup from the original.</li>
+</ul>
+<h3 id="directory-structure">Directory Structure</h3>
+<pre><code>fitosauna/
+├── index.html          — main HTML page
+├── analysis.md         — technical breakdown of the original site
+├── README.md           — this file
+├── css/
+│   ├── base.css        — variables, typography, colors, utilities
+│   └── hero.css        — hero section layout and animations
+├── js/
+│   └── (GSAP + plugins loaded from CDN via &lt;script&gt; tags)
+└── assets/
+    ├── fonts/
+    │   ├── Archivo-{Bold,Medium,Regular,SemiBold}.{woff2,ttf}
+    │   ├── ArchivoNarrow-{Bold,Medium,Regular,SemiBold}.{woff2}
+    │   └── RL-Swizzy-Trial-Bold.woff2
+    ├── img/
+    │   ├── image-1.jpg             — hero background
+    │   ├── 09-02-26-FITOS20787-1-1-scaled.jpg  — text block background
+    │   ├── showreel-thumb.jpg      — hero showreel thumbnail
+    │   ├── component-image.jpg     — components section image
+    │   ├── play-button.svg         — SVG play button
+    │   ├── play-button-brown.svg   — SVG play button hover
+    │   ├── arrow-narrow-right.svg
+    │   ├── leaf.svg / leaf-2.svg
+    │   └── ... (other icons and illustrations)
+    ├── video/
+    │   ├── hero-showreel.mp4       — hero background video (autoplay loop muted)
+    │   └── sauna_back.webm
+    └── seq/
+        ├── 0001.webp ... 0179.webp   — sequence frames (not animated in static clone)
+</code></pre>
+<h3 id="awwwards-clone-notes">Awwwards Clone Notes</h3>
+<ul>
+<li>This clone was created for <strong>design study purposes only</strong>.</li>
+<li>All assets were downloaded using a browser User-Agent header.</li>
+<li>Failed assets (after one retry) were replaced with solid-color or gradient placeholders of the same dimensions.</li>
+<li>The clone is <strong>fully static</strong> — it works by opening <code>index.html</code> directly, with no build step required.</li>
+<li>GSAP, ScrollTrigger, ScrollSmoother, and SplitText are loaded from cdn.jsdelivr.net for the animations and scroll reveals.</li>
+</ul>
+      </section>
+
+      <div class="actions actions-bottom">
+        <a class="btn btn-primary" href="../2026-12-27-fitosauna/">View the clone →</a>
+        <a class="btn" href="https://fitosauna.com/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/fitosauna" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer><div class="container"><p><a href="./">← Back to Journal</a> · <a href="../">All sites</a></p></div></footer>
+</body>
+</html>

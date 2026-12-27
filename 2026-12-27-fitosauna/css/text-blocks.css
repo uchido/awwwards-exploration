@@ -1,0 +1,120 @@
+/* Fitosauna — text-blocks
+   Extracted & reorganised from the original theme stylesheet (custom.css),
+   URLs rewritten to local assets/. Original design by MUDRAVA for Fitosauna. */
+
+
+
+.text-blocks {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+
+.text-blocks .text-block {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+
+@media screen and (max-width: 768px) {
+  .text-blocks .text-block:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(52, 44, 31, 0.3215686275);
+    z-index: 2;
+  }
+}
+
+
+.text-blocks .text-block_bg {
+  width: 100%;
+  height: 140%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  object-fit: cover;
+}
+
+
+@media screen and (max-width: 768px) {
+  .text-blocks .text-block_bg {
+    object-position: 67% 50%;
+  }
+}
+
+
+.text-blocks .text-block h2 {
+  max-width: 40.625rem;
+  text-align: center;
+  margin: 0 auto;
+  color: #FCF6EC;
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+  z-index: 3;
+  padding: 0rem 1rem;
+}
+
+
+@media screen and (min-width: 1440px) {
+  .text-blocks .text-block h2 {
+    max-width: 45.139vw;
+  }
+}
+
+
+.text-blocks .text-block h2.txt-1 {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+.text-blocks .text-block h2 span {
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 2.1875rem;
+  height: 2.1875rem;
+  display: inline-block;
+}
+
+
+@media screen and (max-width: 1024px) {
+  .text-blocks .text-block h2 span {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+  .text-blocks .text-block h2 span {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+
+.text-blocks .text-block h2 span.leaf {
+  background-image: url("../assets/img/leaf.svg");
+}
+
+
+.text-blocks .text-block h2 span.leaf-2 {
+  background-image: url("../assets/img/leaf-2.svg");
+}
