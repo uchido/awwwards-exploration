@@ -1,0 +1,115 @@
+[
+  {
+    "sel": "body",
+    "font-family": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro Text\", \"Inter Variable\", Inter, system-ui, sans-serif",
+    "font-size": "15px",
+    "line-height": "22.5px",
+    "color": "rgb(22, 22, 21)",
+    "background-color": "rgb(255, 255, 255)",
+    "rect": {
+      "x": 0,
+      "y": -12617,
+      "w": 1920,
+      "h": 13750
+    }
+  },
+  {
+    "sel": "h1",
+    "font-size": "15px",
+    "line-height": "22.5px",
+    "font-weight": "400",
+    "letter-spacing": "-0.21px",
+    "color": "rgb(22, 22, 21)",
+    "rect": {
+      "x": 374,
+      "y": -12537,
+      "w": 283,
+      "h": 45
+    }
+  },
+  {
+    "sel": "[data-hero] p",
+    "font-size": "15px",
+    "line-height": "22.5px",
+    "color": "rgb(138, 138, 133)",
+    "rect": {
+      "x": 1234,
+      "y": -12454,
+      "w": 300,
+      "h": 45
+    }
+  },
+  {
+    "sel": ".wrap",
+    "max-width": "1408px",
+    "padding-left": "56px",
+    "padding-right": "56px",
+    "rect": {
+      "x": 256,
+      "y": -12617,
+      "w": 1408,
+      "h": 1080
+    }
+  },
+  {
+    "sel": "[data-hero]",
+    "display": "grid",
+    "grid-template-columns": "904px 352px",
+    "grid-template-rows": "137px 608px 215px",
+    "padding-top": "80px",
+    "padding-bottom": "40px",
+    "gap": "normal 40px",
+    "rect": {
+      "x": 256,
+      "y": -12617,
+      "w": 1408,
+      "h": 1080
+    }
+  },
+  {
+    "sel": "[data-site-header]",
+    "padding-top": "12px",
+    "gap": "8px",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 52
+    }
+  },
+  null,
+  {
+    "sel": ".glass-carousel",
+    "height": "736px",
+    "rect": {
+      "x": 0,
+      "y": -11108,
+      "w": 1920,
+      "h": 736
+    }
+  },
+  {
+    "sel": "[data-dial-face]",
+    "width": "0px",
+    "height": "0px",
+    "background-color": "rgb(245, 245, 242)",
+    "rect": {
+      "x": 960,
+      "y": -4087,
+      "w": 0,
+      "h": 0
+    }
+  },
+  {
+    "sel": "footer",
+    "font-size": "13px",
+    "padding-top": "40px",
+    "padding-bottom": "40px",
+    "rect": {
+      "x": 256,
+      "y": 1033,
+      "w": 1408,
+      "h": 100
+    }
+  }
+]

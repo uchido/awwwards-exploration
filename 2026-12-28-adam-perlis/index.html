@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I design and build apps. Fifteen years leading design for Google, Microsoft, Amazon, Meta and Verizon. Now I make the whole thing, from the idea to the App Store.">
+  <title>Adam Perlis — I design and build apps</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Adam Perlis — I design and build apps">
+  <meta property="og:description" content="I design and build apps. Fifteen years leading design for Google, Microsoft, Amazon, Meta and Verizon.">
+  <meta property="og:image" content="https://adamperlis.com/og.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Intro overlay -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-inner">
+      <div class="intro-term">
+        <div class="intro-term-chrome" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="intro-line dim">adam@perlis ~ zsh</p>
+        <p class="intro-line dim"># best with sound on</p>
+        <p class="intro-line"><span class="dim">~ $</span> <span id="typed-cmd"></span><span class="caret" id="caret"></span></p>
+        <div class="intro-output" id="intro-output">
+          <p class="dim hidden-line">Need to install the following packages:</p>
+          <p class="dim hidden-line">&nbsp;&nbsp;@adamperlis/start@2026.12.16</p>
+          <p class="dim hidden-line">Ok to proceed? (y) y</p>
+          <p class="dim hidden-line">&nbsp;</p>
+          <p class="hidden-line"><span class="check">✔</span> <span class="col dim">designer</span><span>TIME · AKQA · AT&amp;T · Google</span></p>
+          <p class="hidden-line"><span class="check">✔</span> <span class="col dim">shipped</span><span>Walkie · Gaia · B150 · Titan · Open</span></p>
+          <p class="hidden-line"><span class="check">✔</span> <span class="col dim">skills</span><span>video-skills · adam-plugins · awwwards-motion +5</span></p>
+        </div>
+      </div>
+      <div class="intro-actions">
+        <div class="sound-toggle" id="sound-toggle">
+          <span class="sound-label">
+            <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-4v13L7 14.5H4z" fill="currentColor" stroke="none"></path><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"></path></svg>
+            Sound
+          </span>
+          <button type="button" class="pill-btn" data-sound="on" aria-pressed="false">On</button>
+          <button type="button" class="pill-btn active" data-sound="off" aria-pressed="true">Off</button>
+        </div>
+        <button type="button" class="skip-intro" id="skip-intro">Skip intro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <a href="#" class="header-btn" aria-label="Home" id="home-btn">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 12 4.5l7.5 6"></path><path d="M6.5 9.5v9h11v-9"></path><path d="M10.25 18.5v-4.25h3.5v4.25"></path></svg>
+    </a>
+    <button type="button" class="header-btn" id="sound-btn" aria-label="Buddy's voice" aria-pressed="true">
+      <svg class="icon icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-4v13L7 14.5H4z" fill="currentColor" stroke="none"></path><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"></path></svg>
+      <svg class="icon icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-4v13L7 14.5H4z" fill="currentColor" stroke="none"></path><path d="M16 9.5l5 5M21 9.5l-5 5"></path></svg>
+    </button>
+    <button type="button" class="header-pill" id="header-skip">Skip intro</button>
+  </header>
+
+  <!-- Awwwards ribbon -->
+  <div id="awwwards" class="awwwards-ribbon">
+    <a href="https://www.awwwards.com/sites/adam-perlis" target="_blank" rel="noopener" aria-label="Awwwards Site of the Day">
+      <svg width="53.08" height="171.358" viewBox="0 0 53.08 171.358" aria-hidden="true">
+        <path fill="#E73C37" d="M0 0h53.08v171.358H0z"></path>
+        <g fill="#fff"><path d="M30.016 151.575a3.599 3.599 0 0 1-2.484 1.878l-.965-1.535c.623-.155 1.126-.401 1.506-.737.38-.337.57-.768.57-1.293 0-.4-.101-.722-.301-.966-.199-.242-.504-.365-.912-.365-.254 0-.478.083-.674.249a2.423 2.423 0 0 0-.511.62c-.146.249-.331.603-.556 1.061l-.204.424c-.293.584-.66 1.052-1.104 1.403-.443.351-1.011.525-1.703.525-.516 0-.983-.119-1.402-.357-.42-.239-.748-.575-.986-1.009s-.357-.929-.357-1.483c0-1.413.619-2.378 1.855-2.895l.979 1.535c-.721.253-1.082.706-1.082 1.359 0 .282.09.526.271.73.182.205.402.308.665.308s.495-.091.694-.271a2.51 2.51 0 0 0 .512-.657c.141-.258.324-.631.548-1.118.224-.478.454-.879.687-1.206a2.76 2.76 0 0 1 .914-.803c.375-.211.83-.315 1.367-.315.613 0 1.152.139 1.614.417.463.278.819.665 1.067 1.162s.373 1.062.373 1.695a3.545 3.545 0 0 1-.381 1.644M21.627 145.02a1.13 1.13 0 0 1-.833.336c-.332 0-.61-.111-.834-.336s-.336-.502-.336-.833c0-.332.112-.608.336-.833s.502-.337.834-.337c.331 0 .608.112.833.337s.336.501.336.833c0 .331-.111.608-.336.833m1.285-1.74h7.367v1.812h-7.367v-1.812zM29.709 140.226c-.458.479-1.135.716-2.031.716h-3.216v1.141h-1.55v-1.141H21.07l-1.139-1.812h2.98v-1.945h1.55v1.945h3.187c.438 0 .748-.081.928-.242.181-.16.27-.402.27-.723 0-.244-.057-.479-.175-.702l1.462-.424c.176.38.264.779.264 1.198-.001.849-.23 1.511-.688 1.989M29.833 134.72a3.333 3.333 0 0 1-1.433 1.169c-.579.249-1.182.373-1.805.373s-1.225-.124-1.805-.373a3.347 3.347 0 0 1-1.434-1.169c-.375-.531-.563-1.196-.563-1.995 0-.77.184-1.413.549-1.93a3.282 3.282 0 0 1 1.381-1.14 4.239 4.239 0 0 1 1.711-.365h.746v5.072a1.796 1.796 0 0 0 1.168-.49c.332-.307.496-.724.496-1.249 0-.41-.092-.753-.277-1.031-.185-.277-.473-.528-.862-.753l.542-1.462c.691.303 1.223.724 1.592 1.265.371.541.557 1.235.557 2.083 0 .798-.188 1.463-.563 1.995m-4.085-3.574c-.41.088-.746.261-1.009.519s-.394.611-.394 1.06c0 .429.135.784.408 1.067s.604.458.994.526v-3.172zM29.898 122.64c-.33.565-.783.996-1.359 1.294-.574.297-1.221.445-1.943.445-.721 0-1.369-.148-1.943-.445-.576-.298-1.029-.729-1.36-1.294s-.496-1.232-.496-2.002c0-.771.165-1.438.496-2.003a3.301 3.301 0 0 1 1.36-1.293c.574-.298 1.223-.446 1.943-.446.723 0 1.369.148 1.943.446a3.293 3.293 0 0 1 1.359 1.293c.332.564.497 1.232.497 2.003.001.769-.165 1.436-.497 2.002m-1.703-3.347c-.433-.331-.967-.497-1.6-.497s-1.167.166-1.602.497c-.433.33-.649.778-.649 1.345 0 .564.217 1.013.649 1.344.435.332.969.498 1.602.498s1.167-.166 1.6-.498c.435-.331.65-.779.65-1.344.001-.567-.215-1.015-.65-1.345M24.462 115.16v.936h-1.55v-.936h-.381c-.866 0-1.516-.227-1.95-.68-.433-.453-.649-1.074-.649-1.863 0-.556.096-1.014.291-1.374l1.463.396a2.238 2.238 0 0 0-.205.876c0 .556.307.834.92.834h.512v-1.55h1.55v1.55h5.817v1.812h-5.818zM29.709 105.543c-.458.479-1.135.717-2.031.717h-3.216v1.14h-1.55v-1.14H21.07l-1.139-1.813h2.98v-1.944h1.55v1.944h3.187c.438 0 .748-.081.928-.241.181-.16.27-.402.27-.724 0-.244-.057-.478-.175-.702l1.462-.424c.176.38.264.78.264 1.199-.001.848-.23 1.51-.688 1.988M19.931 101.104v-1.812h4.166a2.805 2.805 0 0 1-.942-.973 2.622 2.622 0 0 1-.358-1.367c0-.711.188-1.271.562-1.681.376-.409.93-.614 1.66-.614h5.262v1.813H25.66c-.449 0-.779.09-.994.27-.215.181-.321.455-.321.826 0 .292.103.57.308.833.204.263.516.478.936.644.418.166.945.249 1.578.249h3.113v1.812H19.931zM29.833 91.469a3.333 3.333 0 0 1-1.433 1.169 4.545 4.545 0 0 1-3.61 0 3.345 3.345 0 0 1-1.433-1.169c-.375-.532-.563-1.197-.563-1.995 0-.771.184-1.413.549-1.93a3.284 3.284 0 0 1 1.381-1.141 4.239 4.239 0 0 1 1.711-.365h.746v5.072c.446-.02.838-.183 1.168-.49.332-.307.496-.724.496-1.249 0-.409-.092-.753-.277-1.03-.185-.278-.473-.529-.862-.753l.542-1.462c.691.302 1.223.724 1.592 1.265.371.541.557 1.234.557 2.083-.001.797-.189 1.463-.564 1.995m-4.085-3.574c-.41.088-.746.261-1.009.519-.263.259-.394.611-.394 1.061 0 .428.135.784.408 1.066s.604.458.994.526v-3.172zM20.047 80.572V77.37c0-.847.187-1.631.557-2.353.369-.721.938-1.303 1.703-1.746.764-.444 1.717-.665 2.857-.665 1.139 0 2.092.221 2.857.665.764.443 1.332 1.025 1.701 1.746.371.722.557 1.506.557 2.353v3.202H20.047zm8.478-2.601c0-.975-.251-1.791-.753-2.448-.501-.658-1.372-.987-2.608-.987-1.238 0-2.107.329-2.609.987-.502.657-.754 1.474-.754 2.448v.701h6.725v-.701zM29.812 70.685c-.39.419-.94.628-1.651.628-.731 0-1.315-.277-1.754-.833s-.658-1.306-.658-2.251v-1.286h-.321c-.36 0-.631.122-.812.365s-.271.551-.271.921c0 .633.282 1.059.849 1.271l-.352 1.535a2.326 2.326 0 0 1-1.484-.943c-.374-.512-.562-1.133-.562-1.863 0-.984.261-1.747.782-2.288.521-.54 1.289-.812 2.302-.812h4.399v1.492l-.936.19c.702.573 1.052 1.33 1.052 2.265.001.653-.194 1.19-.583 1.609m-1.382-3.246c-.277-.332-.645-.497-1.104-.497h-.146v1.213c0 .4.078.709.233.929.156.219.395.328.717.328a.655.655 0 0 0 .519-.227c.132-.151.197-.348.197-.592a1.742 1.742 0 0 0-.416-1.154M29.812 61.639l-6.9 2.674v-1.827l4.619-1.711-4.619-1.607v-1.813l10.349 3.801v1.754zM35.481 17.006l-4.782 14.969h-3.266l-2.584-9.682-2.584 9.682h-3.267l-4.783-14.969h3.713l2.674 10.275 2.525-10.275h3.444l2.525 10.275 2.674-10.275zM37.979 27.163c1.426 0 2.496 1.069 2.496 2.495 0 1.425-1.07 2.495-2.496 2.495s-2.494-1.07-2.494-2.495c-.001-1.426 1.068-2.495 2.494-2.495"></path></g>
+      </svg>
+    </a>
+  </div>
+  <main class="page-main">
+    <!-- Hero -->
+    <section class="hero wrap" id="top" data-waypoint="Intro">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-intro">
+            <img src="assets/brand/adam-avatar.webp" alt="Adam Perlis" class="avatar" width="112" height="112" decoding="async">
+            <div class="hero-intro-copy">
+              <h1 class="hero-title">
+                <span class="reveal-line">Hello, I'm Adam.</span>
+                <span class="reveal-line muted">I design and build apps.</span>
+              </h1>
+              <div class="buddy-seat is-inline" aria-hidden="true">
+                <span class="buddy-dot"></span>
+                <p class="buddy-say"><span>He</span> <span>built</span> <span>me</span> <span>with</span> <span>Claude</span> <span>Code,</span> <span>Codex</span> <span>and</span> <span>a</span> <span>little</span> <span>bit</span> <span>of</span> <span>love.</span> <span>Mostly</span> <span>the</span> <span>first</span> <span>two.</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <div class="hero-frame" id="hero-frame">
+            <div class="liquid-metal hero-metal" id="hero-metal" aria-hidden="true">
+              <img src="assets/brand/a-liquid.png" alt="" class="liquid-img liquid-a">
+              <img src="assets/brand/icon-liquid.png" alt="" class="liquid-img liquid-b">
+            </div>
+            <div class="hero-shine" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <p class="hero-bio reveal">Fifteen years leading design for clients like Google, Microsoft, Amazon, Meta and Verizon.</p>
+          <p class="hero-bio muted reveal">Formerly Head of Product Design at TIME, AKQA, B-Reel and BASIC/DEPT®. Founder of Academy, Walkie, B150 and Gaia. Speaker at SXSW, Web Summit and more.</p>
+          <div class="hero-cta reveal">
+            <a class="btn-primary magnetic" href="https://adamperlis.com/contact/" target="_blank" rel="noopener" data-magnetic="0.2">
+              <span>Contact</span>
+            </a>
+            <a class="link-arrow" href="https://adamperlis.com/work/" target="_blank" rel="noopener">See the work <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-footer">
+        <a class="press-card reveal" href="https://tympanus.net/codrops/2026/12/14/adam-perlis-if-you-speak-design/" target="_blank" rel="noopener" data-cursor-label="Read on Codrops">
+          <span class="press-thumb">
+            <img src="assets/codrops-matter-of-making.webp" alt="" loading="lazy" decoding="async" width="224" height="118">
+          </span>
+          <span class="press-copy">
+            <span class="press-title">If You Speak Design</span>
+            <span class="press-meta">Featured on Codrops <span class="arrow">↗</span></span>
+          </span>
+        </a>
+
+        <div class="hero-note">
+          <a class="press-card press-card-small reveal" href="https://x.com/AdamPerlis/status/2109643045113045059" target="_blank" rel="noopener">
+            <span class="press-thumb square">
+              <img src="assets/personal-software.webp" alt="" loading="lazy" decoding="async" width="128" height="128">
+            </span>
+            <span class="press-copy">
+              <span class="press-title">Why I stopped buying software</span>
+              <span class="press-meta">The era of personal software <span class="arrow">↗</span></span>
+            </span>
+          </a>
+          <div class="buddy-seat is-center" aria-hidden="true">
+            <span class="buddy-dot"></span>
+            <p class="buddy-say"><span>His</span> <span>words.</span> <span>The</span> <span>long</span> <span>version’s</span> <span>in</span> <span>his</span> <span>article,</span> <span>just</span> <span>above</span> <span>me.</span> <span>I</span> <span>could</span> <span>read</span> <span>that</span> <span>too,</span> <span>but</span> <span>I’m</span> <span>going</span> <span>to</span> <span>need</span> <span>an</span> <span>espresso</span> <span>first.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apps in motion film -->
+    <section class="film-section" data-waypoint="The apps in motion">
+      <div class="film-frame">
+        <video class="film-video" poster="assets/videos/apps-film.jpg" muted loop playsinline preload="metadata" data-lazy-video aria-label="My apps in motion, each interface rebuilt in code from its own source">
+          <source src="assets/videos/apps-film.mp4" type="video/mp4">
+        </video>
+        <button class="film-play" id="film-play" aria-label="Play reel">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+        </button>
+      </div>
+      <div class="wrap film-chat">
+        <div class="buddy-seat is-chat" aria-hidden="true">
+          <span class="buddy-dot"></span>
+          <p class="buddy-say"><span>His</span> <span>apps</span> <span>and</span> <span>client</span> <span>work</span> <span>in</span> <span>one</span> <span>reel.</span> <span>I’ve</span> <span>watched</span> <span>it</span> <span>four</span> <span>hundred</span> <span>times.</span> <span>I</span> <span>don’t</span> <span>get</span> <span>out</span> <span>much.</span></p>
+        </div>
+      </div>
+    </section>
+    <!-- Logo Dial / Select client work -->
+    <section class="dial-section" id="dial-section" data-waypoint="Select client work" aria-labelledby="dial-title">
+      <div class="dial-sticky">
+        <div class="dial-stage">
+          <div class="dial-wheel" id="dial-wheel" aria-hidden="true">
+            <div class="dial-face"></div>
+            <svg class="dial-ring" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+              <circle cx="50" cy="50" r="49.5" fill="none" stroke="currentColor"></circle>
+            </svg>
+            <div class="dial-items" id="dial-items">
+              <span class="dial-item">Google</span>
+              <span class="dial-tick"></span>
+              <span class="dial-item">Verizon</span>
+              <span class="dial-tick"></span>
+              <span class="dial-item">Time Inc.</span>
+              <span class="dial-tick"></span>
+              <span class="dial-item">Microsoft</span>
+              <span class="dial-tick"></span>
+              <span class="dial-item">Amazon</span>
+              <span class="dial-tick"></span>
+              <span class="dial-item">Airbnb</span>
+              <span class="dial-tick"></span>
+              <span class="dial-item">LG</span>
+              <span class="dial-tick"></span>
+              <span class="dial-item">Working Not Working</span>
+              <span class="dial-tick"></span>
+              <span class="dial-item">Wish</span>
+              <span class="dial-tick"></span>
+              <span class="dial-item">Chief</span>
+              <span class="dial-tick"></span>
+            </div>
+          </div>
+
+          <div class="dial-buddy" aria-hidden="true">
+            <div class="buddy-seat is-center">
+              <span class="buddy-dot"></span>
+              <p class="buddy-say"><span>Keep</span> <span>scrolling</span> <span>and</span> <span>watch</span> <span>it</span> <span>spin!</span> <span>I’ll</span> <span>shout</span> <span>the</span> <span>names.</span> <span>Professionally.</span></p>
+            </div>
+          </div>
+
+          <div class="dial-needle" aria-hidden="true"></div>
+
+          <div class="dial-carousel" id="dial-carousel" aria-hidden="true">
+            <div class="dial-card-stack">
+              <div class="dial-card" data-index="0">
+                <img class="dial-card-media" src="assets/videos/google.jpg" alt="" loading="lazy">
+              </div>
+              <div class="dial-card" data-index="1">
+                <img class="dial-card-media" src="assets/videos/verizon.jpg" alt="" loading="lazy">
+              </div>
+              <div class="dial-card" data-index="2">
+                <img class="dial-card-media" src="assets/videos/time.jpg" alt="" loading="lazy">
+              </div>
+              <div class="dial-card" data-index="3">
+                <img class="dial-card-media" src="assets/videos/microsoft.jpg" alt="" loading="lazy">
+              </div>
+              <div class="dial-card" data-index="4">
+                <img class="dial-card-media" src="assets/videos/amazon.jpg" alt="" loading="lazy">
+              </div>
+              <div class="dial-card" data-index="5">
+                <div class="dial-card-media dial-card-placeholder airbnb-placeholder">
+                  <img src="assets/clients/airbnb.svg" alt="" class="placeholder-logo">
+                </div>
+              </div>
+              <div class="dial-card" data-index="6">
+                <img class="dial-card-media" src="assets/videos/lg.jpg" alt="" loading="lazy">
+              </div>
+              <div class="dial-card" data-index="7">
+                <img class="dial-card-media" src="assets/videos/working-not-working.jpg" alt="" loading="lazy">
+              </div>
+              <div class="dial-card" data-index="8">
+                <img class="dial-card-media" src="assets/videos/wish.jpg" alt="" loading="lazy">
+              </div>
+              <div class="dial-card" data-index="9">
+                <img class="dial-card-media" src="assets/videos/chief.jpg" alt="" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <div class="dial-caption">
+            <p id="dial-title" class="dial-label">Select client work</p>
+            <div class="dial-logo-stage" aria-hidden="true">
+              <img src="assets/clients/google.svg" alt="" class="dial-logo active" data-logo="0" width="88" height="30">
+              <img src="assets/clients/verizon.svg" alt="" class="dial-logo" data-logo="1" width="105" height="25">
+              <img src="assets/clients/time-inc.svg" alt="" class="dial-logo" data-logo="2" width="89" height="29">
+              <img src="assets/clients/microsoft.svg" alt="" class="dial-logo" data-logo="3" width="111" height="24">
+              <img src="assets/clients/amazon.svg" alt="" class="dial-logo" data-logo="4" width="91" height="29">
+              <img src="assets/clients/airbnb.svg" alt="" class="dial-logo" data-logo="5" width="90" height="29">
+              <img src="assets/clients/lg.svg" alt="" class="dial-logo" data-logo="6" width="73" height="36">
+              <img src="assets/clients/working-not-working.svg" alt="" class="dial-logo" data-logo="7" width="129" height="20">
+              <img src="assets/clients/wish.svg" alt="" class="dial-logo" data-logo="8" width="86" height="30">
+              <img src="assets/clients/chief.svg" alt="" class="dial-logo" data-logo="9" width="71" height="37">
+            </div>
+            <p class="dial-detail" id="dial-detail">UX Director at BASIC/DEPT®, 2021</p>
+          </div>
+
+          <div class="dial-knob" aria-hidden="true">
+            <div class="dial-knob-inner"></div>
+          </div>
+        </div>
+      </div>
+      <ul class="sr-only">
+        <li data-detail="UX Director at BASIC/DEPT®, 2021">Google</li>
+        <li data-detail="Head of UX at AKQA, 2020">Verizon</li>
+        <li data-detail="Head of Design at TIME, 2017">Time Inc.</li>
+        <li data-detail="">Microsoft</li>
+        <li data-detail="">Amazon</li>
+        <li data-detail="">Airbnb</li>
+        <li data-detail="">LG</li>
+        <li data-detail="">Working Not Working</li>
+        <li data-detail="">Wish</li>
+        <li data-detail="">Chief</li>
+      </ul>
+    </section>
+    <!-- Logo train -->
+    <section class="train-section" data-waypoint="Clients" aria-labelledby="train-title">
+      <div class="wrap">
+        <div class="buddy-seat is-center" aria-hidden="true">
+          <span class="buddy-dot"></span>
+          <p class="buddy-say"><span>Thirty-four</span> <span>clients.</span> <span>He’d</span> <span>like</span> <span>you</span> <span>to</span> <span>know</span> <span>he’s</span> <span>very</span> <span>humble</span> <span>about</span> <span>it.</span></p>
+        </div>
+        <p id="train-title" class="section-eyebrow center">Everyone I've worked with</p>
+      </div>
+      <div class="train-marquee">
+        <div class="train-track" id="train-track">
+          <ul class="train-row">
+            <li><img src="assets/clients/google.svg" alt="Google" width="62" height="21"></li>
+            <li><img src="assets/clients/akqa.svg" alt="AKQA" width="52" height="25"></li>
+            <li><img src="assets/clients/verizon.svg" alt="Verizon" width="75" height="17"></li>
+            <li><img src="assets/clients/time-inc.svg" alt="Time Inc." width="63" height="21"></li>
+            <li><img src="assets/clients/att.svg" alt="AT&T" width="54" height="24"></li>
+            <li><img src="assets/clients/b-reel.svg" alt="B-Reel" width="82" height="16"></li>
+            <li><img src="assets/clients/basic-dept.svg" alt="BASIC/DEPT®" width="99" height="13"></li>
+            <li><img src="assets/clients/microsoft.svg" alt="Microsoft" width="78" height="17"></li>
+            <li><img src="assets/clients/amazon.svg" alt="Amazon" width="65" height="20"></li>
+            <li><img src="assets/clients/meta.svg" alt="Meta" width="74" height="18"></li>
+            <li><img src="assets/clients/airbnb.svg" alt="Airbnb" width="64" height="20"></li>
+            <li><img src="assets/clients/uber.svg" alt="Uber" width="61" height="21"></li>
+            <li><img src="assets/clients/hbo.svg" alt="HBO" width="57" height="23"></li>
+            <li><img src="assets/clients/american-express.svg" alt="American Express" width="36" height="34"></li>
+            <li><img src="assets/clients/under-armour.svg" alt="Under Armour" width="47" height="28"></li>
+            <li><img src="assets/clients/lg.svg" alt="LG" width="52" height="25"></li>
+            <li><img src="assets/clients/dish.svg" alt="DISH" width="61" height="22"></li>
+            <li><img src="assets/clients/grammarly.svg" alt="Grammarly" width="77" height="17"></li>
+            <li><img src="assets/clients/superhuman.svg" alt="Superhuman" width="94" height="14"></li>
+            <li><img src="assets/clients/flexport.svg" alt="Flexport" width="77" height="17"></li>
+            <li><img src="assets/clients/crunchbase.svg" alt="Crunchbase" width="95" height="14"></li>
+            <li><img src="assets/clients/invision.svg" alt="InVision" width="61" height="21"></li>
+            <li><img src="assets/clients/working-not-working.svg" alt="Working Not Working" width="91" height="14"></li>
+            <li><img src="assets/clients/wish.svg" alt="Wish" width="61" height="21"></li>
+            <li><img src="assets/clients/tory-burch.svg" alt="Tory Burch" width="81" height="16"></li>
+            <li><img src="assets/clients/cbre.svg" alt="CBRE" width="72" height="18"></li>
+            <li><img src="assets/clients/nyu-langone.svg" alt="NYU Langone Health" width="53" height="25"></li>
+            <li><img src="assets/clients/landor-fitch.svg" alt="Landor & Fitch" width="84" height="15"></li>
+            <li><img src="assets/clients/chief.svg" alt="Chief" width="50" height="26"></li>
+            <li><img src="assets/clients/superrare.svg" alt="SuperRare" width="80" height="16"></li>
+            <li><img src="assets/clients/twill.svg" alt="Twill" width="71" height="18"></li>
+            <li><img src="assets/clients/originate.svg" alt="Originate" width="75" height="17"></li>
+            <li><img src="assets/clients/hush.svg" alt="HUSH" width="33" height="34"></li>
+            <li><img src="assets/clients/doubleverify.svg" alt="DoubleVerify" width="50" height="26"></li>
+          </ul>
+          <ul class="train-row" aria-hidden="true">
+            <li><img src="assets/clients/google.svg" alt="" width="62" height="21"></li>
+            <li><img src="assets/clients/akqa.svg" alt="" width="52" height="25"></li>
+            <li><img src="assets/clients/verizon.svg" alt="" width="75" height="17"></li>
+            <li><img src="assets/clients/time-inc.svg" alt="" width="63" height="21"></li>
+            <li><img src="assets/clients/att.svg" alt="" width="54" height="24"></li>
+            <li><img src="assets/clients/b-reel.svg" alt="" width="82" height="16"></li>
+            <li><img src="assets/clients/basic-dept.svg" alt="" width="99" height="13"></li>
+            <li><img src="assets/clients/microsoft.svg" alt="" width="78" height="17"></li>
+            <li><img src="assets/clients/amazon.svg" alt="" width="65" height="20"></li>
+            <li><img src="assets/clients/meta.svg" alt="" width="74" height="18"></li>
+            <li><img src="assets/clients/airbnb.svg" alt="" width="64" height="20"></li>
+            <li><img src="assets/clients/uber.svg" alt="" width="61" height="21"></li>
+            <li><img src="assets/clients/hbo.svg" alt="" width="57" height="23"></li>
+            <li><img src="assets/clients/american-express.svg" alt="" width="36" height="34"></li>
+            <li><img src="assets/clients/under-armour.svg" alt="" width="47" height="28"></li>
+            <li><img src="assets/clients/lg.svg" alt="" width="52" height="25"></li>
+            <li><img src="assets/clients/dish.svg" alt="" width="61" height="22"></li>
+            <li><img src="assets/clients/grammarly.svg" alt="" width="77" height="17"></li>
+            <li><img src="assets/clients/superhuman.svg" alt="" width="94" height="14"></li>
+            <li><img src="assets/clients/flexport.svg" alt="" width="77" height="17"></li>
+            <li><img src="assets/clients/crunchbase.svg" alt="" width="95" height="14"></li>
+            <li><img src="assets/clients/invision.svg" alt="" width="61" height="21"></li>
+            <li><img src="assets/clients/working-not-working.svg" alt="" width="91" height="14"></li>
+            <li><img src="assets/clients/wish.svg" alt="" width="61" height="21"></li>
+            <li><img src="assets/clients/tory-burch.svg" alt="" width="81" height="16"></li>
+            <li><img src="assets/clients/cbre.svg" alt="" width="72" height="18"></li>
+            <li><img src="assets/clients/nyu-langone.svg" alt="" width="53" height="25"></li>
+            <li><img src="assets/clients/landor-fitch.svg" alt="" width="84" height="15"></li>
+            <li><img src="assets/clients/chief.svg" alt="" width="50" height="26"></li>
+            <li><img src="assets/clients/superrare.svg" alt="" width="80" height="16"></li>
+            <li><img src="assets/clients/twill.svg" alt="" width="71" height="18"></li>
+            <li><img src="assets/clients/originate.svg" alt="" width="75" height="17"></li>
+            <li><img src="assets/clients/hush.svg" alt="" width="33" height="34"></li>
+            <li><img src="assets/clients/doubleverify.svg" alt="" width="50" height="26"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- Testimonials -->
+    <section class="quotes-section" data-waypoint="What people say">
+      <div class="wrap quotes-header">
+        <div class="buddy-seat is-center" aria-hidden="true">
+          <span class="buddy-dot"></span>
+          <p class="buddy-say"><span>Real</span> <span>people</span> <span>wrote</span> <span>these.</span> <span>Unprompted.</span> <span>I</span> <span>checked.</span> <span>I</span> <span>have</span> <span>a</span> <span>lot</span> <span>of</span> <span>free</span> <span>time.</span></p>
+        </div>
+        <span class="pill-label"><span class="pill-num">02</span><span>What people say</span></span>
+      </div>
+
+      <div class="quotes-carousel" id="quotes-carousel">
+        <div class="quotes-stage">
+          <div class="quote-visuals">
+            <figure class="quote-visual active" data-quote="0">
+              <img src="assets/sergio-vilatimo.webp" alt="Sergio Vilatimo" loading="lazy">
+            </figure>
+            <figure class="quote-visual" data-quote="1">
+              <img src="assets/chris-hardtman.webp" alt="Chris Hardtman" loading="lazy">
+            </figure>
+            <figure class="quote-visual" data-quote="2">
+              <img src="assets/adam-fry-pierce.webp" alt="Adam Fry-Pierce" loading="lazy">
+            </figure>
+            <figure class="quote-visual" data-quote="3">
+              <img src="assets/lawrence-edmondson.webp" alt="Lawrence Edmondson" loading="lazy">
+            </figure>
+          </div>
+        </div>
+
+        <div class="wrap quotes-copy-wrap">
+          <div class="quotes-copy">
+            <figure class="quote-panel active" data-quote="0">
+              <blockquote>“Adam is a unicorn. A business leader that can slay a complex client presentation and a design powerhouse, not afraid of rolling up sleeves to finish that Sketch file deliverable.”</blockquote>
+              <figcaption><span class="q-name">Sergio Vilatimo</span> <span class="q-role">Creative Director at Airbnb, formerly Creative Partner at AKQA</span></figcaption>
+            </figure>
+            <figure class="quote-panel" data-quote="1">
+              <blockquote>“Adam is a master storyteller, who creates a narrative around everything he does. He evangelizes excellent product design practices, while bringing others along for the ride in an authentic and inclusive way.”</blockquote>
+              <figcaption><span class="q-name">Chris Hardtman</span> <span class="q-role">VP &amp; Head of Design, NBCU News Group Digital, formerly Time Inc.</span></figcaption>
+            </figure>
+            <figure class="quote-panel" data-quote="2">
+              <blockquote>“Adam has a knack to boil down complex UX and product design concepts into simple, digestible ideas. He is a great collaborator who elegantly moves through internal politics to accomplish shared objectives.”</blockquote>
+              <figcaption><span class="q-name">Adam Fry-Pierce</span> <span class="q-role">Former Chief of Staff, UX Leadership at Google, and Director of Design Community at InVision</span></figcaption>
+            </figure>
+            <figure class="quote-panel" data-quote="3">
+              <blockquote>“Adam is a very thoughtful manager and an empathetic human being. He's excellent at his craft and has a real passion for design and user experience. What I admire about him most is his management skills, especially as it relates to his emotional intelligence.”</blockquote>
+              <figcaption><span class="q-name">Lawrence Edmondson</span> <span class="q-role">Ex-CTO of The Barbarian Group, formerly Technical Director at AKQA</span></figcaption>
+            </figure>
+          </div>
+          <div class="quotes-controls">
+            <button type="button" class="quote-nav" id="quote-prev" aria-label="Previous quote">←</button>
+            <span class="quote-count" id="quote-count">1 / 4</span>
+            <button type="button" class="quote-nav" id="quote-next" aria-label="Next quote">→</button>
+          </div>
+        </div>
+      </div>
+
+      <figure class="academy-figure">
+        <div class="academy-media">
+          <video class="film-video" poster="assets/videos/academy-reel.jpg" muted loop playsinline preload="metadata" data-lazy-video aria-label="A reel of work from Academy">
+            <source src="assets/videos/academy-reel.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption class="wrap academy-caption">
+          <span>Academy, the company I founded</span>
+          <a href="https://academyux.com" target="_blank" rel="noopener" class="link-arrow subtle">academyux.com <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+    </section>
+    <!-- Explore -->
+    <section class="explore-section" data-waypoint="Explore">
+      <div class="wrap">
+        <div class="explore-header">
+          <div class="buddy-seat is-center" aria-hidden="true">
+            <span class="buddy-dot"></span>
+            <p class="buddy-say"><span>Pick</span> <span>a</span> <span>card,</span> <span>any</span> <span>card!</span> <span>I’ll</span> <span>come</span> <span>with</span> <span>you.</span> <span>Portability</span> <span>is</span> <span>my</span> <span>one</span> <span>skill.</span></p>
+          </div>
+          <span class="pill-label"><span class="pill-num">03</span><span>Explore</span></span>
+          <p class="explore-lead reveal">There's more on the other pages. <span class="muted">The apps, the free resources, how I can help, and the talks.</span></p>
+        </div>
+
+        <div class="explore-grid">
+          <a class="explore-card reveal" href="https://adamperlis.com/work/" target="_blank" rel="noopener">
+            <div class="explore-media">
+              <img src="assets/astro/work.ClzmXVDz_Z14RcXp.webp" alt="Work preview" loading="lazy" decoding="async" width="576" height="360">
+            </div>
+            <div class="explore-body">
+              <p class="explore-title">Work <span class="muted">· 11 apps · 34 clients</span></p>
+              <p class="explore-desc">Apps I've launched and am building, and fifteen years of client work.</p>
+              <div class="tag-row">
+                <span class="tag">Walkie</span>
+                <span class="tag">Gaia Baby Tracker</span>
+                <span class="tag">B150</span>
+                <span class="tag">Titan</span>
+              </div>
+              <span class="explore-link">Work <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <a class="explore-card reveal" href="https://adamperlis.com/resources/" target="_blank" rel="noopener">
+            <div class="explore-media">
+              <img src="assets/brand/a-liquid.png" alt="" loading="lazy" decoding="async" class="explore-art">
+              <div class="explore-art-label">Resources</div>
+            </div>
+            <div class="explore-body">
+              <p class="explore-title">Resources <span class="muted">· 14 free &amp; open source</span></p>
+              <p class="explore-desc">Skills, Omarchy themes and open-source tools, free for anyone to install.</p>
+              <div class="tag-row">
+                <span class="tag mono">video-skills</span>
+                <span class="tag mono">adam-plugins</span>
+                <span class="tag mono">Marvin</span>
+              </div>
+              <span class="explore-link">Resources <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <a class="explore-card reveal" href="https://adamperlis.com/services/" target="_blank" rel="noopener">
+            <div class="explore-media">
+              <img src="assets/videos/att.jpg" alt="AT&T work" loading="lazy" decoding="async">
+            </div>
+            <div class="explore-body">
+              <p class="explore-title">Services <span class="muted">· 6 ways to work together</span></p>
+              <p class="explore-desc">Have an app in mind? I can help you design it, build it and ship it.</p>
+              <div class="tag-row">
+                <span class="tag">App design &amp; build</span>
+                <span class="tag">UX &amp; design strategy</span>
+                <span class="tag">Brand design</span>
+              </div>
+              <span class="explore-link">Services <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <a class="explore-card reveal" href="https://adamperlis.com/about/" target="_blank" rel="noopener">
+            <div class="explore-media">
+              <img src="assets/astro/fifteen-seconds-2019-hall.Bdvi1wek_ZbXK2u.webp" alt="Fifteen Seconds conference" loading="lazy" decoding="async" width="576" height="384">
+            </div>
+            <div class="explore-body">
+              <p class="explore-title">About <span class="muted">· Talks &amp; press</span></p>
+              <p class="explore-desc">Talks at Web Summit, Fifteen Seconds and Tech Open Air.</p>
+              <div class="tag-row">
+                <span class="tag">Academy</span>
+                <span class="tag">BASIC/DEPT®</span>
+                <span class="tag">AKQA</span>
+                <span class="tag">B-Reel</span>
+              </div>
+              <span class="explore-link">About <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / Let's talk -->
+    <section class="contact-section wrap" data-waypoint="Let's talk">
+      <div class="buddy-seat" aria-hidden="true">
+        <span class="buddy-dot"></span>
+        <p class="buddy-say"><span>That’s</span> <span>the</span> <span>tour!</span> <span>I’d</span> <span>shake</span> <span>your</span> <span>hand,</span> <span>but,</span> <span>and</span> <span>I</span> <span>can’t</span> <span>stress</span> <span>this</span> <span>enough,</span> <span>look</span> <span>at</span> <span>me.</span></p>
+      </div>
+      <p class="contact-title reveal">Let's build your app.</p>
+      <p class="contact-copy muted reveal">Consulting, design or a full build. Tell me what you're making and where you're stuck.</p>
+      <div class="hero-cta reveal">
+        <a class="btn-primary magnetic" href="https://adamperlis.com/contact/" target="_blank" rel="noopener" data-magnetic="0.2">
+          <span>Contact</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span class="footer-left">© 2026 Adam Perlis · <a href="https://adamperlis.com/privacy/" target="_blank" rel="noopener">Privacy</a> · <a href="https://adamperlis.com/how-i-built-gaia/" target="_blank" rel="noopener">How I built Gaia</a> · <a href="https://adamperlis.com/my-process/" target="_blank" rel="noopener">How I build with Claude</a></span>
+    <span class="footer-right">
+      <a href="https://github.com/adamperlis" target="_blank" rel="noopener" aria-label="Adam Perlis on GitHub" class="footer-icon">
+        <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path></svg>
+      </a>
+      <button type="button" class="replay-btn" id="replay-btn"><span class="dim">$</span> npx start @adamperlis</button>
+    </span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

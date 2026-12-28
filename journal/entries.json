@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-28",
+    "slug": "2026-12-28-adam-perlis",
+    "title": "Adam Perlis Clone — Astro + WebGL Breakdown",
+    "site_name": "Adam Perlis",
+    "site_url": "https://adamperlis.com",
+    "awwwards_url": "https://www.awwwards.com/sites/adam-perlis",
+    "excerpt": "A faithful, self-contained static clone of adamperlis.com (Awwwards Site of the Day: awwwards.com/sites/adam-perlis).",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "4 min",
+    "tags": [
+      "astro",
+      "webgl",
+      "gsap",
+      "tailwind",
+      "canvas"
+    ],
+    "stack": [
+      "Astro",
+      "WebGL",
+      "GSAP",
+      "ScrollTrigger"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-28-adam-perlis/screenshots/clone.png",
+    "content_path": "2026-12-28-adam-perlis.html"
+  },
+  {
     "date": "2026-12-27",
     "slug": "2026-12-27-fitosauna",
     "title": "Fitosauna Clone — WordPress + GSAP Breakdown",

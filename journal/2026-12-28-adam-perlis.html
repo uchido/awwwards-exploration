@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adam Perlis Clone — Astro + WebGL Breakdown</title>
+  <meta name="description" content="A faithful, self-contained static clone of adamperlis.com (Awwwards Site of the Day:. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="keywords" content="Adam Perlis, Adam Perlis clone, awwwards site of the day, web design, front-end development, astro, webgl, gsap, tailwind, canvas">
+  <meta name="author" content="Awwwards Exploration">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uchido.github.io/awwwards-exploration/journal/2026-12-28-adam-perlis.html">
+
+  <meta property="og:title" content="Adam Perlis Clone — Astro + WebGL Breakdown">
+  <meta property="og:description" content="A faithful, self-contained static clone of adamperlis.com (Awwwards Site of the Day:. Full breakdown: stack, typography, colour palette and motion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://uchido.github.io/awwwards-exploration/journal/2026-12-28-adam-perlis.html">
+  <meta property="og:site_name" content="Awwwards Exploration">
+  <meta property="article:published_time" content="2026-12-28T00:00:00+08:00">
+  <meta property="og:image" content="https://uchido.github.io/awwwards-exploration/2026-12-28-adam-perlis/screenshots/clone.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Adam Perlis Clone — Astro + WebGL Breakdown">
+  <meta name="twitter:description" content="A faithful, self-contained static clone of adamperlis.com (Awwwards Site of the Day:. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="twitter:image" content="https://uchido.github.io/awwwards-exploration/2026-12-28-adam-perlis/screenshots/clone.png">
+
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Adam Perlis Clone — Astro + WebGL Breakdown", "description": "A faithful, self-contained static clone of adamperlis.com (Awwwards Site of the Day:. Full breakdown: stack, typography, colour palette and motion.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Awwwards Exploration"}, "publisher": {"@type": "Organization", "name": "Awwwards Exploration", "url": "https://uchido.github.io/awwwards-exploration/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://uchido.github.io/awwwards-exploration/journal/2026-12-28-adam-perlis.html"}, "image": "https://uchido.github.io/awwwards-exploration/2026-12-28-adam-perlis/screenshots/clone.png", "keywords": "Adam Perlis, Adam Perlis clone, awwwards site of the day, web design, front-end development, astro, webgl, gsap, tailwind, canvas", "about": {"@type": "WebSite", "name": "Adam Perlis", "url": "https://adamperlis.com"}, "isPartOf": {"@type": "WebSite", "name": "Awwwards Clone Journal", "url": "https://uchido.github.io/awwwards-exploration/journal/"}}</script>
+</head>
+<body>
+  <header><div class="container"><div class="header-inner">
+    <a href="../" class="logo">awwwards<span>.exploration</span></a>
+    <nav><a href="../">Sites</a><a href="./">Journal</a><a href="https://github.com/uchido/awwwards-exploration">GitHub</a></nav>
+  </div></div></header>
+  <main class="container">
+    <div class="hero">
+      <div class="entry-meta">
+        <span>2026-12-28</span>
+        <span class="tag">Adam Perlis</span>
+        <span>4 min read</span>
+      </div>
+      <h1>Adam Perlis — Clone Analysis &amp; Technical Breakdown</h1>
+      <p class="subtitle">A faithful, self-contained static clone of adamperlis.com (Awwwards Site of the Day:. Full breakdown: stack, typography, colour palette and motion.</p>
+    </div>
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href="../2026-12-28-adam-perlis/">Open the live clone →</a>
+        <a class="btn" href="https://adamperlis.com" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/adam-perlis" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+
+      <dl class="meta-card">
+        <div><dt>Original site</dt><dd><a href="https://adamperlis.com" target="_blank" rel="noopener">adamperlis.com</a></dd></div>
+        <div><dt>Awwwards</dt><dd><a href="https://www.awwwards.com/sites/adam-perlis" target="_blank" rel="noopener">awwwards.com/sites/adam-perlis</a></dd></div>
+        <div><dt>Clone</dt><dd><a href="../2026-12-28-adam-perlis/">2026-12-28-adam-perlis/</a></dd></div>
+        <div><dt>Published</dt><dd>2026-12-28</dd></div>
+        <div><dt>Stack</dt><dd><span class="tag">Astro</span> <span class="tag">WebGL</span> <span class="tag">GSAP</span> <span class="tag">ScrollTrigger</span></dd></div>
+        <div><dt>Source</dt><dd><a href="../2026-12-28-adam-perlis/analysis.md">analysis.md</a> · <a href="../2026-12-28-adam-perlis/README.md">README.md</a></dd></div>
+      </dl>
+      <nav class="toc"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#overview">Overview</a></li><li><a href="#stack-original">Stack (original)</a></li><li><a href="#page-structure">Page Structure</a></li><li><a href="#typography">Typography</a></li><li><a href="#color-palette-extractedapproximated">Color Palette (extracted/approximated)</a></li><li><a href="#animation-interaction-techniques">Animation &amp;amp; Interaction Techniques</a></li><li><a href="#notable-implementation-details">Notable Implementation Details</a></li></ul></nav>
+
+      <section class="doc" id="technical-analysis">
+        <p class="doc-label">Technical analysis</p>
+<h2 id="analysis-adam-perlis-adamperliscom">Analysis — Adam Perlis (adamperlis.com)</h2>
+<h3 id="overview">Overview</h3>
+<ul>
+<li><strong>Original</strong>: https://adamperlis.com</li>
+<li><strong>Awwwards</strong>: https://www.awwwards.com/sites/adam-perlis (Site of the Day)</li>
+<li><strong>Type</strong>: Personal portfolio / studio site for designer-builder Adam Perlis</li>
+<li><strong>Core narrative</strong>: "I design and build apps" — blends credibility (big-name clients), personality (Buddy mascot voice), and craft (motion-heavy, polished interactions)</li>
+</ul>
+<h3 id="stack-original">Stack (original)</h3>
+<ul>
+<li><strong>Framework</strong>: Astro (v5-era build output visible in <code>source.html</code>, hashed <code>/_astro/*</code> assets)</li>
+<li><strong>Styling</strong>: Tailwind CSS v4 utilities + component-scoped styles (Astro scoped CSS attributes like <code>data-astro-cid-*</code>)</li>
+<li><strong>Animation/Motion</strong>: GSAP 3 + ScrollTrigger, plus custom script modules for intro, dial, carousel, and the Buddy character</li>
+<li><strong>Media/3D feel</strong>: "Liquid metal" shader-like visuals (PNG/WebGL-driven in production), inline videos, lazy-loaded imagery</li>
+<li><strong>Fonts</strong>: System/SF/Inter-style sans stack and a mono stack (Geist Mono/SF Mono fallback in source)</li>
+<li><strong>Analytics/infra</strong>: GA4 snippet present in source; static hosting/CDN delivery</li>
+</ul>
+<h3 id="page-structure">Page Structure</h3>
+<ol>
+<li>
+<p><strong>Intro gate / terminal boot</strong>
+   - Full-screen overlay with terminal-style typed command (<code>npx start @adamperlis</code>)
+   - Staged output lines (designer/shipped/skills)
+   - Sound toggle (On/Off) and Skip intro affordance
+   - Respects reduced-motion intent in original behavior (progressive enhancement)</p>
+</li>
+<li>
+<p><strong>Fixed header</strong>
+   - Minimal centered control cluster: home, sound toggle, skip-intro pill
+   - Glassmorphism treatment (translucent white, blur, subtle border/shadow)</p>
+</li>
+<li>
+<p><strong>Hero</strong>
+   - Left: portrait + headline ("Hello, I'm Adam. / I design and build apps.") + Buddy quip
+   - Center: liquid-metal "A" / icon visual (signature motif)
+   - Right: bio, CTA buttons ("Contact", "See the work")
+   - Bottom: press cards (Codrops feature, X article) and another Buddy line</p>
+</li>
+<li>
+<p><strong>Apps in motion film</strong>
+   - Full-bleed autoplaying (muted) showreel/video module with poster</p>
+</li>
+<li>
+<p><strong>Select client work (scroll-driven dial)</strong>
+   - Sticky stage with a giant circular dial/wheel
+   - Client names/ticks arranged around the dial
+   - Needle + knob indicate active selection
+   - Central card/image swaps per client (Google, Verizon, Time Inc., Microsoft, Amazon, Airbnb, LG, Working Not Working, Wish, Chief)
+   - Logo + role/detail caption update with active item</p>
+</li>
+<li>
+<p><strong>Logo train</strong>
+   - "Everyone I've worked with" marquee of 34 client logos
+   - Infinite loop via duplicated track; edge fade mask</p>
+</li>
+<li>
+<p><strong>What people say</strong>
+   - Quote carousel with portrait visuals and testimonial copy
+   - Manual prev/next + auto-advance
+   - Followed by Academy reel video and caption/link</p>
+</li>
+<li>
+<p><strong>Explore</strong>
+   - Four cards linking to Work / Resources / Services / About
+   - Image/media thumbnail, description, tags, arrow CTA</p>
+</li>
+<li>
+<p><strong>Closing CTA + footer</strong>
+   - "Let's build your app." contact prompt
+   - Footer with legal/process links, GitHub, replay command</p>
+</li>
+</ol>
+<h3 id="typography">Typography</h3>
+<ul>
+<li><strong>Primary</strong>: Inter / SF Pro / system-ui sans (<code>--font</code>)</li>
+<li><strong>Mono</strong>: ui-monospace / SF Mono / Menlo (<code>--mono</code>) for terminal/replay/details</li>
+<li><strong>Scale/style cues</strong>:</li>
+<li>Hero headline: large, tight tracking, medium weight</li>
+<li>Body: ~15-16px with generous line-height (1.6-1.7)</li>
+<li>Eyebrows/meta: small (0.8-0.95rem), muted gray</li>
+<li>Buddy lines: conversational sentence fragments, inline spans</li>
+</ul>
+<h3 id="color-palette-extractedapproximated">Color Palette (extracted/approximated)</h3>
+<ul>
+<li>Canvas/background: <code>#F7F7F5</code></li>
+<li>Ink/primary text: <code>#18181B</code></li>
+<li>Muted text: <code>#71717A</code> / <code>#7A7A7F</code></li>
+<li>Faint/meta: <code>#8A8A8E</code> / <code>#A1A1AA</code></li>
+<li>Lines/borders: <code>rgba(0,0,0,0.06)</code></li>
+<li>Card/chip: <code>#FFFFFF</code>, <code>#F0F0EE</code>, <code>#ECECEA</code></li>
+<li>Awwwards ribbon: <code>#E73C37</code></li>
+<li>Dark UI accent/button: <code>#2D3139</code></li>
+</ul>
+<h3 id="animation-interaction-techniques">Animation &amp; Interaction Techniques</h3>
+<ul>
+<li><strong>GSAP + ScrollTrigger</strong> (CDN in clone): hero reveal timeline, scroll-triggered section reveals, dial progress scrub.</li>
+<li><strong>Intro sequence</strong>: typed command + timed line reveals; skip/replay controls; fallback timeout to avoid trapping users.</li>
+<li><strong>Magnetic CTA</strong>: pointer-position-based button translation (disabled for reduced motion/coarse pointers).</li>
+<li><strong>Scroll-driven dial</strong>: sticky section maps scroll progress to active client index; wheel rotation + card/logo/detail swaps.</li>
+<li><strong>Infinite marquee</strong>: GSAP linear tween translating duplicated logo row.</li>
+<li><strong>Carousel</strong>: testimonial crossfade with auto-advance, arrows, and pointer swipe.</li>
+<li><strong>Media behavior</strong>: videos lazy-play/pause via IntersectionObserver; poster-first loading.</li>
+<li><strong>Hover micro-interactions</strong>: card lift, image zoom, link color shifts, button scale.</li>
+</ul>
+<h3 id="notable-implementation-details">Notable Implementation Details</h3>
+<ul>
+<li>Original uses Astro islands/modules for component-specific behavior (dial, train, carousel, buddy). The clone consolidates this into vanilla JS (<code>js/main.js</code>) while preserving the same section structure and interactions.</li>
+<li>The "liquid metal" hero is shader-driven in the original; clone uses the original liquid PNG assets with CSS composition + GSAP float/swap for a static-friendly approximation.</li>
+<li>Accessibility considerations carried over: semantic sections, aria labels, reduced-motion fallback, keyboard-focusable controls, sr-only dial list.</li>
+<li>Assets are localized under <code>assets/</code> and referenced with relative paths for offline/static use.</li>
+</ul>
+      </section>
+
+      <section class="doc" id="readme">
+        <p class="doc-label">Clone README</p>
+<h2 id="adam-perlis-static-clone">Adam Perlis — Static Clone</h2>
+<p>A faithful, self-contained static clone of <a href="https://adamperlis.com">adamperlis.com</a> (Awwwards Site of the Day: https://www.awwwards.com/sites/adam-perlis), rebuilt for design/engineering study.</p>
+<h3 id="what-this-is">What this is</h3>
+<ul>
+<li>A single-page static recreation of the original portfolio homepage.</li>
+<li>Built with plain HTML, CSS, and vanilla JS.</li>
+<li>Uses GSAP + ScrollTrigger from CDN for scroll/motion behavior.</li>
+</ul>
+<h3 id="how-to-open">How to open</h3>
+<ol>
+<li>Open <code>index.html</code> directly in a browser (no build step, no server required).</li>
+<li>For best results (video playback policies vary by browser), you can also serve the folder locally:
+   - <code>python3 -m http.server 8000</code> then visit <code>http://localhost:8000</code></li>
+</ol>
+<h3 id="project-structure">Project structure</h3>
+<ul>
+<li><code>index.html</code> — rebuilt page</li>
+<li><code>css/style.css</code> — styles</li>
+<li><code>js/main.js</code> — interactions/animations</li>
+<li><code>assets/</code> — localized images, videos, audio, brand/client assets</li>
+<li><code>source.html</code> — captured original source (reference)</li>
+<li><code>screenshots/original.png</code> — full-page reference screenshot</li>
+<li><code>analysis.md</code> — technical/design breakdown</li>
+</ul>
+<h3 id="faithfully-reproduced">Faithfully reproduced</h3>
+<ul>
+<li>Overall information architecture and section order (intro, hero, film, client dial, logo train, testimonials, explore, CTA/footer)</li>
+<li>Typography feel, neutral color palette, spacing, and card-based layout language</li>
+<li>Hero composition with portrait, headline, Buddy quips, CTA, and press cards</li>
+<li>Scroll-driven "Select client work" dial interaction (sticky stage, rotating wheel, active logo/detail/card swap)</li>
+<li>Infinite client logo marquee</li>
+<li>Testimonial carousel with auto-advance and manual controls</li>
+<li>Academy reel and explore cards</li>
+<li>Magnetic CTA hover, reveal-on-scroll animations, and reduced-motion fallback</li>
+<li>Localized assets with relative paths</li>
+</ul>
+<h3 id="approximated-simplified">Approximated / simplified</h3>
+<ul>
+<li><strong>Buddy character system</strong>: original includes a richer interactive/voice/3D mascot behavior; clone uses static Buddy copy/visual cues.</li>
+<li><strong>Liquid metal shader</strong>: original uses a more advanced shader/WebGL treatment; clone approximates with original liquid PNG assets + CSS/GSAP motion.</li>
+<li><strong>Exact motion timing/easing</strong>: matched in spirit, not frame-perfect to production scripts.</li>
+<li><strong>Some media/cards</strong>: a few interactive/subpage behaviors link out to the original site; the clone focuses on the homepage experience.</li>
+<li><strong>Fonts</strong>: uses a close system/Inter-style stack rather than the exact proprietary/runtime font delivery.</li>
+</ul>
+<h3 id="credits">Credits</h3>
+<p>All design/content credit belongs to <strong>Adam Perlis</strong> and the original site authors.
+- Original site: https://adamperlis.com
+- Awwwards page: https://www.awwwards.com/sites/adam-perlis</p>
+<p>This clone is for educational/design study purposes only.</p>
+      </section>
+
+      <div class="actions actions-bottom">
+        <a class="btn btn-primary" href="../2026-12-28-adam-perlis/">View the clone →</a>
+        <a class="btn" href="https://adamperlis.com" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/adam-perlis" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer><div class="container"><p><a href="./">← Back to Journal</a> · <a href="../">All sites</a></p></div></footer>
+</body>
+</html>
