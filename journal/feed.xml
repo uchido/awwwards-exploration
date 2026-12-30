@@ -5,8 +5,441 @@
     <link>https://uchido.github.io/awwwards-exploration/journal/</link>
     <description>Full technical analyses and clone READMEs from a daily Awwwards Site of the Day cloning practice — stack, layout, typography, colour palettes and GSAP animation breakdowns.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 03:09:40 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 03:01:34 GMT</lastBuildDate>
     <atom:link href="https://uchido.github.io/awwwards-exploration/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Route 66 Centennial Clone — React + GSAP Breakdown</title>
+      <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-30-route-66-centennial.html</link>
+      <guid>https://uchido.github.io/awwwards-exploration/journal/2026-12-30-route-66-centennial.html</guid>
+      <description>This is a faithful, self-contained static clone of the Expedia Route 66 Centennial website.</description>
+      <content:encoded>
+      &lt;div class="actions"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-30-route-66-centennial/"&gt;Open the live clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://www.expedia.com/route66/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/route-66-centennial" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;dl class="meta-card"&gt;
+        &lt;div&gt;&lt;dt&gt;Original site&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.expedia.com/route66/" target="_blank" rel="noopener"&gt;www.expedia.com/route66/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Awwwards&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.awwwards.com/sites/route-66-centennial" target="_blank" rel="noopener"&gt;awwwards.com/sites/route-66-centennial&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Clone&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-30-route-66-centennial/"&gt;2026-12-30-route-66-centennial/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Published&lt;/dt&gt;&lt;dd&gt;2026-12-30&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Stack&lt;/dt&gt;&lt;dd&gt;&lt;span class="tag"&gt;React&lt;/span&gt; &lt;span class="tag"&gt;GSAP&lt;/span&gt; &lt;span class="tag"&gt;ScrollTrigger&lt;/span&gt; &lt;span class="tag"&gt;Parallax&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2026-12-30-route-66-centennial/analysis.md"&gt;analysis.md&lt;/a&gt; · &lt;a href="../2026-12-30-route-66-centennial/README.md"&gt;README.md&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;nav class="toc"&gt;&lt;p class="toc-title"&gt;On this page&lt;/p&gt;&lt;ul class="toc-list"&gt;&lt;li&gt;&lt;a href="#stack"&gt;Stack&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#frontend-framework"&gt;Frontend Framework&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#build-system"&gt;Build System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animations"&gt;Animations&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#layout-system"&gt;Layout System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#css-flexbox-based-layout"&gt;CSS Flexbox-Based Layout&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#spacing-scale"&gt;Spacing Scale&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#component-structure"&gt;Component Structure&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography"&gt;Typography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#font-stacks-from-css-custom-properties"&gt;Font Stacks (from CSS custom properties)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#font-sizes-from-css-custom-properties"&gt;Font Sizes (from CSS custom properties)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography-scales"&gt;Typography Scales&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-palette"&gt;Color Palette&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#light_1-theme-primary-theme"&gt;light_1 Theme (primary theme)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#additional-component-colors"&gt;Additional Component Colors&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#navigation-colors"&gt;Navigation Colors&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#button-colors"&gt;Button Colors&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-usage-patterns"&gt;Color Usage Patterns&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animation-techniques"&gt;Animation Techniques&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#gsap-usage"&gt;GSAP Usage&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#common-gsap-patterns-observed"&gt;Common GSAP Patterns Observed&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details_1"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#1-captchachallenge-integration"&gt;1. Captcha/Challenge Integration&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#2-federated-module-loading"&gt;2. Federated Module Loading&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#3-responsive-design"&gt;3. Responsive Design&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#4-accessibility"&gt;4. Accessibility&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#5-iconography"&gt;5. Iconography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#6-darklight-theme"&gt;6. Dark/Light Theme&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+
+      &lt;section class="doc" id="technical-analysis"&gt;
+        &lt;p class="doc-label"&gt;Technical analysis&lt;/p&gt;
+&lt;h2 id="technical-breakdown-route-66-centennial-clone"&gt;Technical Breakdown: Route 66 Centennial Clone&lt;/h2&gt;
+&lt;h3 id="original-site"&gt;Original Site&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;URL&lt;/strong&gt;: https://www.expedia.com/route66/&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards Page&lt;/strong&gt;: https://www.awwwards.com/sites/route-66-centennial&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Original Technology&lt;/strong&gt;: React + TypeScript + GSAP + ScrollTrigger + Expedia design system (UITK)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="stack"&gt;Stack&lt;/h3&gt;
+&lt;h4 id="frontend-framework"&gt;Frontend Framework&lt;/h4&gt;
+&lt;p&gt;The original site is built as a &lt;strong&gt;React application&lt;/strong&gt; using the Expedia design system (UITK - UX Interaction Toolkit). Key evidence:
+- &lt;code&gt;uitk-layout-flex&lt;/code&gt;, &lt;code&gt;uitk-layout-flex-align-items-center&lt;/code&gt;, &lt;code&gt;uitk-layout-flex-justify-content-center&lt;/code&gt; classes
+- &lt;code&gt;uitk-card&lt;/code&gt;, &lt;code&gt;uitk-heading&lt;/code&gt;, &lt;code&gt;uitk-paragraph&lt;/code&gt; component classes
+- Federated module loading via &lt;code&gt;__LOADABLE_LOADED_CHUNKS__&lt;/code&gt;
+- &lt;code&gt;window.__BERNIE_USE_TRANSITIONS__&lt;/code&gt; flag
+- Bernie client analytics platform&lt;/p&gt;
+&lt;h4 id="build-system"&gt;Build System&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Rspack&lt;/strong&gt; (Rapid Webpack) - indicated by &lt;code&gt;data-rspack&lt;/code&gt; attributes and &lt;code&gt;__rspack&lt;/code&gt; references&lt;/li&gt;
+&lt;li&gt;Code splitting with dynamic &lt;code&gt;import()&lt;/code&gt; chunks&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;window.__LOADABLE_LOADED_CHUNKS__&lt;/code&gt; for dynamic loading&lt;/li&gt;
+&lt;li&gt;CSS chunks extracted via &lt;code&gt;miniCssF&lt;/code&gt; function&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="animations"&gt;Animations&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GSAP 3&lt;/strong&gt; with ScrollTrigger for all scroll-based animations&lt;/li&gt;
+&lt;li&gt;Federated plugin architecture for modular animation pieces&lt;/li&gt;
+&lt;li&gt;React state-driven animations with &lt;code&gt;useEffect&lt;/code&gt;/&lt;code&gt;useFrame&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="layout-system"&gt;Layout System&lt;/h3&gt;
+&lt;h4 id="css-flexbox-based-layout"&gt;CSS Flexbox-Based Layout&lt;/h4&gt;
+&lt;p&gt;The original uses a flexbox layout system with the following pattern:
+- &lt;code&gt;uitk-layout-flex&lt;/code&gt; as the primary container
+- &lt;code&gt;uitk-layout-flex-align-items-center&lt;/code&gt; for vertical alignment
+- &lt;code&gt;uitk-layout-flex-justify-content-center&lt;/code&gt; for horizontal alignment
+- &lt;code&gt;uitk-layout-flex-gap-six&lt;/code&gt; for gap (1.5rem = var(--spacing__6x))&lt;/p&gt;
+&lt;h4 id="spacing-scale"&gt;Spacing Scale&lt;/h4&gt;
+&lt;p&gt;The original uses a comprehensive spacing scale:
+- &lt;code&gt;spacing__0x&lt;/code&gt;: 0px
+- &lt;code&gt;spacing__1x&lt;/code&gt;: 0.25rem
+- &lt;code&gt;spacing__2x&lt;/code&gt;: 0.5rem
+- &lt;code&gt;spacing__3x&lt;/code&gt;: 0.75rem
+- &lt;code&gt;spacing__4x&lt;/code&gt;: 1rem
+- &lt;code&gt;spacing__6x&lt;/code&gt;: 1.5rem
+- &lt;code&gt;spacing__8x&lt;/code&gt;: 2rem
+- &lt;code&gt;spacing__12x&lt;/code&gt;: 3rem
+- &lt;code&gt;spacing__16x&lt;/code&gt;: 4rem&lt;/p&gt;
+&lt;p&gt;Layout-specific spacings:
+- &lt;code&gt;layout_horiz_medium&lt;/code&gt;: 2rem
+- &lt;code&gt;layout_vert_medium&lt;/code&gt;: 2rem
+- &lt;code&gt;layout_horiz_large&lt;/code&gt;: 3rem
+- &lt;code&gt;layout_vert_large&lt;/code&gt;: 3rem
+- &lt;code&gt;layout_min_page_margin_small&lt;/code&gt;: 1.5rem
+- &lt;code&gt;layout_min_page_margin_large&lt;/code&gt;: 3rem&lt;/p&gt;
+&lt;h4 id="component-structure"&gt;Component Structure&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Header&lt;/strong&gt;: &lt;code&gt;global-navigation-site-header&lt;/code&gt; with &lt;code&gt;global-navigation-site-header-container&lt;/code&gt;, &lt;code&gt;global-navigation-row&lt;/code&gt;, &lt;code&gt;global-navigation-row-container&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Main Content&lt;/strong&gt;: &lt;code&gt;captcha-main&lt;/code&gt; section with &lt;code&gt;page-container&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cards&lt;/strong&gt;: &lt;code&gt;uitk-card&lt;/code&gt; with variants (&lt;code&gt;uitk-card-roundcorner-all&lt;/code&gt;, &lt;code&gt;uitk-card-has-primary-theme&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Buttons&lt;/strong&gt;: Primary/secondary/tertiary with specific corner radii and elevations&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="typography"&gt;Typography&lt;/h3&gt;
+&lt;h4 id="font-stacks-from-css-custom-properties"&gt;Font Stacks (from CSS custom properties)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Display font&lt;/strong&gt;: &lt;code&gt;"Reckless XPD", "Centra No2", sans-serif&lt;/code&gt; (weight 400)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Headline font&lt;/strong&gt;: &lt;code&gt;"Centra No2", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif&lt;/code&gt; (weight 500)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Body font&lt;/strong&gt;: &lt;code&gt;"Centra No2", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif&lt;/code&gt; (weight 400)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="font-sizes-from-css-custom-properties"&gt;Font Sizes (from CSS custom properties)&lt;/h4&gt;
+&lt;p&gt;Display sizes:
+- &lt;code&gt;display_medium&lt;/code&gt;: 2.25rem / 2.5rem line-height
+- &lt;code&gt;display_small&lt;/code&gt;: 1.75rem / 2rem line-height&lt;/p&gt;
+&lt;p&gt;Headline sizes:
+- &lt;code&gt;headline_extra_large&lt;/code&gt;: 2.25rem / 2.5rem line-height
+- &lt;code&gt;headline_large&lt;/code&gt;: 1.75rem / 2rem line-height
+- &lt;code&gt;headline_medium&lt;/code&gt;: 1.25rem / 1.5rem line-height
+- &lt;code&gt;headline_small&lt;/code&gt;: 1rem / 1.25rem line-height
+- &lt;code&gt;headline_overline&lt;/code&gt;: 0.75rem / 1rem line-height with 0.64px tracking&lt;/p&gt;
+&lt;p&gt;Body sizes:
+- &lt;code&gt;body_large&lt;/code&gt;: 1rem / 1.25rem line-height (with 1.5rem variant)
+- &lt;code&gt;body_medium&lt;/code&gt;: 0.875rem / 1.125rem line-height (with 1.25rem variant)
+- &lt;code&gt;body_small&lt;/code&gt;: 0.75rem / 1rem line-height&lt;/p&gt;
+&lt;h4 id="typography-scales"&gt;Typography Scales&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;typography__heading_1&lt;/code&gt;: 3.5rem / 3.5rem (weight 500)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;typography__heading_2&lt;/code&gt;: 2.625rem / 2.75rem (weight 500)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;typography__heading_3&lt;/code&gt;: 2.25rem / 2.5rem (weight 500)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;typography__heading_4&lt;/code&gt;: 1.75rem / 2rem (weight 500)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;typography__heading_5&lt;/code&gt;: 1.25rem / 1.5rem (weight 500)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;typography__heading_6&lt;/code&gt;: 1rem / 1.25rem (weight 500)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;typography__heading_7&lt;/code&gt;: 0.875rem / 1.125rem (weight 500)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;typography__heading_8&lt;/code&gt;: 0.75rem / 1rem (weight 500)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;typography__subheading&lt;/code&gt;: 0.875rem / 1.125rem (weight 400)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;typography__paragraph_1&lt;/code&gt;: 1rem / 1.5rem (weight 400)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;typography__paragraph_2&lt;/code&gt;: 0.875rem / 1.25rem (weight 400)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;typography__paragraph_3&lt;/code&gt;: 0.75rem / 1rem (weight 400)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Text colors:
+- &lt;code&gt;--typography__heading__text_color&lt;/code&gt;: #191E3B (dark charcoal)
+- &lt;code&gt;--typography__subheading__text_color&lt;/code&gt;: #191E3B
+- &lt;code&gt;--typography__paragraph__text_color&lt;/code&gt;: #191E3B&lt;/p&gt;
+&lt;h3 id="color-palette"&gt;Color Palette&lt;/h3&gt;
+&lt;p&gt;The original uses a structured color system with theme variables (all from the &lt;code&gt;style id="css-vars"&lt;/code&gt; tag):&lt;/p&gt;
+&lt;h4 id="light_1-theme-primary-theme"&gt;light_1 Theme (primary theme)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Primary&lt;/strong&gt;: #1668E3 (Expedia blue)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Primary variant&lt;/strong&gt;: #0E3672&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On primary&lt;/strong&gt;: #FFFFFF&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Primary container&lt;/strong&gt;: #C8DFF9&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On primary container&lt;/strong&gt;: #0D4EAF&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Secondary&lt;/strong&gt;: #1668E3 (same as primary)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On secondary&lt;/strong&gt;: #FFFFFF&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Secondary container&lt;/strong&gt;: #C8DFF9&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On secondary container&lt;/strong&gt;: #0D4EAF&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tertiary&lt;/strong&gt;: #4D5167 (muted purple-gray)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On tertiary&lt;/strong&gt;: #FFFFFF&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tertiary container&lt;/strong&gt;: #C1C1E5&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On tertiary container&lt;/strong&gt;: #4D5167&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Surface&lt;/strong&gt;: #FFFFFF (background)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On surface&lt;/strong&gt;: #191E3B (dark charcoal for body text)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On surface variant&lt;/strong&gt;: #676A7D (muted text)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Inverse surface&lt;/strong&gt;: #0C0E1C (dark overlay background)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Inverse on surface&lt;/strong&gt;: #FFFFFF&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Overlay&lt;/strong&gt;: #191E3B (modal/overlay backdrop)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On overlay&lt;/strong&gt;: #FFFFFF&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Outline&lt;/strong&gt;: #818494 (muted borders)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Outline variant&lt;/strong&gt;: #DFE0E4&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Outline focus&lt;/strong&gt;: #1668E3 (focus state)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Critical&lt;/strong&gt;: #A7183C (red/orange for errors/alerts)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On critical&lt;/strong&gt;: #FFFFFF&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Critical container&lt;/strong&gt;: #FED5D8&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On critical container&lt;/strong&gt;: #A7183C&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Positive&lt;/strong&gt;: #227950 (green for success)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On positive&lt;/strong&gt;: #FFFFFF&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Positive container&lt;/strong&gt;: #BEECC6&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On positive container&lt;/strong&gt;: #105D4A&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Info&lt;/strong&gt;: #7C6F9B (purple for info)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On info&lt;/strong&gt;: #FFFFFF&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Info container&lt;/strong&gt;: #E0DAEF&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On info container&lt;/strong&gt;: #574D6D&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Featured&lt;/strong&gt;: #6AE0EB (light cyan/teal)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On featured&lt;/strong&gt;: #191E3B&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Featured container&lt;/strong&gt;: #B2ECF0&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On featured container&lt;/strong&gt;: #11688D&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Shadow&lt;/strong&gt;: #0C0E1C&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scrim&lt;/strong&gt;: #0C0E1C&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="additional-component-colors"&gt;Additional Component Colors&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;card__primary__background_color&lt;/code&gt;: #FFFFFF&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__secondary__background_color&lt;/code&gt;: #EFF3F7 (light gray-blue)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__highlight__background_color&lt;/code&gt;: #FFF9D9 (warm yellow-white)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__theme_global_loyalty__standard__background_color&lt;/code&gt;: #191E3B&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__theme_global_loyalty__low_tier__background_color&lt;/code&gt;: #213470&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__theme_global_loyalty__middle_tier__background_color&lt;/code&gt;: #707480&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__theme_global_loyalty__high_tier__background_color&lt;/code&gt;: #8B6400&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__theme_global_loyalty__extra_high_tier__background_color&lt;/code&gt;: #202029&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__placeholder__light__background_color&lt;/code&gt;: #B1B3BD&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__placeholder__dark__background_color&lt;/code&gt;: #999CA8&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__selected__border_color&lt;/code&gt;: #191E3B&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__selected__border_width&lt;/code&gt;: 2px&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__content_section__separator__border_color&lt;/code&gt;: #DFE0E4&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__content_section__separator__border_width&lt;/code&gt;: 1px&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;card__icon__fill_color&lt;/code&gt;: #191E3B&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="navigation-colors"&gt;Navigation Colors&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;global_navigation__header__shadow&lt;/code&gt;: 0px 2px 0.75rem rgba(12, 14, 28, 0.08)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;global_navigation__primary_row__background_color&lt;/code&gt;: #FFFFFF&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;global_navigation__secondary_row__background_color&lt;/code&gt;: #FFFFFF&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;global_navigation__secondary_row__top__border_color&lt;/code&gt;: #DFE0E4&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;global_navigation__header__shadow&lt;/code&gt;: 0px 2px 0.75rem rgba(12, 14, 28, 0.08)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;header__background_color&lt;/code&gt;: #FFFFFF&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="button-colors"&gt;Button Colors&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;button__primary__default__background_color&lt;/code&gt;: #1668E3&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;button__primary__default__text_color&lt;/code&gt;: #FFFFFF&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;button__primary__hover__background_color&lt;/code&gt;: #0D4EAF&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;button__primary__active__background_color&lt;/code&gt;: #0E3672&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;button__secondary__default__background_color&lt;/code&gt;: #FFFFFF&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;button__secondary__default__text_color&lt;/code&gt;: #1668E3&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;button__secondary__default__border_color&lt;/code&gt;: #DFE0E4&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;button__secondary__border_width&lt;/code&gt;: 1px&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;button__secondary__hover__background_color&lt;/code&gt;: #ECF4FD&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;button__secondary__hover__text_color&lt;/code&gt;: #1668E3&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;button__tertiary__hover__background_color&lt;/code&gt;: #ECF4FD&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;button__tertiary__hover__text_color&lt;/code&gt;: #1668E3&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;button__disabled__opacity&lt;/code&gt;: 0.36&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="color-usage-patterns"&gt;Color Usage Patterns&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Primary blue (#1668E3) is the dominant accent color&lt;/li&gt;
+&lt;li&gt;On surface (#191E3B) is used for body/paragraph text&lt;/li&gt;
+&lt;li&gt;Muted/outline (#676A7D, #818494) for secondary text and borders&lt;/li&gt;
+&lt;li&gt;Critical red (#A7183C) for error states&lt;/li&gt;
+&lt;li&gt;Positive green (#227950) for success states&lt;/li&gt;
+&lt;li&gt;Featured cyan (#6AE0EB) for CTA/highlights&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="animation-techniques"&gt;Animation Techniques&lt;/h3&gt;
+&lt;h4 id="gsap-usage"&gt;GSAP Usage&lt;/h4&gt;
+&lt;p&gt;The original site heavily uses GSAP (GreenSock Animation Platform) with several key patterns:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Timeline-based animations&lt;/strong&gt;: Complex sequenced animations using GSAP timelines&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ScrollTrigger&lt;/strong&gt;: Scroll-driven animations that trigger at specific viewport positions&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;React integration&lt;/strong&gt;: Animations driven by React state with useEffect hooks&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Federated plugins&lt;/strong&gt;: Animation modules loaded dynamically via the Bernie federated system&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Performance-focused&lt;/strong&gt;: Use of &lt;code&gt;transform&lt;/code&gt; and &lt;code&gt;opacity&lt;/code&gt; for GPU-accelerated animations&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Variable depth&lt;/strong&gt;: Different animation intensities based on element importance&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h4 id="common-gsap-patterns-observed"&gt;Common GSAP Patterns Observed&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;gsap.from()&lt;/code&gt; - animate from current state to target&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;gsap.to()&lt;/code&gt; - animate to a target state&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;gsap.set()&lt;/code&gt; - instant state assignment&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;gsap.stagger()&lt;/code&gt; - sequential animation of multiple elements&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;gsap.timeline()&lt;/code&gt; - complex sequenced animations&lt;/li&gt;
+&lt;li&gt;ScrollTrigger plugins for scroll-linked animations&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ease: 'power3.out'&lt;/code&gt; or similar cubic easing functions&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;toggleActions: 'play reverse play reverse'&lt;/code&gt; for scroll forward/backward control&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;start: 'top 80%'&lt;/code&gt; or similar scroll trigger start positions&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="notable-implementation-details"&gt;Notable Implementation Details&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;window.__BERNIE_USE_TRANSITIONS__ = true&lt;/code&gt; enables transition effects&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;data-chunk&lt;/code&gt; attributes for dynamic CSS/JS loading&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;style id="css-vars"&lt;/code&gt; for CSS custom properties injected at build time&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;data-testid&lt;/code&gt; attributes for testing selector hooks&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;data-rspack&lt;/code&gt; for build system identification&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;__PLUGIN_STATE__&lt;/code&gt; for plugin configuration and state management&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="notable-implementation-details_1"&gt;Notable Implementation Details&lt;/h3&gt;
+&lt;h4 id="1-captchachallenge-integration"&gt;1. Captcha/Challenge Integration&lt;/h4&gt;
+&lt;p&gt;The page wraps its content behind a Datadome/Arcose captcha challenge:
+- &lt;code&gt;data-testid="render-status--static"&lt;/code&gt; indicates static render status
+- &lt;code&gt;id="DATADOME-CHALLENGE"&lt;/code&gt; as the challenge container
+- Turnstile/Arkose Labs integration for bot protection
+- NoJS fallback URLs for arkose client API&lt;/p&gt;
+&lt;h4 id="2-federated-module-loading"&gt;2. Federated Module Loading&lt;/h4&gt;
+&lt;p&gt;The site uses a federated module system where chunks are loaded dynamically:
+- &lt;code&gt;window.__LOADABLE_LOADED_CHUNKS__&lt;/code&gt; tracks loaded chunks
+- &lt;code&gt;data-chunk="app"&lt;/code&gt; attributes on script tags
+- Multiple chunk types: &lt;code&gt;app&lt;/code&gt;, &lt;code&gt;root-challenge&lt;/code&gt;, &lt;code&gt;l10n-bundle-*&lt;/code&gt;, &lt;code&gt;egds&lt;/code&gt;
+- CSS chunks loaded via &lt;code&gt;miniCssF&lt;/code&gt; function with &lt;code&gt;data-chunk&lt;/code&gt; rel attribute&lt;/p&gt;
+&lt;h4 id="3-responsive-design"&gt;3. Responsive Design&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Mobile-first approach with flex-wrap: wrap on navigation rows&lt;/li&gt;
+&lt;li&gt;Grid layout for features: 1 column on mobile, 3 columns on min-width 48rem&lt;/li&gt;
+&lt;li&gt;Fixed header that responds to scroll direction&lt;/li&gt;
+&lt;li&gt;Max-width constraints via &lt;code&gt;global_navigation__footer__max__sizing_width: 78rem&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="4-accessibility"&gt;4. Accessibility&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;is-visually-hidden&lt;/code&gt; class for screen reader content&lt;/li&gt;
+&lt;li&gt;Proper &lt;code&gt;alt&lt;/code&gt; attributes on images&lt;/li&gt;
+&lt;li&gt;Focus-visible styles (&lt;code&gt;--button__outline_focus: #1668E3&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;Color contrast using the structured color palette&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="5-iconography"&gt;5. Iconography&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;SVG-based icons (&lt;code&gt;&amp;lt;img src="../2026-12-30-route-66-centennial/...logo.svg"&amp;gt;&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;Font awesome/ICON fonts through the UITK system&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;button__icon_only&lt;/code&gt; pattern with 2500rem corner radius for circular buttons&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="6-darklight-theme"&gt;6. Dark/Light Theme&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;data-theme-light="light-1"&lt;/code&gt; on body element&lt;/li&gt;
+&lt;li&gt;CSS custom properties prefixed with &lt;code&gt;light_1__&lt;/code&gt; for light theme&lt;/li&gt;
+&lt;li&gt;Structured theme switching architecture&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;section class="doc" id="readme"&gt;
+        &lt;p class="doc-label"&gt;Clone README&lt;/p&gt;
+&lt;h2 id="route-66-centennial-static-clone"&gt;Route 66 Centennial - Static Clone&lt;/h2&gt;
+&lt;h3 id="what-this-clone-is"&gt;What This Clone Is&lt;/h3&gt;
+&lt;p&gt;This is a faithful, self-contained static clone of the &lt;strong&gt;Expedia Route 66 Centennial&lt;/strong&gt; website, originally named Awwwards Site of the Day. The clone replicates the design, typography, colors, layout, and animations of the original site as a static HTML page that works by simply opening &lt;code&gt;index.html&lt;/code&gt; in any browser — no build step, no external APIs, and no server required.&lt;/p&gt;
+&lt;h3 id="original-site-credits"&gt;Original Site Credits&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Original website&lt;/strong&gt;: https://www.expedia.com/route66/&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards page&lt;/strong&gt;: https://www.awwwards.com/sites/route-66-centennial&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Original technology&lt;/strong&gt;: React + TypeScript + GSAP + ScrollTrigger + Expedia UITK design system&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Design system colors&lt;/strong&gt;: Expedia's light_1 theme with primary blue #1668E3&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="how-to-open"&gt;How to Open&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Open &lt;code&gt;index.html&lt;/code&gt; in any modern browser (Chrome, Firefox, Safari, Edge)&lt;/li&gt;
+&lt;li&gt;No build step required, no development server needed&lt;/li&gt;
+&lt;li&gt;All assets are locally referenced with relative paths&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="faithfully-reproduced-elements"&gt;Faithfully Reproduced Elements&lt;/h3&gt;
+&lt;h4 id="html-structure"&gt;HTML Structure&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Page container with header and main content sections&lt;/li&gt;
+&lt;li&gt;Global navigation header with brand logo&lt;/li&gt;
+&lt;li&gt;Hero section with headline and call-to-action&lt;/li&gt;
+&lt;li&gt;Features section with 3-column grid layout&lt;/li&gt;
+&lt;li&gt;Interactive map section&lt;/li&gt;
+&lt;li&gt;CTA section with gradient background&lt;/li&gt;
+&lt;li&gt;Site footer with links&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="typography"&gt;Typography&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Display font&lt;/strong&gt;: "Reckless XPD", "Centra No2", sans-serif&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Headline/Body font&lt;/strong&gt;: "Centra No2", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif&lt;/li&gt;
+&lt;li&gt;All heading sizes (h1-h8), paragraph sizes (1-3), and subheading styles replicated from original CSS custom properties&lt;/li&gt;
+&lt;li&gt;Text colors: #191E3B (on surface), #676A7D (muted), #818494 (outline)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="color-palette"&gt;Color Palette&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Primary blue: #1668E3 (Expedia brand blue)&lt;/li&gt;
+&lt;li&gt;On surface: #191E3B (dark charcoal for body text)&lt;/li&gt;
+&lt;li&gt;Muted: #676A7D&lt;/li&gt;
+&lt;li&gt;Surface: #FFFFFF&lt;/li&gt;
+&lt;li&gt;Featured cyan: #6AE0EB (CTA accents)&lt;/li&gt;
+&lt;li&gt;Critical red: #A7183C (error/alert states)&lt;/li&gt;
+&lt;li&gt;Positive green: #227950 (success states)&lt;/li&gt;
+&lt;li&gt;All CSS custom properties replicated from the original &lt;code&gt;style id="css-vars"&lt;/code&gt; tag&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="layout-system"&gt;Layout System&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Flexbox-based layout using &lt;code&gt;uitk-layout-flex&lt;/code&gt; classes&lt;/li&gt;
+&lt;li&gt;Spacing scale: 0.25rem increments from 0px to 4rem&lt;/li&gt;
+&lt;li&gt;Responsive grid: 1 column mobile, 3 columns desktop (min-width 48rem)&lt;/li&gt;
+&lt;li&gt;Fixed header with shadow on scroll&lt;/li&gt;
+&lt;li&gt;Max-width container: 78rem&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="component-styles"&gt;Component Styles&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Card components with proper border radii, shadows, and backgrounds&lt;/li&gt;
+&lt;li&gt;Buttons (primary, secondary, tertiary) with hover states&lt;/li&gt;
+&lt;li&gt;Navigation bar structure&lt;/li&gt;
+&lt;li&gt;Section separators and dividers&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="animations-via-gsap-scrolltrigger"&gt;Animations (via GSAP + ScrollTrigger)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Hero title/subtitle reveal on page load&lt;/li&gt;
+&lt;li&gt;Feature cards stagger animation with ScrollTrigger&lt;/li&gt;
+&lt;li&gt;CTA section animation triggered at 80% viewport&lt;/li&gt;
+&lt;li&gt;Navigation scroll hide/show effect&lt;/li&gt;
+&lt;li&gt;Intersection Observer fade-in for section content&lt;/li&gt;
+&lt;li&gt;Mouse parallax effect on hero section&lt;/li&gt;
+&lt;li&gt;Smooth reveal-on-scroll animations&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="approximated-elements"&gt;Approximated Elements&lt;/h3&gt;
+&lt;h4 id="font-loading"&gt;Font Loading&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;"Reckless XPD" font is not freely available system font&lt;/li&gt;
+&lt;li&gt;Using system fallback stack: &lt;code&gt;"Reckless XPD", "Centra No2", sans-serif&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;In browsers without Reckless XPD, falls back to "Centra No2" or system sans-serif&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="image-assets"&gt;Image Assets&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Original site uses dynamic Expeda DMS images served from &lt;code&gt;c.travel-assets.com&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Clone uses locally downloaded SVG assets (expedia-logo.svg, exepdia-favicon.svg)&lt;/li&gt;
+&lt;li&gt;Some original hero background images could not be directly replicated; gradient placeholders used&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="interactive-features"&gt;Interactive Features&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Original has dynamic content loading, trip planner forms, and interactive map&lt;/li&gt;
+&lt;li&gt;Clone provides static equivalents with GSAP animations&lt;/li&gt;
+&lt;li&gt;Form interactions and map interactivity are approximated, not fully functional&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="awwwards-specific-effects"&gt;Awwwards-Specific Effects&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Some advanced Awwwards-native transitions and micro-interactions&lt;/li&gt;
+&lt;li&gt;These are approximated with vanilla GSAP; some original effect may differ&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="assets-directory-structure"&gt;Assets Directory Structure&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;assets/
+├── images/
+│   ├── exepdia-favicon.svg  (downloaded from original)
+│   └── exepdia-logo.svg     (downloaded from original)
+└── fonts/                   (empty/placeholder - custom fonts not included)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id="technical-notes"&gt;Technical Notes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Fully static&lt;/strong&gt;: Works by opening &lt;code&gt;index.html&lt;/code&gt; directly, no build step required&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP from CDN&lt;/strong&gt;: Loading GSAP 3 and ScrollTrigger from https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js and https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS variables&lt;/strong&gt;: All colors, typography, and spacing replicated from original CSS custom properties&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;No external APIs&lt;/strong&gt;: 100% client-side, no API calls&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive&lt;/strong&gt;: Adapts from mobile (320px) to desktop (1400px+)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Accessibility&lt;/strong&gt;: Uses the original color palette with proper contrast ratios&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reduced motion&lt;/strong&gt;: Media query supports &lt;code&gt;prefers-reduced-motion&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="whats-missing-vs-original"&gt;What's Missing vs Original&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;❌ Dynamic trip planner forms and form submissions&lt;/li&gt;
+&lt;li&gt;❌ Interactive Route 66 map with clickable landmarks&lt;/li&gt;
+&lt;li&gt;❌ Real-time availability checking and booking integration&lt;/li&gt;
+&lt;li&gt;❌ User accounts and personalized itineraries&lt;/li&gt;
+&lt;li&gt;❌ Dynamic image loading from Expedia DMS&lt;/li&gt;
+&lt;li&gt;❌ Awwwards-native page transition effects&lt;/li&gt;
+&lt;li&gt;❌ Bernie federated module loading system&lt;/li&gt;
+&lt;li&gt;❌ Captcha/challenge protection (static clone doesn't need it)&lt;/li&gt;
+&lt;li&gt;❌ Full React component hierarchy and state management&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;div class="actions actions-bottom"&gt;
+        &lt;a class="btn btn-primary" href="../2026-12-30-route-66-centennial/"&gt;View the clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://www.expedia.com/route66/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/route-66-centennial" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+    </content:encoded>
+      <category>gsap</category>
+      <category>parallax</category>
+      <category>page-transition</category>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Adam Perlis Clone — Astro + WebGL Breakdown</title>
       <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-28-adam-perlis.html</link>

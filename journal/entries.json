@@ -1,5 +1,30 @@
 [
   {
+    "date": "2026-12-30",
+    "slug": "2026-12-30-route-66-centennial",
+    "title": "Route 66 Centennial Clone — React + GSAP Breakdown",
+    "site_name": "Route 66 Centennial",
+    "site_url": "https://www.expedia.com/route66/",
+    "awwwards_url": "https://www.awwwards.com/sites/route-66-centennial",
+    "excerpt": "This is a faithful, self-contained static clone of the Expedia Route 66 Centennial website.",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "8 min",
+    "tags": [
+      "gsap",
+      "parallax",
+      "page-transition"
+    ],
+    "stack": [
+      "React",
+      "GSAP",
+      "ScrollTrigger",
+      "Parallax"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-30-route-66-centennial/screenshots/clone.png",
+    "content_path": "2026-12-30-route-66-centennial.html"
+  },
+  {
     "date": "2026-12-28",
     "slug": "2026-12-28-adam-perlis",
     "title": "Adam Perlis Clone — Astro + WebGL Breakdown",

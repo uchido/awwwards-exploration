@@ -1,0 +1,698 @@
+/*!
+  Route 66 Centennial - Static Clone
+  Design based on original at https://www.expedia.com/route66/
+  Awwwards Site of the Day: https://www.awwwards.com/sites/route-66-centennial
+*/
+
+/* CSS Variables (from original source) */
+:root {
+  --light_1__primary: #1668E3;
+  --light_1__primary_variant: #0E3672;
+  --light_1__on_primary: #FFFFFF;
+  --light_1__primary_container: #C8DFF9;
+  --light_1__primary_container_variant: #FFF9D9;
+  --light_1__on_primary_container: #0D4EAF;
+  --light_1__secondary: #1668E3;
+  --light_1__on_secondary: #FFFFFF;
+  --light_1__secondary_container: #C8DFF9;
+  --light_1__secondary_container_variant: #ECF4FD;
+  --light_1__on_secondary_container: #0D4EAF;
+  --light_1__tertiary: #4D5167;
+  --light_1__on_tertiary: #FFFFFF;
+  --light_1__tertiary_container: #C1C1E5;
+  --light_1__tertiary_container_variant: #EEEEFB;
+  --light_1__on_tertiary_container: #4D5167;
+  --light_1__surface: #FFFFFF;
+  --light_1__surface_low_elevation: #FFFFFF;
+  --light_1__surface_medium_elevation: #FFFFFF;
+  --light_1__surface_high_elevation: #FFFFFF;
+  --light_1__surface_container: #DFE0E4;
+  --light_1__surface_container_variant: #EFF3F7;
+  --light_1__on_surface: #191E3B;
+  --light_1__on_surface_variant: #676A7D;
+  --light_1__inverse_surface: #0C0E1C;
+  --light_1__inverse_on_surface: #FFFFFF;
+  --light_1__overlay: #191E3B;
+  --light_1__on_overlay: #FFFFFF;
+  --light_1__outline: #818494;
+  --light_1__outline_variant: #DFE0E4;
+  --light_1__outline_focus: #1668E3;
+  --light_1__critical: #A7183C;
+  --light_1__on_critical: #FFFFFF;
+  --light_1__critical_container: #FED5D8;
+  --light_1__on_critical_container: #A7183C;
+  --light_1__positive: #227950;
+  --light_1__on_positive: #FFFFFF;
+  --light_1__positive_container: #BEECC6;
+  --light_1__on_positive_container: #105D4A;
+  --light_1__info: #7C6F9B;
+  --light_1__on_info: #FFFFFF;
+  --light_1__info_container: #E0DAEF;
+  --light_1__on_info_container: #574D6D;
+  --light_1__featured: #6AE0EB;
+  --light_1__on_featured: #191E3B;
+  --light_1__featured_container: #B2ECF0;
+  --light_1__on_featured_container: #11688D;
+  --light_1__shadow: #0C0E1C;
+  --light_1__scrim: #0C0E1C;
+  --global_navigation__header__shadow: 0px 2px 0.75rem rgba(12, 14, 28, 0.08);
+  --card__bordered__border_color: #DFE0E4;
+  --card__bordered__border_width: 1px;
+  --card__primary__background_color: #FFFFFF;
+  --card__secondary__background_color: #EFF3F7;
+  --card__highlight__background_color: #FFF9D9;
+  --card__theme_global_loyalty__standard__background_color: #191E3B;
+  --card__theme_global_loyalty__low_tier__background_color: #213470;
+  --card__theme_global_loyalty__middle_tier__background_color: #707480;
+  --card__theme_global_loyalty__high_tier__background_color: #8B6400;
+  --card__theme_global_loyalty__extra_high_tier__background_color: #202029;
+  --card__spacing_inner: 0.75rem;
+  --card__standard__spacing_inner: 1rem;
+  --card__placeholder__light__background_color: #B1B3BD;
+  --card__placeholder__dark__background_color: #999CA8;
+  --card__selected__border_color: #191E3B;
+  --card__selected__border_width: 2px;
+  --card__content_section__separator__border_color: #DFE0E4;
+  --card__content_section__separator__border_width: 1px;
+  --card__icon__fill_color: #191E3B;
+  --card__featured__header__background_color: #1668E3;
+  --card__featured__header__text_color: #FFFFFF;
+  --card__featured__header__spacing_inner_vert: 0.5rem;
+  --card__featured__header__spacing_inner_horiz: 0.75rem;
+  --card__featured__header__standard__spacing_inner_vert: 0.75rem;
+  --card__featured__header__standard__spacing_inner_horiz: 1rem;
+  --card__featured__header__font_size: 0.875rem;
+  --card__featured__header__font_weight: 700;
+  --card__featured__header__font_line_height: 1.125rem;
+  --card__focus__border_color: #1668E3;
+  --card__focus__border_width: 2px;
+  --card__theme_brand__dark__background_color: #191E3B;
+  --card__theme_brand__accent__background_color: #3D84F0;
+  --card__theme_brand__header__text_color: #FFFFFF;
+  --standard__display_font_stack: "Reckless XPD", "Centra No2", sans-serif;
+  --standard__display_font_weight: 400;
+  --standard__display_medium_font_size: 2.25rem;
+  --standard__display_medium_line_height: 2.5rem;
+  --standard__display_small_font_size: 1.75rem;
+  --standard__display_small_line_height: 2rem;
+  --standard__headline_font_stack: "Centra No2", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --standard__headline_font_weight: 500;
+  --standard__headline_extra_large_font_size: 2.25rem;
+  --standard__headline_extra_large_line_height: 2.5rem;
+  --standard__headline_large_font_size: 1.75rem;
+  --standard__headline_large_line_height: 2rem;
+  --standard__headline_medium_font_size: 1.25rem;
+  --standard__headline_medium_line_height: 1.5rem;
+  --standard__headline_small_font_size: 1rem;
+  --standard__headline_small_line_height: 1.25rem;
+  --standard__headline_overline_font_size: 0.75rem;
+  --standard__headline_overline_line_height: 1rem;
+  --standard__headline_overline_font_tracking: 0.64px;
+  --standard__body_font_stack: "Centra No2", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --standard__body_font_weight: 400;
+  --standard__body_large_font_size: 1rem;
+  --standard__body_large_line_height: 1.25rem;
+  --standard__body_large_line_height_variant: 1.5rem;
+  --standard__body_large_font_tracking: 0px;
+  --standard__body_medium_font_size: 0.875rem;
+  --standard__body_medium_line_height: 1.125rem;
+  --standard__body_medium_line_height_variant: 1.25rem;
+  --standard__body_medium_font_tracking: 0px;
+  --standard__body_small_font_size: 0.75rem;
+  --standard__body_small_line_height: 1rem;
+  --standard__body_small_line_height_variant: 1rem;
+  --standard__body_small_font_tracking: 0px;
+  --typography__heading_1__font_size: 3.5rem;
+  --typography__heading_1__font_weight: 500;
+  --typography__heading_1__font_line_height: 3.5rem;
+  --typography__heading_2__font_size: 2.625rem;
+  --typography__heading_2__font_weight: 500;
+  --typography__heading_2__font_line_height: 2.75rem;
+  --typography__heading_3__font_size: 2.25rem;
+  --typography__heading_3__font_weight: 500;
+  --typography__heading_3__font_line_height: 2.5rem;
+  --typography__heading_4__font_size: 1.75rem;
+  --typography__heading_4__font_weight: 500;
+  --typography__heading_4__font_line_height: 2rem;
+  --typography__heading_5__font_size: 1.25rem;
+  --typography__heading_5__font_weight: 500;
+  --typography__heading_5__font_line_height: 1.5rem;
+  --typography__heading_6__font_size: 1rem;
+  --typography__heading_6__font_weight: 500;
+  --typography__heading_6__font_line_height: 1.25rem;
+  --typography__heading_7__font_size: 0.875rem;
+  --typography__heading_7__font_weight: 500;
+  --typography__heading_7__font_line_height: 1.125rem;
+  --typography__heading_8__font_size: 0.75rem;
+  --typography__heading_8__font_weight: 500;
+  --typography__heading_8__font_line_height: 1rem;
+  --typography__subheading__font_size: 0.875rem;
+  --typography__subheading__font_weight: 400;
+  --typography__subheading__font_line_height: 1.125rem;
+  --typography__paragraph_1__font_size: 1rem;
+  --typography__paragraph_1__font_weight: 400;
+  --typography__paragraph_1__font_line_height: 1.5rem;
+  --typography__paragraph_2__font_size: 0.875rem;
+  --typography__paragraph_2__font_line_height: 1.25rem;
+  --typography__paragraph_3__font_size: 0.75rem;
+  --typography__paragraph_3__font_line_height: 1rem;
+  --typography__heading__text_color: #191E3B;
+  --typography__subheading__text_color: #191E3B;
+  --typography__paragraph__text_color: #191E3B;
+  --spacing__0x: 0px;
+  --spacing__2x: 0.5rem;
+  --spacing__3x: 0.75rem;
+  --spacing__1x: 0.25rem;
+  --spacing__4x: 1rem;
+  --spacing__6x: 1.5rem;
+  --spacing__8x: 2rem;
+  --spacing__12x: 3rem;
+  --spacing__16x: 4rem;
+  --standard__spacing__extra_small: 0.25rem;
+  --standard__spacing__small: 0.5rem;
+  --standard__spacing__medium: 1rem;
+  --standard__spacing__large: 1.5rem;
+  --standard__spacing__extra_large: 2rem;
+  --standard__spacing__section_medium: 2rem;
+  --standard__spacing__section_large: 3rem;
+  --standard__spacing__layout_horiz_medium: 2rem;
+  --standard__spacing__layout_vert_medium: 2rem;
+  --standard__spacing__layout_horiz_large: 3rem;
+  --standard__spacing__layout_vert_large: 3rem;
+  --standard__spacing__layout_min_page_margin_small: 1.5rem;
+  --standard__spacing__layout_min_page_margin_large: 3rem;
+  --sizing__0x: 0px;
+  --sizing__15x: 3.75rem;
+  --sizing__16x: 4rem;
+  --sizing__24x: 6rem;
+  --sizing__72x: 18rem;
+  --sizing__76x: 19rem;
+  --sizing__88x: 22rem;
+  --sizing__96x: 24rem;
+  --sizing__104x: 26rem;
+  --sizing__112x: 28rem;
+  --sizing__120x: 30rem;
+  --sizing__0x__half: 2px;
+  --sizing__0x__quarter: 1px;
+  --sizing__1x: 0.25rem;
+  --sizing__1x__half: 0.375rem;
+  --sizing__2x: 0.5rem;
+  --sizing__3x: 0.75rem;
+  --sizing__3x__half: 0.875rem;
+  --sizing__4x: 1rem;
+  --sizing__4x__half: 1.125rem;
+  --sizing__5x: 1.25rem;
+  --sizing__6x: 1.5rem;
+  --sizing__7x: 1.75rem;
+  --sizing__8x: 2rem;
+  --sizing__9x: 2.25rem;
+  --sizing__10x: 2.5rem;
+  --sizing__11x: 2.75rem;
+  --sizing__12x: 3rem;
+  --sizing__13x: 3.25rem;
+  --sizing__14x: 3.5rem;
+  --sizing__17x: 4.25rem;
+  --sizing__18x: 4.5rem;
+  --sizing__30x: 7.5rem;
+  --sizing__37x: 9.25rem;
+  --sizing__38x: 9.5rem;
+  --sizing__40x: 10rem;
+  --sizing__48x: 12rem;
+  --sizing__70x: 17.5rem;
+  --sizing__180x: 45rem;
+  --sizing__312x: 78rem;
+  --sizing__500x: 125rem;
+  --global_navigation__footer__max__sizing_width: 78rem;
+  --global_navigation__menu__container__background_color: #FFFFFF;
+  --global_navigation__menu__container__corner_radius: 0.5rem;
+  --global_navigation__menu__container__elevation: 0px 0.5rem 1rem 0px rgba(12, 14, 28, 0.24);
+  --global_navigation__menu__container__min__sizing_width: 3rem;
+  --global_navigation__menu__container__spacing_inner_vert: 0.75rem;
+  --global_navigation__header_nav_content__active__text_color: #1668E3;
+  --global_navigation__menu__list_item__spacing_inner_vert: 0.75rem;
+  --global_navigation__menu__list_item__spacing_inner_horiz: 1.5rem;
+  --global_navigation__menu__list_item__default__text_color: #191E3B;
+  --global_navigation__menu__list_item__font_size: 0.875rem;
+  --global_navigation__menu__list_item__font_weight: 400;
+  --global_navigation__menu__list_item__font_leading: 1.125rem;
+  --global_navigation__menu__list_item__icon__spacing_inner_horiz: 0.5rem;
+  --global_navigation__menu__list_item__divider__fill_color: #999CA8;
+  --global_navigation__header_nav_content__default__text_color: #191E3B;
+  --global_navigation__menu__trigger__spacing_inner_vert: 0.75rem;
+  --global_navigation__menu__list_item__spacing_outer_horiz: 0.5rem;
+  --global_navigation__header_nav_button__corner_radius: 0px;
+  --global_navigation__header_nav_content__font_weight: 500;
+  --global_navigation__header__max__sizing_width: 78rem;
+  --global_navigation__primary_row__background_color: #FFFFFF;
+  --global_navigation__primary_row__small__min__sizing_height: 3.5rem;
+  --global_navigation__primary_row__default__min__sizing_height: 4.5rem;
+  --global_navigation__secondary_row__background_color: #FFFFFF;
+  --global_navigation__secondary_row__top__border_color: #DFE0E4;
+  --global_navigation__secondary_row__top__border_width: 0px;
+  --global_navigation__secondary_row__small__min__sizing_height: 2.75rem;
+  --global_navigation__secondary_row__default__min__sizing_height: 2.75rem;
+  --header__background_color: #FFFFFF;
+  --global_navigation__header__shadow: 0px 2px 0.75rem rgba(12, 14, 28, 0.08);
+  --button__icon_only__corner_radius: 2500rem;
+  --button__label__font_weight: 500;
+  --button__secondary__active__border_color: #DFE0E4;
+  --button__secondary__hover__background_color: #ECF4FD;
+  --button__secondary__hover__text_color: #1668E3;
+  --button__secondary__hover__icon__fill_color: #1668E3;
+  --button__secondary__inverse__hover__background_color: rgba(255, 255, 255, 0.15);
+  --button__secondary__inverse__hover__text_color: #FFFFFF;
+  --button__secondary__inverse__hover__icon__fill_color: #FFFFFF;
+  --button__secondary__inverse__active__border_color: #FFFFFF;
+  --button__tertiary__hover__background_color: #ECF4FD;
+  --button__tertiary__hover__text_color: #1668E3;
+  --button__tertiary__hover__icon__fill_color: #1668E3;
+  --button__tertiary__inverse__hover__background_color: rgba(255, 255, 255, 0.15);
+  --button__tertiary__inverse__hover__text_color: #FFFFFF;
+  --button__tertiary__inverse__hover__icon__fill_color: #FFFFFF;
+  --button__floating_action__hover__background_color: #ECF4FD;
+  --button__floating_action__hover__icon__fill_color: #1668E3;
+  --button__floating__hover__background_color: #ECF4FD;
+  --button__floating__hover__text_color: #1668E3;
+  --button__floating__hover__icon__fill_color: #1668E3;
+  --button__paging__hover__background_color: #ECF4FD;
+  --button__paging__hover__icon__fill_color: #1668E3;
+  --button__paging__overlay__hover__background_color: rgba(12, 14, 28, 0.72);
+  --button__paging__overlay__hover__icon__fill_color: #FFFFFF;
+  --button__overlay__hover__background_color: rgba(12, 14, 28, 0.72);
+  --button__overlay__hover__text_color: #FFFFFF;
+  --button__overlay__hover__icon__fill_color: #FFFFFF;
+  --button__disabled__opacity: 0.36;
+  --button__small__spacing_inner_vert: 0.25rem;
+  --button__small__spacing_inner_horiz: 0.75rem;
+  --button__small__label__font_size: 0.75rem;
+  --button__small__label__font_line_height: 1rem;
+  --button__small__sizing_height: 2rem;
+  --button__small__icon__sizing: 1rem;
+  --button__small__content__spacing_between: 0.25rem;
+  --button__icon_only__small__sizing: 2rem;
+  --button__icon_only__small__icon__sizing: 1rem;
+  --button__medium__spacing_inner_vert: 0.25rem;
+  --button__medium__spacing_inner_horiz: 1rem;
+  --button__medium__label__font_size: 1rem;
+  --button__medium__label__font_line_height: 1.25rem;
+  --button__medium__sizing_height: 2.25rem;
+  --button__medium__icon__sizing: 1.125rem;
+  --button__medium__content__spacing_between: 0.5rem;
+  --button__icon_only__medium__sizing: 2.25rem;
+  --button__icon_only__medium__icon__sizing: 1.125rem;
+  --button__large__spacing_inner_vert: 0.25rem;
+  --button__large__spacing_inner_horiz: 1rem;
+  --button__large__label__font_size: 1rem;
+  --button__large__label__font_line_height: 1.25rem;
+  --button__large__sizing_height: 3rem;
+  --button__large__icon__sizing: 1.125rem;
+  --button__large__content__spacing_between: 0.5rem;
+  --button__icon_only__large__sizing: 3rem;
+  --button__icon_only__large__icon__sizing: 1.5rem;
+  --button__primary__default__background_color: #1668E3;
+  --button__primary__default__text_color: #FFFFFF;
+  --button__corner_radius: 2500rem;
+  --button__primary__hover__background_color: #0D4EAF;
+  --button__primary__active__background_color: #0E3672;
+  --button__primary__inverse__default__background_color: #FFFFFF;
+  --button__primary__inverse__default__text_color: #1668E3;
+  --button__primary__inverse__hover__background_color: #FFFFFF;
+  --button__primary__inverse__hover__text_color: #0D4EAF;
+  --button__primary__inverse__active__background_color: #FFFFFF;
+  --button__primary__inverse__active__text_color: #0D4EAF;
+  --button__floating__elevation: 0px 2px 0.75rem rgba(12, 14, 28, 0.08);
+  --button__secondary__default__border_color: #DFE0E4;
+  --button__secondary__border_width: 1px;
+  --button__secondary__default__background_color: #FFFFFF;
+  --button__secondary__default__text_color: #1668E3;
+  --button__secondary__default__icon__fill_color: #1668E3;
+  --global_navigation__button__secondary__default__background_color: #FFFFFF;
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--standard__body_font_stack), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: var(--standard__body_font_weight);
+  line-height: var(--standard__body_small_line_height_variant, 1rem);
+  color: var(--typography__paragraph__text_color, #191E3B);
+  background-color: var(--light_1__surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--standard__headline_font_stack), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: var(--typography__heading_2__font_weight, 500);
+  color: var(--typography__heading__text_color, #191E3B);
+  line-height: var(--typography__heading_2__font_line_height, 2.75rem);
+}
+
+h1 { font-size: var(--typography__heading_1__font_size, 3.5rem); }
+h2 { font-size: var(--typography__heading_2__font_size, 2.625rem); }
+h3 { font-size: var(--typography__heading_3__font_size, 2.25rem); }
+h4 { font-size: var(--typography__heading_4__font_size, 1.75rem); }
+h5 { font-size: var(--typography__heading_5__font_size, 1.25rem); }
+h6 { font-size: var(--typography__heading_6__font_size, 1rem); }
+
+/* Heading styles */
+.typography__heading-1 { font-size: var(--typography__heading_1__font_size); font-weight: var(--typography__heading_1__font_weight); line-height: var(--typography__heading_1__font_line_height); }
+.typography__heading-2 { font-size: var(--typography__heading_2__font_size); font-weight: var(--typography__heading_2__font_weight); line-height: var(--typography__heading_2__font_line_height); }
+.typography__heading-3 { font-size: var(--typography__heading_3__font_size); font-weight: var(--typography__heading_3__font_weight); line-height: var(--typography__heading_3__font_line_height); }
+.typography__heading-4 { font-size: var(--typography__heading_4__font_size); font-weight: var(--typography__heading_4__font_weight); line-height: var(--typography__heading_4__font_line_height); }
+.typography__heading-5 { font-size: var(--typography__heading_5__font_size); font-weight: var(--typography__heading_5__font_weight); line-height: var(--typography__heading_5__font_line_height); }
+.typography__heading-6 { font-size: var(--typography__heading_6__font_size); font-weight: var(--typography__heading_6__font_weight); line-height: var(--typography__heading_6__font_line_height); }
+.typography__heading-7 { font-size: var(--typography__heading_7__font_size); font-weight: var(--typography__heading_7__font_weight); line-height: var(--typography__heading_7__font_line_height); }
+.typography__heading-8 { font-size: var(--typography__heading_8__font_size); font-weight: var(--typography__heading_8__font_weight); line-height: var(--typography__heading_8__font_line_height); }
+
+.subheading { font-size: var(--typography__subheading__font_size); font-weight: var(--typography__subheading__font_weight); line-height: var(--typography__subheading__font_line_height); color: var(--typography__subheading__text_color, #191E3B); }
+
+.paragraph-1 { font-size: var(--typography__paragraph_1__font_size); font-weight: var(--typography__paragraph_1__font_weight); line-height: var(--typography__paragraph_1__font_line-height); }
+.paragraph-2 { font-size: var(--typography__paragraph_2__font_size); font-weight: var(--typography__paragraph_2__font_weight); line-height: var(--typography__paragraph_2__font_line-height); }
+.paragraph-3 { font-size: var(--typography__paragraph_3__font_size); font-weight: var(--typography__paragraph_3__font_weight); line-height: var(--typography__paragraph_3__font_line-height); }
+
+/* Layout */
+.page-container {
+  max-width: var(--global_navigation__footer__max__sizing_width);
+  margin: 0 auto;
+  padding: var(--standard__spacing__layout_min_page_margin_large, 3rem) var(--standard__spacing__layout_min_page_margin_small, 1.5rem);
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: var(--header__background_color);
+  box-shadow: var(--global_navigation__header__shadow);
+}
+
+.global-navigation-site-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.global-navigation-site-header-container {
+  width: 100%;
+  padding: var(--standard__spacing__layout_min_page_margin_small, 1.5rem) 0;
+}
+
+.global-navigation-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.global-navigation-row.primary {
+  padding: var(--global_navigation__primary_row__default__min__sizing_height, 4.5rem) 0;
+  background-color: var(--global_navigation__primary_row__background_color);
+}
+
+.global-navigation-row-container {
+  max-width: var(--global_navigation__header__max__sizing_width, 78rem);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.uitk-layout-flex {
+  display: flex;
+  align-items: center;
+}
+
+.uitk-layout-flex-align-items-center {
+  align-items: center;
+}
+
+.uitk-layout-flex-justify-content-center {
+  justify-content: center;
+}
+
+.uitk-layout-flex-gap-six {
+  gap: 1.5rem;
+}
+
+.uitk-spacing {
+  padding: var(--standard__spacing__medium, 1rem);
+}
+
+.uitk-spacing-padding-inline-six {
+  padding-inline: var(--spacing__6x, 1.5rem);
+}
+
+.uitk-header-brand-logo {
+  display: inline-block;
+}
+
+.uitk-header-brand-logo img {
+  max-height: 4rem;
+  width: auto;
+}
+
+/* Hero Section */
+.hero-section {
+  padding: var(--standard__spacing__section_large, 3rem) 0;
+  background: linear-gradient(135deg, var(--light_1__primary_container) 0%, var(--light_1__surface) 100%);
+}
+
+.hero-content {
+  max-width: 64rem;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-family: var(--standard__display_font_stack), "Reckless XPD", "Centra No2", sans-serif;
+  font-weight: var(--standard__display_font_weight, 400);
+  font-size: var(--standard__display_medium_font_size, 2.25rem);
+  line-height: var(--standard__display_medium_line_height, 2.5rem);
+  color: var(--light_1__on_primary, #FFFFFF);
+  margin-bottom: var(--spacing__3x, 0.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hero-subtitle {
+  font-size: var(--standard__display_small_font_size, 1.75rem);
+  line-height: var(--standard__display_small_line_height, 2rem);
+  color: var(--light_1__on_surface_variant, #676A7D);
+  margin-bottom: var(--spacing__6x, 1.5rem);
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--button__medium__spacing_inner_vert, 0.25rem) var(--button__medium__spacing_inner_horiz, 1rem);
+  font-family: var(--standard__headline_font_stack), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: var(--button__label__font_weight, 500);
+  font-size: var(--button__medium__label__font_size, 1rem);
+  line-height: var(--button__medium__label__font_line_height, 1.25rem);
+  cursor: pointer;
+  border-radius: var(--button__corner_radius, 2500rem);
+  transition: all 0.2s ease;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--button__primary__default__background_color, #1668E3);
+  color: var(--button__primary__default__text_color, #FFFFFF);
+}
+
+.btn-primary:hover {
+  background-color: var(--button__primary__hover__background_color, #0D4EAF);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: var(--button__secondary__default__background_color, #FFFFFF);
+  color: var(--button__secondary__default__text_color, #1668E3);
+  border: var(--button__secondary__default__border_width, 1px) solid var(--button__secondary__default__border_color, #DFE0E4);
+}
+
+.btn-secondary:hover {
+  background-color: var(--button__secondary__hover__background_color, #ECF4FD);
+  color: var(--button__secondary__hover__text_color, #1668E3);
+}
+
+/* Features Section */
+.features-section {
+  padding: var(--standard__spacing__section_large, 3rem) 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom var(--standard__spacing__section_medium, 2rem);
+}
+
+.section-title {
+  font-size: var(--typography__heading_1__font_size, 3.5rem);
+  font-weight: var(--typography__heading_1__font_weight, 500);
+  line-height: var(--typography__heading_1__font_line_height, 3.5rem);
+  color: var(--typography__heading__text_color, #191E3B);
+  margin-bottom: var(--spacing__2x, 0.5rem);
+}
+
+.section-subtitle {
+  font-size: var(--typography__paragraph_2__font_size, 0.875rem);
+  line-height: var(--typography__paragraph_2__font_line_height, 1.25rem);
+  color: var(--typography__paragraph__text_color, #191E3B);
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+/* Features Grid */
+.features-grid {
+  display: grid;
+  gap: var(--standard__spacing__section_medium, 2rem);
+  margin-top: var(--standard__spacing__section_large, 3rem);
+  padding-top: var(--standard__spacing__section_large, 3rem);
+  border-top: 1px solid var(--card__content_section__separator__border_color, #DFE0E4);
+}
+
+@media (min-width: 48rem) {
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.feature-card {
+  padding: var(--card__standard__spacing_inner, 1rem);
+  background-color: var(--card__primary__background_color, #FFFFFF);
+  border-radius: var(--sizing__4x, 1rem);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 20px rgba(12, 14, 28, 0.1);
+}
+
+.feature-card .feature-title {
+  font-size: var(--typography__heading_3__font_size, 2.25rem);
+  font-weight: var(--typography__heading_3__font_weight, 500);
+  line-height: var(--typography__heading_3__font_line_height, 2.5rem);
+  color: var(--card__icon__fill_color, #191E3B);
+  margin-bottom: var(--spacing__2x, 0.5rem);
+}
+
+.feature-card .feature-text {
+  font-size: var(--typography__paragraph_1__font_size, 1rem);
+  line-height: var(--typography__paragraph_1__font_line-height, 1.5rem);
+  color: var(--typography__paragraph__text_color, #191E3B);
+}
+
+/* Interactive Map Section */
+.interactive-map {
+  padding: var(--standard__spacing__section_large, 3rem) 0;
+  background-color: var(--light_1__surface_container_variant, #EFF3F7);
+}
+
+.map-wrapper {
+  max-width: 64rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.map-title {
+  font-size: var(--typography__heading_2__font_size, 2.625rem);
+  font-weight: var(--typography__heading_2__font_weight, 500);
+  line-height: var(--typography__heading_2__font_line_height, 2.75rem);
+  color: var(--typography__heading__text_color, #191E3B);
+  margin-bottom: var(--spacing__2x, 0.5rem);
+}
+
+.map-subtext {
+  font-size: var(--typography__paragraph_1__font_size, 1rem);
+  line-height: var(--typography__paragraph_1__font_line-height, 1.5rem);
+  color: var(--typography__paragraph__text_color, #191E3B);
+  margin-bottom: var(--spacing__4x, 1rem);
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+/* CTA Section */
+.cta-section {
+  padding: var(--standard__spacing__section_large, 3rem) 0;
+  background: linear-gradient(135deg, var(--light_1__featured_container, #B2ECF0) 0%, var(--light_1__surface) 100%);
+  text-align: center;
+}
+
+.cta-content {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.cta-title {
+  font-size: var(--typography__heading_1__font_size, 3.5rem);
+  font-weight: var(--typography__heading_1__font_weight, 500);
+  line-height: var(--typography__heading_1__font_line_height, 3.5rem);
+  color: var(--light_1__on_featured, #191E3B);
+  margin-bottom: var(--spacing__2x, 0.5rem);
+}
+
+.cta-subtext {
+  font-size: var(--typography__paragraph_1__font_size, 1rem);
+  line-height: var(--typography__paragraph_1__font_line-height, 1.5rem);
+  color: var(--typography__paragraph__text_color, #191E3B);
+  margin-bottom: var(--spacing__4x, 1rem);
+}
+
+/* Site Footer */
+.site-footer {
+  padding: var(--standard__spacing__section_large, 3rem) 0;
+  background-color: var(--light_1__inverse_surface, #0C0E1C);
+  color: var(--light_1__inverse_on_surface, #FFFFFF);
+  margin-top: var(--standard__spacing__section_large, 3rem);
+}
+
+.footer-content {
+  max-width: var(--global_navigation__footer__max__sizing_width, 78rem);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: var(--standard__spacing__medium, 1rem);
+  margin-top: var(--standard__spacing__medium, 1rem);
+}
+
+.footer-links li a {
+  color: var(--light_1__on_surface_variant, #676A7D);
+  text-decoration: none;
+  font-size: var(--font__size__200, 0.75rem);
+  transition: color 0.2s ease;
+}
+
+.footer-links li a:hover {
+  color: var(--light_1__primary, #1668E3);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
