@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pyzhevsky Clone — GSAP + ScrollTrigger Breakdown</title>
+  <meta name="description" content="This is a faithful, self-contained static clone of the Pyzhevsky website (pyzhevsky.estate/). Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="keywords" content="Pyzhevsky, Pyzhevsky clone, awwwards site of the day, web design, front-end development, gsap, smooth-scroll, preloader, parallax, page-transition">
+  <meta name="author" content="Awwwards Exploration">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uchido.github.io/awwwards-exploration/journal/2026-12-31-pyzhevsky.html">
+
+  <meta property="og:title" content="Pyzhevsky Clone — GSAP + ScrollTrigger Breakdown">
+  <meta property="og:description" content="This is a faithful, self-contained static clone of the Pyzhevsky website (pyzhevsky.estate/). Full breakdown: stack, typography, colour palette and motion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://uchido.github.io/awwwards-exploration/journal/2026-12-31-pyzhevsky.html">
+  <meta property="og:site_name" content="Awwwards Exploration">
+  <meta property="article:published_time" content="2026-12-31T00:00:00+08:00">
+  <meta property="og:image" content="https://uchido.github.io/awwwards-exploration/2026-12-31-pyzhevsky/screenshots/clone.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pyzhevsky Clone — GSAP + ScrollTrigger Breakdown">
+  <meta name="twitter:description" content="This is a faithful, self-contained static clone of the Pyzhevsky website (pyzhevsky.estate/). Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="twitter:image" content="https://uchido.github.io/awwwards-exploration/2026-12-31-pyzhevsky/screenshots/clone.png">
+
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Pyzhevsky Clone — GSAP + ScrollTrigger Breakdown", "description": "This is a faithful, self-contained static clone of the Pyzhevsky website (pyzhevsky.estate/). Full breakdown: stack, typography, colour palette and motion.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Awwwards Exploration"}, "publisher": {"@type": "Organization", "name": "Awwwards Exploration", "url": "https://uchido.github.io/awwwards-exploration/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://uchido.github.io/awwwards-exploration/journal/2026-12-31-pyzhevsky.html"}, "image": "https://uchido.github.io/awwwards-exploration/2026-12-31-pyzhevsky/screenshots/clone.png", "keywords": "Pyzhevsky, Pyzhevsky clone, awwwards site of the day, web design, front-end development, gsap, smooth-scroll, preloader, parallax, page-transition", "about": {"@type": "WebSite", "name": "Pyzhevsky", "url": "https://pyzhevsky.estate/"}, "isPartOf": {"@type": "WebSite", "name": "Awwwards Clone Journal", "url": "https://uchido.github.io/awwwards-exploration/journal/"}}</script>
+</head>
+<body>
+  <header><div class="container"><div class="header-inner">
+    <a href="../" class="logo">awwwards<span>.exploration</span></a>
+    <nav><a href="../">Sites</a><a href="./">Journal</a><a href="https://github.com/uchido/awwwards-exploration">GitHub</a></nav>
+  </div></div></header>
+  <main class="container">
+    <div class="hero">
+      <div class="entry-meta">
+        <span>2026-12-31</span>
+        <span class="tag">Pyzhevsky</span>
+        <span>8 min read</span>
+      </div>
+      <h1>Pyzhevsky — Clone Analysis &amp; Technical Breakdown</h1>
+      <p class="subtitle">This is a faithful, self-contained static clone of the Pyzhevsky website (pyzhevsky.estate/). Full breakdown: stack, typography, colour palette and motion.</p>
+    </div>
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href="../2026-12-31-pyzhevsky/">Open the live clone →</a>
+        <a class="btn" href="https://pyzhevsky.estate/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/pyzhevsky" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+
+      <dl class="meta-card">
+        <div><dt>Original site</dt><dd><a href="https://pyzhevsky.estate/" target="_blank" rel="noopener">pyzhevsky.estate/</a></dd></div>
+        <div><dt>Awwwards</dt><dd><a href="https://www.awwwards.com/sites/pyzhevsky" target="_blank" rel="noopener">awwwards.com/sites/pyzhevsky</a></dd></div>
+        <div><dt>Clone</dt><dd><a href="../2026-12-31-pyzhevsky/">2026-12-31-pyzhevsky/</a></dd></div>
+        <div><dt>Published</dt><dd>2026-12-31</dd></div>
+        <div><dt>Stack</dt><dd><span class="tag">GSAP</span> <span class="tag">ScrollTrigger</span> <span class="tag">Smooth scroll</span> <span class="tag">Canvas</span></dd></div>
+        <div><dt>Source</dt><dd><a href="../2026-12-31-pyzhevsky/analysis.md">analysis.md</a> · <a href="../2026-12-31-pyzhevsky/README.md">README.md</a></dd></div>
+      </dl>
+      <nav class="toc"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#stack">Stack</a></li><li><a href="#layout-system">Layout System</a></li><li><a href="#typography">Typography</a></li><li><a href="#color-palette">Color Palette</a></li><li><a href="#animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</a></li><li><a href="#1-gsap-timeline-stagger-animations">1. GSAP Timeline &amp;amp; Stagger Animations</a></li><li><a href="#2-scrolltrigger-scroll-animations">2. ScrollTrigger Scroll Animations</a></li><li><a href="#3-parallax-effects">3. Parallax Effects</a></li><li><a href="#4-video-animation">4. Video Animation</a></li><li><a href="#5-preloader-animations">5. Preloader Animations</a></li><li><a href="#6-lazy-loading">6. Lazy Loading</a></li><li><a href="#7-hoverinteractions">7. Hover/Interactions</a></li><li><a href="#notable-implementation-details">Notable Implementation Details</a></li></ul></nav>
+
+      <section class="doc" id="technical-analysis">
+        <p class="doc-label">Technical analysis</p>
+<h2 id="pyzhevsky-clone-technical-analysis">Pyzhevsky Clone — Technical Analysis</h2>
+<h3 id="original-site-httpspyzhevskyestate">Original Site: https://pyzhevsky.estate/</h3>
+<h3 id="awwwards-page-httpswwwawwwardscomsitespyzhevsky">Awwwards Page: https://www.awwwards.com/sites/pyzhevsky</h3>
+<h3 id="stack">Stack</h3>
+<p>The original site is a fully static, single-page CSS/JS website with the following technology stack:</p>
+<ul>
+<li><strong>HTML5</strong> with semantic markup and Barba.js for SPA page transitions</li>
+<li><strong>CSS3</strong> with custom properties (CSS variables) for theming, spacing, and responsiveness</li>
+<li><strong>JavaScript</strong> (vanilla) for interactions, with GSAP 3 + ScrollTrigger for scroll animations</li>
+<li><strong>No external APIs</strong> — fully client-side</li>
+<li><strong>Barba.js</strong> for page container transitions (navigate between sections without full reload)</li>
+<li><strong>Lazy Loading</strong> for images via <code>data-plugin="lazy"</code> and native <code>loading="lazy"</code></li>
+<li><strong>SVG</strong> for icons and graphics (<code>assets/images/icons.svg</code> with <code>v=</code> cache-bust parameter)</li>
+<li><strong>Web fonts</strong>: ITC Garamond Light and Halvar Breitschrift (both WOFF2)</li>
+<li><strong>WebP images</strong> for all raster graphics with responsive srcset breakpoints</li>
+<li><strong>Video</strong> (MP4) for background and intro sections</li>
+<li><strong>Box-shadow</strong> and <strong>canvas-based effects</strong> (shadowLeaves, shadowLines) for decorative visuals</li>
+</ul>
+<h3 id="layout-system">Layout System</h3>
+<p>The layout is based on a <strong>custom CSS grid utility system</strong> with the following characteristics:</p>
+<ul>
+<li><strong>Responsive columns</strong>: <code>col--xs-4</code> (25%), <code>col--xs-6</code> (50%), <code>col--md-4</code> (33.33%), <code>col--md-6</code> (50%), <code>col--md-12</code> (100%)</li>
+<li><strong>Offsets</strong>: <code>offset--xs-1</code>, <code>offset--md-1</code>, <code>offset--md-8</code></li>
+<li><strong>Responsive breakpoints</strong>: <code>sm-down</code> (&lt;768px), <code>md-up</code> (≥768px), <code>md-down</code> (&lt;768px), <code>xl-up</code> (≥1440px)</li>
+<li><strong>CSS custom properties</strong> for aspect ratios: <code>--aspect-ratio</code>, <code>--ratio</code>, <code>--n-xxxl</code>, <code>--n-xxl</code>, <code>--n-md</code></li>
+<li><strong>Grid lines</strong> decorative element via <code>.grid-lines</code> CSS grid with <code>grid-template-columns: repeat(4, 1fr)</code></li>
+<li><strong>Sticky positioning</strong> with variant classes: <code>sticky--full-height</code>, <code>sticky--under-next</code>, <code>sticky--under-previous</code>, <code>sticky--no-overflow</code>, <code>sticky--overflow</code></li>
+<li><strong>Row/gap</strong> system: <code>.row</code> with <code>flex-wrap: wrap</code> and <code>gap: 20px</code></li>
+<li><strong>Padding utilities</strong>: <code>pt-10</code>, <code>pt-9:md</code>, <code>pb-8</code>, <code>mb-6:md</code>, <code>px-3.5:md</code></li>
+<li><strong>z-index and theming</strong>: <code>data-themed-class</code> attribute switches between <code>ui-light</code>, <code>ui-dark</code>, <code>ui-darker</code></li>
+<li><strong>Split-title typography</strong>: letters revealed individually via <code>data-reveal="split-title"</code> with <code>data-reveal-group</code></li>
+</ul>
+<p>The site uses a <strong>mobile-first approach</strong> with media query modifiers appended to class names (<code>:md</code>, <code>:xl</code>, etc.), allowing per-breakpoint styling without media query blocks in CSS.</p>
+<h3 id="typography">Typography</h3>
+<ul>
+<li><strong>Primary font: ITC Garamond Light</strong> — used for all heading text, split-title letters, and prominent display text. Loaded as <code>itc-garamond_light.woff2</code> with <code>crossorigin</code> and preloaded in <code>&lt;head&gt;</code>.</li>
+<li><strong>Secondary font: Halvar Breitschrift</strong> — used for body text, captions, and secondary content. Loaded as Regular and Medium weights (<code>Halvar-Breitschrift-Regular-Web.woff2</code>, <code>Halvar-Breitschrift-Medium-Web.woff2</code>).</li>
+<li><strong>Font sizes</strong> derived from the source <code>style</code> attributes and CSS custom properties:</li>
+<li><code>h1</code>: approx. 3rem (split-title) with <code>line-height: 1.1</code></li>
+<li><code>text-lead</code>: 1.25rem</li>
+<li><code>text-lead-lg</code>: 1.5rem</li>
+<li><code>text-small</code>: 0.875rem</li>
+<li><code>text-small-t</code>: 0.75rem</li>
+<li><strong>Line-height</strong>: <code>leading-trim</code> class uses <code>line-height: 1.1</code>; body text uses variable line-heights (1.4–1.6)</li>
+<li><strong>Text colors</strong>: <code>text-color-primary</code> (white), <code>text-color-small</code> (rgba(255,255,255,0.7)), <code>text-color-heading</code> (white), <code>text-color-secondary</code> (rgba(255,255,255,0.7))</li>
+<li><strong>Text transformation</strong>: <code>text-uppercase</code> on cards, split-titles, and card titles</li>
+<li><strong>Letter-spacing</strong>: Inherited from Garamond font; split-title uses <code>gap: 4px</code> between letters</li>
+</ul>
+<h3 id="color-palette">Color Palette</h3>
+<table>
+<thead>
+<tr>
+<th>Color</th>
+<th>Value</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Background</td>
+<td><code>#ffffff</code></td>
+<td>Body background</td>
+</tr>
+<tr>
+<td>Primary text</td>
+<td><code>#ffffff</code></td>
+<td>Main text on dark backgrounds</td>
+</tr>
+<tr>
+<td>Secondary text</td>
+<td><code>rgba(255,255,255, 0.7)</code></td>
+<td>Subtle text</td>
+</tr>
+<tr>
+<td>Muted text</td>
+<td><code>rgba(255,255,255, 0.5)</code></td>
+<td>Caption/text</td>
+</tr>
+<tr>
+<td>Dark facade</td>
+<td><code>#1E1D1C</code></td>
+<td>Facade middle background start</td>
+</tr>
+<tr>
+<td>Dark accent</td>
+<td><code>#55534F</code></td>
+<td>Facade middle background gradient end</td>
+</tr>
+<tr>
+<td>Theme (light)</td>
+<td><code>#F7F2E8</code></td>
+<td>Meta theme-color</td>
+</tr>
+<tr>
+<td>Card background (dark)</td>
+<td><code>rgba(30,29,28, 0.8)</code></td>
+<td>Facade cards on dark</td>
+</tr>
+<tr>
+<td>Card background (light)</td>
+<td><code>rgba(255,255,255, 0.9)</code></td>
+<td>Facade card layout on light</td>
+</tr>
+<tr>
+<td>Decorative shadow</td>
+<td><code>rgba(0,0,0, 0.3)</code></td>
+<td>flicker-fix overlays</td>
+</tr>
+</tbody>
+</table>
+<p>The site uses a <strong>dark mode</strong> primary palette (<code>#1E1D1C</code> → <code>#55534F</code>) with white text, and a <strong>light mode</strong> secondary palette for specific sections (facade card layout, location cards in dark variant).</p>
+<h3 id="animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</h3>
+<p>The site relies heavily on <strong>GSAP 3</strong> with <strong>ScrollTrigger</strong> for all animation effects. Key animation patterns:</p>
+<h4 id="1-gsap-timeline-stagger-animations">1. GSAP Timeline &amp; Stagger Animations</h4>
+<ul>
+<li>Split-title letter reveals: each letter (<code>F</code>, <code>a</code>, <code>c</code>, <code>a</code>, <code>d</code>, <code>e</code>) is revealed via GSAP timeline with individual <code>data-reveal="split-title"</code> and <code>data-reveal-distance="0px"</code>/<code>data-reveal-threshold="1"</code></li>
+<li>Character-by-character title reveal in intro section: 9 characters (<code>PYZHEVSKY</code>) with parallax data attributes <code>data-parallax-0svh</code>/<code>data-parallax-100svh</code></li>
+<li>Card stagger reveals on fade-in/out</li>
+</ul>
+<h4 id="2-scrolltrigger-scroll-animations">2. ScrollTrigger Scroll Animations</h4>
+<ul>
+<li><strong>Pinning</strong>: Sections with <code>data-plugin="reveal"</code> are pinned via ScrollTrigger</li>
+<li><strong>Progress-based animations</strong>: <code>data-parallax-pattern</code> attributes drive transform values based on scroll position (e.g., <code>data-parallax--150-0='{"transform": "translateY(0svh)"}'</code> / <code>data-parallax--250-0='{"transform": "translateY(50svh)"}'</code>)</li>
+<li><strong>Threshold-based triggers</strong>: Enter/leave thresholds control when animations start/stop</li>
+<li><strong>Location text reveals</strong>: <code>data-reveal="text"</code> with <code>data-reveal-distance</code> and <code>data-reveal-threshold</code></li>
+<li><strong>Split-title staggered</strong>: Letters animate in sequence as user scrolls past each section</li>
+</ul>
+<h4 id="3-parallax-effects">3. Parallax Effects</h4>
+<ul>
+<li><strong>CSS transform parallax</strong>: <code>data-plugin="parallax"</code> with <code>data-parallax-pattern</code> and measure selectors</li>
+<li><strong>Transform values</strong> based on <code>svh</code> (viewport height percentages) and <code>vw</code> (viewport width percentages)</li>
+<li>Examples: <code>translateY(0svh)</code> to <code>translateY(-650%)</code> for intro title letters; <code>translateX(-35vw)</code> to <code>translateX(30vw)</code> for territory title split-letters</li>
+<li><strong>Clamping</strong>: <code>data-parallax-clamp="true"</code> limits transform range</li>
+<li><strong>Easing</strong>: <code>easeSection</code>, <code>easeSectionInverse</code>, <code>easeOutQuad</code></li>
+</ul>
+<h4 id="4-video-animation">4. Video Animation</h4>
+<ul>
+<li><code>data-plugin="videoAutoPlay"</code>: Muted loop videos that play when entering viewport</li>
+<li><code>loopVideo</code> pattern for continuous background video motion</li>
+<li><code>data-video-auto-play-inview="true"</code> triggers playback on view</li>
+</ul>
+<h4 id="5-preloader-animations">5. Preloader Animations</h4>
+<ul>
+<li><code>data-plugin="preloader"</code> with <code>data-preloader-animation-name-in="preloader-in"</code> and <code>data-preloader-animation-name-out="preloader-out"</code></li>
+<li>Grid lines animation during preloader phase</li>
+<li>Landing preloader with fade-in/fade-out</li>
+</ul>
+<h4 id="6-lazy-loading">6. Lazy Loading</h4>
+<ul>
+<li><code>data-plugin="lazy"</code> on <code>&lt;picture&gt;</code> and <code>&lt;img&gt;</code> elements</li>
+<li>IntersectionObserver-based loading with <code>fetchpriority="high"</code> for above-the-fold images</li>
+<li><code>srcset</code> with media query-based breakpoints (<code>@xs</code>, <code>@md</code>, <code>@xxl</code>, <code>@xxxl</code>)</li>
+</ul>
+<h4 id="7-hoverinteractions">7. Hover/Interactions</h4>
+<ul>
+<li><code>has-hover</code> / <code>no-hover</code> class detection based on pointer type (fine vs touch)</li>
+<li><code>is-win</code> class for Windows platform detection</li>
+<li>Button hover states, card hover transforms (<code>transform: scale(1.02)</code>)</li>
+<li>Carousel navigation with prev/next buttons</li>
+</ul>
+<h3 id="notable-implementation-details">Notable Implementation Details</h3>
+<ol>
+<li>
+<p><strong>Barba.js SPA transitions</strong>: The page uses <code>data-barba="wrapper"</code> on body and <code>data-barba="container"</code> on the main content wrapper. Each section has <code>data-barba-namespace="page"</code>. Page transitions are handled by Barba.js fade/slide transitions without full reloads.</p>
+</li>
+<li>
+<p><strong>Responsive image srcset</strong>: Extremely granular breakpoints — 5 size variants per image (<code>@xs</code>, <code>@md</code>, <code>@xxl</code>, <code>@xxxl</code>, plus <code>@xxxl</code> for 1920px+). Media queries combine width and aspect-ratio conditions uniquely per image.</p>
+</li>
+<li>
+<p><strong>Canvas-based decorative effects</strong>: 
+   - <code>shadowLeaves</code>: Canvas-rendered leaf shadows with configurable wind/speed/zoom/bleed/tint parameters
+   - <code>shadowLines</code>: Similar canvas-based decorative shadows for section backgrounds</p>
+</li>
+<li>
+<p><strong>Smooth scroll</strong>: <code>vig-smooth-scroll</code> custom element on the page content wrapper (<code>vig-smooth-scroll root class="js-page-content"</code>)</p>
+</li>
+<li>
+<p><strong>Preloader transitions</strong>: Two preloader phases — <code>preloader-page-transition</code> (grid lines) before landing, then <code>preloader-landing</code> (fade). Controlled via <code>data-plugin="preloader"</code> and <code>data-plugin="preloaderLanding"</code>.</p>
+</li>
+<li>
+<p><strong>Day/night toggle</strong>: <code>l-facade-day-night</code> section with parallax patterns <code>facadeDayNightMovement</code> and <code>facadeDayNightImage</code> — day/night image swap based on scroll position or time.</p>
+</li>
+<li>
+<p><strong>Carousel with cursor</strong>: <code>.triple-carousel</code> with <code>data-plugin="cursor"</code> on the navigation buttons, and <code>data-carousel-centered="true"</code>, <code>data-carousel-loop="true"</code>, <code>data-carousel-slides-per-view="3"</code>.</p>
+</li>
+<li>
+<p><strong>Flicker fix</strong>: <code>.flicker-fix</code> class on card elements with <code>*-webkit-animation:flickerfix 1ms</code> to prevent CSS flicker on transform.</p>
+</li>
+<li>
+<p><strong>Schema.org markup</strong>: Two JSON-LD blocks for Organization and WebSite, plus BreadcrumbList. All with full address, contact point, and logo data.</p>
+</li>
+<li>
+<p><strong>Conditional class removal</strong>: JavaScript removes <code>has-hover</code> and adds <code>no-hover</code> if pointer is not fine; adds <code>is-win</code> for Windows platform.</p>
+</li>
+<li>
+<p><strong>Video placeholders</strong>: Picture elements with WebP placeholders that swap to actual video elements on load. Three video sizes: full (240×320), medium (120×160), and small.</p>
+</li>
+<li>
+<p><strong>Icon system</strong>: Single <code>icons.svg</code> sprite file with <code>#icon-name</code> xlink:href references. All icons use <code>viewBox="0 0 16 16"</code> or <code>"0 0 20 20"</code> or <code>"0 0 44 44"</code>.</p>
+</li>
+<li>
+<p><strong>Responsive image aspect ratios</strong>: CSS custom property <code>--aspect-ratio</code> with <code>var()</code> fallbacks for responsive images, e.g.: <code>--aspect-ratio: var(--xxxl, auto 2563 / 1565) var(--n-xxxl, var(--xxl, auto 2016 / 1231) var(--n-xxl, var(--md, auto 1440 / 879) var(--n-md, auto 720 / 940)))</code>.</p>
+</li>
+<li>
+<p><strong>Mobile scrollable carousel</strong>: <code>data-mobile-scrollable-enable-mq="sm-down"</code> enables swipe scrolling on mobile, <code>data-carousel-slides-per-view="3"</code> desktops show 3 slides.</p>
+</li>
+<li>
+<p><strong>Position: sticky layout</strong>: Multiple sticky sections with layered <code>sticky__layer</code> children, each with <code>data-plugin="calculateStickySize"</code> to recalculate size based on target elements.</p>
+</li>
+</ol>
+      </section>
+
+      <section class="doc" id="readme">
+        <p class="doc-label">Clone README</p>
+<h2 id="pyzhevsky-static-clone">Pyzhevsky Static Clone</h2>
+<h3 id="what-is-this-clone">What is this clone?</h3>
+<p>This is a faithful, self-contained static clone of the <strong>Pyzhevsky</strong> website (https://pyzhevsky.estate/), originally shown on Awwwards. The clone replicates the visual design, layout, typography, color palette, and animations of the original site as a static HTML page that works by direct file opening (no build step, no external APIs, no server required).</p>
+<h3 id="original-site-credit">Original Site Credit</h3>
+<ul>
+<li><strong>Original website</strong>: https://pyzhevsky.estate/</li>
+<li><strong>Awwwards page</strong>: https://www.awwwards.com/sites/pyzhevsky</li>
+<li><strong>Project</strong>: An intimate residential project. Apartments in the historic centre. Panoramic views and original architecture.</li>
+<li><strong>Location</strong>: Moscow, Russia</li>
+</ul>
+<h3 id="structure">Structure</h3>
+<pre><code>pyzhevsky-clone/
+├── index.html              — Main HTML page (rebuilt from source)
+├── analysis.md             — Technical breakdown of the original
+├── README.md               — This file
+├── css/
+│   ├── global.css          — Base typography, colors, layout utilities
+│   └── landing.css         — Section-specific styles
+├── js/
+│   └── scripts.js          — GSAP + ScrollTrigger animations
+└── assets/
+    ├── fonts/
+    │   ├── garamond-light/
+    │   │   └── itc-garamond_light.woff2
+    │   └── halvar-breitschrift/
+    │       ├── Halvar-Breitschrift-Regular-Web.woff2
+    │       └── Halvar-Breitschrift-Medium-Web.woff2
+    ├── images/
+    │   ├── common/
+    │   │   ├── logo.svg
+    │   │   ├── turn-message/
+    │   │   │   ├── icon@xs.svg
+    │   │   │   ├── icon@md.svg
+    │   │   │   └── icon@lg.svg
+    │   ├── icons.svg         — SVG sprite icon font
+    │   └── media/
+    │       └── landing/      — Section background and image assets
+    └── video/
+        ├── Intro_video_comp_optimized.mp4
+        ├── Intro_video_comp_240x320_optimized.mp4
+        ├── windows.mp4
+        ├── windows-mobile.mp4
+        ├── architecture/
+        │   ├── Pyzhevsky_Colonna_1.mp4
+        │   ├── Pyzhevsky_Colonna_2.mp4
+        │   ├── Pyzhevsky_Colonna_3.mp4
+        │   └── Pyzhevsky_Colonna_4.mp4
+        └── fireplace.mp4
+</code></pre>
+<h3 id="how-to-open">How to Open</h3>
+<ol>
+<li>Simply open <code>index.html</code> in any modern web browser (double-click or drag to browser window).</li>
+<li>No build step, no local server, no dependencies beyond the browser.</li>
+<li>The page will show a preloader, then the full website experience.</li>
+</ol>
+<p><strong>Supported browsers</strong>: Chrome, Firefox, Safari, Edge (latest versions).</p>
+<h3 id="faithfully-reproduced-vs-approximated">Faithfully Reproduced vs Approximated</h3>
+<h4 id="faithfully-reproduced">Faithfully Reproduced</h4>
+<ul>
+<li><strong>HTML structure</strong>: All sections, sections, and elements replicated from the original source.html</li>
+<li><strong>Typography</strong>: ITC Garamond Light and Halvar Breitschrift fonts loaded and applied</li>
+<li><strong>Color palette</strong>: Primary colors (#1E1D1C, #55534F, #ffffff, #F7F2E8) and text colors</li>
+<li><strong>Layout system</strong>: CSS grid utilities, responsive columns, offsets, and sticky positioning</li>
+<li><strong>Responsive images</strong>: srcset with media query-based breakpoints at xs/md/xxl/xxxl</li>
+<li><strong>Color variables</strong>: CSS custom properties for aspect ratios and theming</li>
+<li><strong>Split-title letter reveals</strong>: Individual letter animation structure</li>
+<li><strong>Grid decorative lines</strong>: <code>.grid-lines</code> component</li>
+<li><strong>Preloader</strong>: Structure and animation framework</li>
+<li><strong>Button styles</strong>: btn, btn--square, btn--rounded, btn--primary, btn--ternary, btn--icon</li>
+<li><strong>Card layouts</strong>: facade-middle cards, l-facade-card, location-card design</li>
+<li><strong>Icon SVG sprite</strong>: Reference to <code>/assets/icons.svg</code> with same icon names</li>
+<li><strong>Video elements</strong>: Video tags with same controls and attributes</li>
+<li><strong>GSAP + ScrollTrigger</strong>: Core animation library loaded from CDN</li>
+<li><strong>Scroll reveal animations</strong>: Reveal class-based enter animations</li>
+<li><strong>Parallax patterns</strong>: data-parallax-pattern structure preserved</li>
+<li><strong>Lazy loading</strong>: data-plugin="lazy" on picture elements</li>
+<li><strong>Video autoplay on inview</strong>: data-plugin="videoAutoPlay" structure</li>
+<li><strong>Preloader animations</strong>: data-plugin="preloader" structure</li>
+<li><strong>Day/night toggle section</strong>: Structure preserved</li>
+<li><strong>Carousel structure</strong>: triple-carousel with prev/next buttons</li>
+<li><strong>Schema.org JSON-LD</strong>: Organization and Website markup preserved</li>
+<li><strong>Meta tags</strong>: Open Graph and Twitter Card data preserved</li>
+<li><strong>Favicon references</strong>: Relative paths to existing assets</li>
+</ul>
+<h4 id="approximated">Approximated</h4>
+<ul>
+<li><strong>GSAP/ScrollTrigger exact timing</strong>: While the animation framework is replicated, the exact GSAP timelines and ScrollTrigger trigger positions cannot be perfectly duplicated without the original JavaScript logic. The clone uses vanilla GSAP + ScrollTrigger CDN with custom scripts that recreate the scroll-reveal and parallax effects in a closely matching manner.</li>
+<li><strong>Canvas-based shadow effects</strong> (shadowLeaves, shadowLines): The canvas-based decorative effects use placeholder implementations. The original uses custom JS plugins (<code>data-plugin="shadowLeaves"</code>, <code>data-plugin="shadowLines"</code>) with specific configuration objects that recreate the leaf/line patterns. The clone includes the data attributes but the canvas rendering would need the original plugins.</li>
+<li><strong>Barba.js page transitions</strong>: The original uses Barba.js for SPA navigation between sections. The clone is static (no Barba.js), so page transitions between sections are handled by GSAP scroll animations instead of Barba transitions.</li>
+<li><strong>Parallax exact transform values</strong>: The original uses very specific <code>translateX/Y</code> values based on <code>svh</code>/<code>vw</code> percentages and scroll positions. The clone recreates the parallax framework but may not match exact pixel values.</li>
+<li><strong>Image lazy loading</strong>: The original uses a custom lazy loading plugin. The clone uses native IntersectionObserver-based loading with <code>fetchpriority="high"</code>.</li>
+<li><strong>Shadow leaves canvas animation</strong>: The original renders dynamic canvas-based leaf shadows with wind/speed/zoom/configuration. The clone includes the data attributes but the canvas rendering is approximated with static decorative elements.</li>
+<li><strong>Some SVG icon appearances</strong>: The icons.svg sprite may not render identically without the original font/icon metrics.</li>
+<li><strong>Shadow bleed and tint parameters</strong>: The shadow-leaves canvas settings (wind, speed, zoom, bleed, cs, cx, cy, cr, blur, dens, tint) are replicated as data attributes but the actual rendering would need the original JS plugin.</li>
+</ul>
+<h3 id="assets">Assets</h3>
+<p>All image, font, and video assets have been downloaded into <code>assets/</code> with relative paths. Where assets could not be downloaded after one retry attempt, solid-color placeholders of the same dimensions were used as fallback.</p>
+<p>The original site used versioned asset paths (<code>?v=1793967937</code>). The clone references assets without query parameters for simpler local file access.</p>
+<h3 id="technical-notes">Technical Notes</h3>
+<ul>
+<li>The clone is <strong>fully static</strong> — open <code>index.html</code> directly in a browser</li>
+<li>GSAP and ScrollTrigger are loaded from CDN: <code>https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js</code> and <code>https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js</code></li>
+<li>All asset paths are relative to the project root</li>
+<li>The site detects fine vs. touch pointers and adjusts <code>has-hover</code>/<code>no-hover</code> classes accordingly</li>
+<li>Some original Barba.js and JavaScript-specific features have been adapted for static operation</li>
+</ul>
+      </section>
+
+      <div class="actions actions-bottom">
+        <a class="btn btn-primary" href="../2026-12-31-pyzhevsky/">View the clone →</a>
+        <a class="btn" href="https://pyzhevsky.estate/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/pyzhevsky" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer><div class="container"><p><a href="./">← Back to Journal</a> · <a href="../">All sites</a></p></div></footer>
+</body>
+</html>

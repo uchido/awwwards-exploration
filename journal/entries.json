@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-31",
+    "slug": "2026-12-31-pyzhevsky",
+    "title": "Pyzhevsky Clone — GSAP + ScrollTrigger Breakdown",
+    "site_name": "Pyzhevsky",
+    "site_url": "https://pyzhevsky.estate/",
+    "awwwards_url": "https://www.awwwards.com/sites/pyzhevsky",
+    "excerpt": "This is a faithful, self-contained static clone of the Pyzhevsky website (pyzhevsky.estate/), originally shown on Awwwards.",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "8 min",
+    "tags": [
+      "gsap",
+      "smooth-scroll",
+      "preloader",
+      "parallax",
+      "page-transition"
+    ],
+    "stack": [
+      "GSAP",
+      "ScrollTrigger",
+      "Smooth scroll",
+      "Canvas"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2026-12-31-pyzhevsky/screenshots/clone.png",
+    "content_path": "2026-12-31-pyzhevsky.html"
+  },
+  {
     "date": "2026-12-30",
     "slug": "2026-12-30-route-66-centennial",
     "title": "Route 66 Centennial Clone — React + GSAP Breakdown",
