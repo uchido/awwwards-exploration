@@ -1,5 +1,30 @@
 [
   {
+    "date": "2027-01-01",
+    "slug": "2027-01-01-andreas-portfolio",
+    "title": "andreas.vision Clone — GSAP + ScrollTrigger Breakdown",
+    "site_name": "andreas.vision",
+    "site_url": "https://andreas.vision/",
+    "awwwards_url": "https://www.awwwards.com/sites/andreas-portfolio",
+    "excerpt": "This repository contains a complete static clone of the andreas.vision website, rebuilt entirely with HTML, CSS.",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "6 min",
+    "tags": [
+      "gsap",
+      "page-transition",
+      "canvas"
+    ],
+    "stack": [
+      "GSAP",
+      "ScrollTrigger",
+      "Canvas",
+      "Page transitions"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2027-01-01-andreas-portfolio/screenshots/clone.png",
+    "content_path": "2027-01-01-andreas-portfolio.html"
+  },
+  {
     "date": "2026-12-31",
     "slug": "2026-12-31-pyzhevsky",
     "title": "Pyzhevsky Clone — GSAP + ScrollTrigger Breakdown",

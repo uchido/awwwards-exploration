@@ -1,0 +1,47 @@
+:root{
+--control-2xs:20px;
+--control-xs:24px;
+--control-sm:28px;
+--control-md:32px;
+--control-lg:36px;
+--radius-control-2xs:4px;
+--radius-control-xs:6px;
+--radius-control-sm:8px;
+--radius-control-md:10px;
+--radius-control-lg:12px;
+--radius-control:var(--radius-control-sm);
+--radius-surface:12px;
+--radius-card:16px;
+--focus-ring-width:1.5px;
+--focus-ring-color:color-mix(in srgb,var(--palette-b100) 44%,transparent);
+--focus-ring:inset 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+--ease-move:cubic-bezier(0.22,1,0.36,1);
+--motion-quick:160ms;
+--motion-standard:220ms;
+--motion-calm:320ms;
+--motion-slow:420ms;
+--hover-in:90ms;
+--hover-out:140ms;
+--control-edge:inset 0 0 0 1px color-mix(in srgb,var(--palette-b100) 11%,transparent);
+--control-edge-hover:inset 0 0 0 1px color-mix(in srgb,var(--palette-b100) 20%,transparent);
+--row-fill:color-mix(in srgb,var(--palette-b100) 5%,transparent);
+--row-fill-hover:color-mix(in srgb,var(--palette-b100) 8%,transparent);
+}:root,[data-density="default"]{
+--field-height:36px;
+--field-radius:var(--radius-control-lg);
+--field-fill:var(--button-surface);
+--menu-item-height:32px;
+--popup-enter-duration:var(--motion-standard);
+}[data-density="studio"]{
+--field-height:var(--control-md);
+--field-radius:var(--radius-control-md);
+--field-fill:var(--button-surface);
+--menu-item-height:var(--control-sm);
+--popup-enter-duration:180ms;
+}body,html{
+margin:0;padding:0;height:100%;background:var(--palette-b10);color:var(--palette-b100);overscroll-behavior:none;
+}body,input,button,textarea{
+font-family:var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter Variable", Inter, system-ui, "Helvetica Neue", "Segoe UI", Roboto, "Apple Color Emoji", "Segoe UI Emoji", sans-serif);
+}body{
+line-height:1.5em;font-size:var(--font-size-base);font-feature-settings:"liga","kern";text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;-ms-text-size-adjust:100%;text-size-adjust:100%;box-sizing:border-box;}*,*:before,*:after{box-sizing:inherit;}html,*{font-size:100%;}img{max-width:100%;display:block;}

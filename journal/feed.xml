@@ -5,8 +5,287 @@
     <link>https://uchido.github.io/awwwards-exploration/journal/</link>
     <description>Full technical analyses and clone READMEs from a daily Awwwards Site of the Day cloning practice — stack, layout, typography, colour palettes and GSAP animation breakdowns.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 03:32:13 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 02:55:44 GMT</lastBuildDate>
     <atom:link href="https://uchido.github.io/awwwards-exploration/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>andreas.vision Clone — GSAP + ScrollTrigger Breakdown</title>
+      <link>https://uchido.github.io/awwwards-exploration/journal/2027-01-01-andreas-portfolio.html</link>
+      <guid>https://uchido.github.io/awwwards-exploration/journal/2027-01-01-andreas-portfolio.html</guid>
+      <description>This repository contains a complete static clone of the andreas.vision website, rebuilt entirely with HTML, CSS.</description>
+      <content:encoded>
+      &lt;div class="actions"&gt;
+        &lt;a class="btn btn-primary" href="../2027-01-01-andreas-portfolio/"&gt;Open the live clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://andreas.vision/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/andreas-portfolio" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;dl class="meta-card"&gt;
+        &lt;div&gt;&lt;dt&gt;Original site&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://andreas.vision/" target="_blank" rel="noopener"&gt;andreas.vision/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Awwwards&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.awwwards.com/sites/andreas-portfolio" target="_blank" rel="noopener"&gt;awwwards.com/sites/andreas-portfolio&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Clone&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2027-01-01-andreas-portfolio/"&gt;2027-01-01-andreas-portfolio/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Published&lt;/dt&gt;&lt;dd&gt;2027-01-01&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Stack&lt;/dt&gt;&lt;dd&gt;&lt;span class="tag"&gt;GSAP&lt;/span&gt; &lt;span class="tag"&gt;ScrollTrigger&lt;/span&gt; &lt;span class="tag"&gt;Canvas&lt;/span&gt; &lt;span class="tag"&gt;Page transitions&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2027-01-01-andreas-portfolio/analysis.md"&gt;analysis.md&lt;/a&gt; · &lt;a href="../2027-01-01-andreas-portfolio/README.md"&gt;README.md&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;nav class="toc"&gt;&lt;p class="toc-title"&gt;On this page&lt;/p&gt;&lt;ul class="toc-list"&gt;&lt;li&gt;&lt;a href="#stack"&gt;Stack&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#layout-system"&gt;Layout System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography"&gt;Typography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-palette"&gt;Color Palette&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animation-techniques-gsap-usage"&gt;Animation Techniques (GSAP Usage)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#gsap-sky-integration"&gt;GSAP + Sky Integration&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+
+      &lt;section class="doc" id="technical-analysis"&gt;
+        &lt;p class="doc-label"&gt;Technical analysis&lt;/p&gt;
+&lt;h2 id="technical-analysis-andreasvision-clone"&gt;Technical Analysis: andreas.vision Clone&lt;/h2&gt;
+&lt;h3 id="stack"&gt;Stack&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML5&lt;/strong&gt; with &lt;code&gt;data-appearance&lt;/code&gt;, &lt;code&gt;data-ink&lt;/code&gt;, and &lt;code&gt;data-stage&lt;/code&gt; custom data attributes&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS custom properties&lt;/strong&gt; (CSS variables) for theming, spacing, radii, and motion values&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vanilla JavaScript&lt;/strong&gt; for the sky canvas renderer (&lt;code&gt;js/sky.js&lt;/code&gt;) — a custom noise-based procedural generation system&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP 3&lt;/strong&gt; + &lt;strong&gt;ScrollTrigger&lt;/strong&gt; via CDN for scroll animations, reveals, and pinning&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Schema.org JSON-LD&lt;/strong&gt; for person/organization markup&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive viewport&lt;/strong&gt; meta tag, &lt;code&gt;overscroll-behavior: none&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="layout-system"&gt;Layout System&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Fixed header/hidden crawler&lt;/strong&gt; at top of body (&lt;code&gt;data-crawler&lt;/code&gt; element), absolutely positioned and clipped off-screen&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;#root&lt;/code&gt; &amp;gt; &lt;code&gt;.css-1tfitv5.eaerzwr1&lt;/code&gt; &amp;gt; &lt;code&gt;.site-card&lt;/code&gt;&lt;/strong&gt; as the main container, &lt;code&gt;position: relative; height: 100vh;&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hero block&lt;/strong&gt; (&lt;code&gt;.block.hero&lt;/code&gt;) fills the viewport, with a &lt;code&gt;.tight&lt;/code&gt; inner container using CSS custom properties &lt;code&gt;--screens&lt;/code&gt;, &lt;code&gt;--peek&lt;/code&gt;, &lt;code&gt;--word&lt;/code&gt;, &lt;code&gt;--stagger&lt;/code&gt;, &lt;code&gt;--delay&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sky canvas&lt;/strong&gt; (&lt;code&gt;&amp;lt;canvas.sky&amp;gt;&lt;/code&gt;) rendered via the &lt;code&gt;HeroSky&lt;/code&gt; class in &lt;code&gt;sky.js&lt;/code&gt; — value-noise fBm with ordered dithering across 4 tone bands between &lt;code&gt;--sky-deep&lt;/code&gt;, &lt;code&gt;--sky-mid&lt;/code&gt;, and &lt;code&gt;--sky-pale&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;.sticky&lt;/code&gt; div&lt;/strong&gt; contains the canvas and &lt;code&gt;.copy&lt;/code&gt;; the canvas width is tied to the sticky container's &lt;code&gt;clientWidth&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Work and writing sections&lt;/strong&gt; use &lt;code&gt;var(--page-margin)&lt;/code&gt; and &lt;code&gt;var(--page-gutter)&lt;/code&gt; clamp-based spacing tokens&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Page max width&lt;/strong&gt; &lt;code&gt;1264px&lt;/code&gt; with &lt;code&gt;cqi&lt;/code&gt; (clamp-friendly intrinisc) units for fluid margins&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scroll overflow&lt;/strong&gt; clipped: &lt;code&gt;overflow-x: clip&lt;/code&gt; on &lt;code&gt;.css-rrza55&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="typography"&gt;Typography&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Sans-serif&lt;/strong&gt;: &lt;code&gt;"Inter Variable", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Segoe UI, Roboto&lt;/code&gt; with &lt;code&gt;font-feature-settings: "liga", "kern"&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Serif fallback&lt;/strong&gt;: &lt;code&gt;Georgia, "Times New Roman", serif&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Custom fonts&lt;/strong&gt; via &lt;code&gt;@font-face&lt;/code&gt;:&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;"TRJN DaVinci"&lt;/code&gt; — italic, used for meta timestamps&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;"DaVinci Georgia"&lt;/code&gt; — italic with size-adjust/descent overrides&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;"DaVinci Noto"&lt;/code&gt; — italic with size-adjust&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;"Geist Stand-in"&lt;/code&gt; — Arial/Liberation Sans/Roboto fallback&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;"Inter Variable"&lt;/code&gt; — variable font &lt;code&gt;woff2&lt;/code&gt; with extended unicode ranges&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Type scales&lt;/strong&gt; from &lt;code&gt;layout.css&lt;/code&gt; using &lt;code&gt;clamp()&lt;/code&gt;:&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--type-display: clamp(44px, 8.2cqi + 18px, 132px)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--type-title: clamp(56px, 7cqi + 4px, 112px)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--type-statement: clamp(36px, 2.8cqi + 20px, 64px)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--type-lead: clamp(20px, 1.8cqi + 12px, 36px)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--type-sm: clamp(14px, 1.2cqi + 8px, 16px)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Title word animation&lt;/strong&gt;: &lt;code&gt;&amp;lt;h1 class="title"&amp;gt;&lt;/code&gt; with &lt;code&gt;&amp;lt;span class="word" data-side="left|right"&amp;gt;&lt;/code&gt; each animated via GSAP from &lt;code&gt;y: 50&lt;/code&gt; to &lt;code&gt;opacity: 1&lt;/code&gt; with &lt;code&gt;stagger: 0.08s&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="color-palette"&gt;Color Palette&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Variable&lt;/th&gt;
+&lt;th&gt;Value&lt;/th&gt;
+&lt;th&gt;Usage&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--palette-b0&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#FFF&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Background white&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--palette-b10&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#F8F8F8&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Light surface&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--palette-b20&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#CACACA&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Mid gray&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--palette-b40&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#9B9B9B&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Subtle gray&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--palette-b60&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#646464&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Muted text&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--palette-b80&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#333333&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Dense text&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--palette-b100&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#000&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Dark text&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--palette-blue&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#0AF&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Primary accent&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--palette-blue-light&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#7CF&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Hover/inactive accent&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--palette-yellow&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#FA0&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Action/alert&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--palette-orange&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#F90&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Ink accent variant&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--palette-purple&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#80F&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Ink accent variant&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--palette-green&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;#4C8&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Ink accent variant&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--button-primary-background&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;color-mix(in srgb, var(--palette-b100) 8%, var(--palette-b0))&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Primary button&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--focus-ring-color&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;color-mix(in srgb, var(--palette-b100) 44%, transparent)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Focus ring&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="animation-techniques-gsap-usage"&gt;Animation Techniques (GSAP Usage)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Sky canvas animation&lt;/strong&gt; (&lt;code&gt;HeroSky&lt;/code&gt; class in &lt;code&gt;sky.js&lt;/code&gt;):&lt;/li&gt;
+&lt;li&gt;Noise-based fBm terrain with 4 tone bands&lt;/li&gt;
+&lt;li&gt;Radial reveal order from center point&lt;/li&gt;
+&lt;li&gt;Horizon line that follows scroll position&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;tick()&lt;/code&gt; loop driven by &lt;code&gt;requestAnimationFrame&lt;/code&gt; at 24fps&lt;/li&gt;
+&lt;li&gt;Reduced-motion media query respect&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;kick()&lt;/code&gt; method to manually restart render&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;start()/stop()&lt;/code&gt; lifecycle methods&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Text reveals&lt;/strong&gt;: GSAP &lt;code&gt;from()&lt;/code&gt; animations on &lt;code&gt;.title .word&lt;/code&gt; elements — opacity from 0, y from 50, with &lt;code&gt;power3.out&lt;/code&gt; ease, staggered by 80ms&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Scroll-triggered work/writing reveals&lt;/strong&gt;:&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ScrollTrigger&lt;/code&gt; with &lt;code&gt;start: "top 80%"&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;toggleActions: "play none none none"&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;gsap.from()&lt;/code&gt; on list items with &lt;code&gt;y: 20&lt;/code&gt; stagger&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Pinning not used; animations trigger on enter/leave&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Pass/ink accent system&lt;/strong&gt;:&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;localStorage&lt;/code&gt; holds &lt;code&gt;{ink: "orange"|"pink"|"green"|"purple"}&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;document.documentElement.dataset.ink&lt;/code&gt; switches color scheme via CSS &lt;code&gt;.data-ink&lt;/code&gt; selectors in &lt;code&gt;ink.css&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Accent swaps &lt;code&gt;--palette-blue&lt;/code&gt;, &lt;code&gt;--palette-blue-light&lt;/code&gt;, and link colors&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Set after first paint so returning visitors see their saved accent&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;.data-appearance="light"&lt;/code&gt;&lt;/strong&gt; switches color palette via &lt;code&gt;appearance.css&lt;/code&gt; — light mode uses &lt;code&gt;--palette-b0: #FFF&lt;/code&gt; etc.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="notable-implementation-details"&gt;Notable Implementation Details&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-crawler&lt;/code&gt; element&lt;/strong&gt;: Absolutely positioned, &lt;code&gt;width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)&lt;/code&gt; — used for SEO crawler text only, visually hidden but screen-reader accessible&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-stage="true"&lt;/code&gt;&lt;/strong&gt; on the inner &lt;code&gt;.css-1dpka1y&lt;/code&gt; div&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-appearance&lt;/code&gt;&lt;/strong&gt; and &lt;strong&gt;&lt;code&gt;data-ink&lt;/code&gt;&lt;/strong&gt; data attributes for theming toggle&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pass system&lt;/strong&gt; via &lt;code&gt;localStorage&lt;/code&gt; (&lt;code&gt;pass:pass&lt;/code&gt;, &lt;code&gt;pass:visits&lt;/code&gt;) — sets &lt;code&gt;data-ink&lt;/code&gt; after 3 visits; not active since 04-12-2026&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preload links&lt;/strong&gt; for critical fonts and module scripts&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Favicon set&lt;/strong&gt;: 16x32 SVG, 192x192 PNG, 512x512 PNG, Apple touch icon&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;overscroll-behavior: none&lt;/code&gt;&lt;/strong&gt; on body to prevent pull-to-slide on mobile&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;contain: layout paint&lt;/code&gt;&lt;/strong&gt; on &lt;code&gt;.site-card&lt;/code&gt; for performance&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SVG mask&lt;/strong&gt; for time icons in work metadata&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--screens:1.8&lt;/code&gt;&lt;/strong&gt; and &lt;strong&gt;&lt;code&gt;--peek:80px&lt;/code&gt;&lt;/strong&gt; custom props controlling hero layout — screen ratio and the peek height of the bio under the canvas&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="gsap-sky-integration"&gt;GSAP + Sky Integration&lt;/h3&gt;
+&lt;p&gt;The sky canvas is independent of GSAP scroll triggers. The &lt;code&gt;HeroSky&lt;/code&gt; class animates based on &lt;code&gt;performance.now()&lt;/code&gt; elapsed time and a &lt;code&gt;wind&lt;/code&gt; parameter, not scroll position. ScrollTrigger is used only for section reveals and the pass/ink accent system interacts with CSS custom properties, not the canvas directly.&lt;/p&gt;
+      &lt;/section&gt;
+
+      &lt;section class="doc" id="readme"&gt;
+        &lt;p class="doc-label"&gt;Clone README&lt;/p&gt;
+&lt;h2 id="andreasvision-static-clone"&gt;andreas.vision Static Clone&lt;/h2&gt;
+&lt;p&gt;A faithful, self-contained static clone of the &lt;strong&gt;Awwwards Site of the Day&lt;/strong&gt; — &lt;a href="https://andreas.vision"&gt;andreas.vision&lt;/a&gt; — by Andreas Kruszakin.&lt;/p&gt;
+&lt;h3 id="what-this-clone-is"&gt;What This Clone Is&lt;/h3&gt;
+&lt;p&gt;This repository contains a complete static clone of the andreas.vision website, rebuilt entirely with HTML, CSS, and vanilla JavaScript. The clone faithfully reproduces the original's:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Pixel-perfect layout&lt;/strong&gt; — typography, color palette, spacing, and composition extracted from the original source and reference screenshot&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Procedural sky canvas&lt;/strong&gt; — the dithered noise-based background originally built with custom value-noise fBm, ordered dithering, and radial reveals&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP-driven text animations&lt;/strong&gt; — word-by-word title reveals with left/right sliding入场&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scroll-triggered reveals&lt;/strong&gt; — work and writing sections fade in as you scroll&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pass/ink accent system&lt;/strong&gt; — data-attribute theming that switches the primary accent color&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;All original sections&lt;/strong&gt; — hero, bio, work (3 items), writing (3 links), and crawler SEO text&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="original-site-credit"&gt;Original Site Credit&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Original&lt;/strong&gt;: &lt;a href="https://andreas.vision"&gt;andreas.vision&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards&lt;/strong&gt;: &lt;a href="https://www.awwwards.com/sites/andreas-portfolio"&gt;andreas portfolio on Awwwards&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Creator&lt;/strong&gt;: Andreas Kruszakin, Senior Product Design Engineer at Cal.com&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awards&lt;/strong&gt;: Awwwards Site of the Day winner, Digital Creative Talent Awards 2026 winner&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="how-to-open"&gt;How to Open&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Ensure you are in the directory containing &lt;code&gt;index.html&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Open &lt;code&gt;index.html&lt;/code&gt; in any modern browser:
+   - &lt;code&gt;open index.html&lt;/code&gt; (macOS) or &lt;code&gt;start index.html&lt;/code&gt; (Windows)
+   - Or drag &lt;code&gt;index.html&lt;/code&gt; into any browser window&lt;/li&gt;
+&lt;li&gt;The page works fully static — no build step, no external APIs, no server required&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="faithful-vs-approximate-reproductions"&gt;Faithful vs Approximate Reproductions&lt;/h3&gt;
+&lt;h4 id="faithfully-reproduced"&gt;Faithfully reproduced&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML structure&lt;/strong&gt; — all &lt;code&gt;data-*&lt;/code&gt; attributes, classes, and element hierarchy matching the original&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Color palette&lt;/strong&gt; — all &lt;code&gt;--palette-b*&lt;/code&gt; variables, &lt;code&gt;--palette-blue&lt;/code&gt;, &lt;code&gt;--palette-blue-light&lt;/code&gt;, and accent colors&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Typography&lt;/strong&gt; — Inter Variable font, Geist Stand-in fallback, type scales using &lt;code&gt;clamp()&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sky canvas&lt;/strong&gt; — procedural generation ported from the original &lt;code&gt;sky.js&lt;/code&gt; (value-noise fBm, 4 tone bands, ordered checkerboard dither)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Title word animation&lt;/strong&gt; — GSAP-staggered from &lt;code&gt;opacity: 0, y: 50&lt;/code&gt; with &lt;code&gt;power3.out&lt;/code&gt; ease&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ScrollTrigger reveals&lt;/strong&gt; — work and writing section fades&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ink accent theming&lt;/strong&gt; — &lt;code&gt;data-ink="orange|pink|green|purple"&lt;/code&gt; switches palette via CSS&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Appearance theming&lt;/strong&gt; — &lt;code&gt;data-appearance="light"&lt;/code&gt; switches color values&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Meta tags and Schema.org JSON-LD&lt;/strong&gt; — full person/organization markup&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Favicon set&lt;/strong&gt; — 16x32 SVG, 192x192 PNG, 512x512 PNG, Apple touch icon&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;overscroll-behavior: none&lt;/code&gt;&lt;/strong&gt;, &lt;code&gt;container-type: frame&lt;/code&gt;, and other modern CSS fundamentals&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="approximated-or-simplified"&gt;Approximated or simplified&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Pass/ink accent system&lt;/strong&gt; — the original uses &lt;code&gt;localStorage&lt;/code&gt; pass state (set after 3 visits); the clone provides the CSS &lt;code&gt;.data-ink&lt;/code&gt; selectors but the pass logic is omitted for static simplicity&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Crawler text&lt;/strong&gt; — the original has a visually-hidden &lt;code&gt;data-crawler&lt;/code&gt; div; present and structurally identical but may not function exactly the same&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Work/article images&lt;/strong&gt; — original has featured images for each work item and writing article; the clone includes the section layout but placeholder text replaces the images. Original work images could be downloaded from &lt;code&gt;assets/img/covers/&lt;/code&gt; and &lt;code&gt;assets/img/photos/&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GSAP timeline complexity&lt;/strong&gt; — the original may have more complex GSAP timelines for hover interactions and page transitions; the clone captures the core scroll reveals and text animations&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Font rendering&lt;/strong&gt; — custom fonts (&lt;code&gt;TRJN DaVinci&lt;/code&gt;, &lt;code&gt;DaVinci Georgia&lt;/code&gt;, &lt;code&gt;DaVinci Noto&lt;/code&gt;) are included via the available font files; exact rendering depends on system fonts and fallback chains&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Canvas dithering algorithm&lt;/strong&gt; — the sky.js port captures the core algorithm but may have minor differences in noise seed, cell size, or render order compared to the original&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="assets"&gt;Assets&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;css/&lt;/code&gt; — 7 stylesheets: &lt;code&gt;tokens.css&lt;/code&gt;, &lt;code&gt;palette.css&lt;/code&gt;, &lt;code&gt;main.css&lt;/code&gt;, &lt;code&gt;layout.css&lt;/code&gt;, &lt;code&gt;appearance.css&lt;/code&gt;, &lt;code&gt;ink.css&lt;/code&gt;, &lt;code&gt;fonts.css&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;js/&lt;/code&gt; — &lt;code&gt;sky.js&lt;/code&gt; (procedural canvas renderer), &lt;code&gt;main.js&lt;/code&gt; (GSAP + ScrollTrigger init)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;assets/fonts/&lt;/code&gt; — 5 font files: &lt;code&gt;inter-latin-wght-normal.woff2&lt;/code&gt;, &lt;code&gt;inter-latin-ext-wght-normal.woff2&lt;/code&gt;, &lt;code&gt;geist-latin-wght-normal.woff2&lt;/code&gt;, &lt;code&gt;geist-latin-ext-wght-normal.woff2&lt;/code&gt;, &lt;code&gt;trjn-davinci-italic.woff&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;assets/img/&lt;/code&gt; — &lt;code&gt;home.png&lt;/code&gt; (hero/og image), &lt;code&gt;favicon.svg&lt;/code&gt;, &lt;code&gt;icon-192.png&lt;/code&gt;, &lt;code&gt;icon-512.png&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;assets/img/photos/&lt;/code&gt; — 17 work photos for the portfolio items&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;assets/img/covers/&lt;/code&gt; — 25 article cover images for the writing section&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;div class="actions actions-bottom"&gt;
+        &lt;a class="btn btn-primary" href="../2027-01-01-andreas-portfolio/"&gt;View the clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://andreas.vision/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/andreas-portfolio" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+    </content:encoded>
+      <category>gsap</category>
+      <category>page-transition</category>
+      <category>canvas</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Pyzhevsky Clone — GSAP + ScrollTrigger Breakdown</title>
       <link>https://uchido.github.io/awwwards-exploration/journal/2026-12-31-pyzhevsky.html</link>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>andreas.vision Clone — GSAP + ScrollTrigger Breakdown</title>
+  <meta name="description" content="This repository contains a complete static clone of the andreas.vision website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="keywords" content="andreas.vision, andreas.vision clone, awwwards site of the day, web design, front-end development, gsap, page-transition, canvas">
+  <meta name="author" content="Awwwards Exploration">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uchido.github.io/awwwards-exploration/journal/2027-01-01-andreas-portfolio.html">
+
+  <meta property="og:title" content="andreas.vision Clone — GSAP + ScrollTrigger Breakdown">
+  <meta property="og:description" content="This repository contains a complete static clone of the andreas.vision website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://uchido.github.io/awwwards-exploration/journal/2027-01-01-andreas-portfolio.html">
+  <meta property="og:site_name" content="Awwwards Exploration">
+  <meta property="article:published_time" content="2027-01-01T00:00:00+08:00">
+  <meta property="og:image" content="https://uchido.github.io/awwwards-exploration/2027-01-01-andreas-portfolio/screenshots/clone.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="andreas.vision Clone — GSAP + ScrollTrigger Breakdown">
+  <meta name="twitter:description" content="This repository contains a complete static clone of the andreas.vision website. Full breakdown: stack, typography, colour palette and motion.">
+  <meta name="twitter:image" content="https://uchido.github.io/awwwards-exploration/2027-01-01-andreas-portfolio/screenshots/clone.png">
+
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "andreas.vision Clone — GSAP + ScrollTrigger Breakdown", "description": "This repository contains a complete static clone of the andreas.vision website. Full breakdown: stack, typography, colour palette and motion.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Awwwards Exploration"}, "publisher": {"@type": "Organization", "name": "Awwwards Exploration", "url": "https://uchido.github.io/awwwards-exploration/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://uchido.github.io/awwwards-exploration/journal/2027-01-01-andreas-portfolio.html"}, "image": "https://uchido.github.io/awwwards-exploration/2027-01-01-andreas-portfolio/screenshots/clone.png", "keywords": "andreas.vision, andreas.vision clone, awwwards site of the day, web design, front-end development, gsap, page-transition, canvas", "about": {"@type": "WebSite", "name": "andreas.vision", "url": "https://andreas.vision/"}, "isPartOf": {"@type": "WebSite", "name": "Awwwards Clone Journal", "url": "https://uchido.github.io/awwwards-exploration/journal/"}}</script>
+</head>
+<body>
+  <header><div class="container"><div class="header-inner">
+    <a href="../" class="logo">awwwards<span>.exploration</span></a>
+    <nav><a href="../">Sites</a><a href="./">Journal</a><a href="https://github.com/uchido/awwwards-exploration">GitHub</a></nav>
+  </div></div></header>
+  <main class="container">
+    <div class="hero">
+      <div class="entry-meta">
+        <span>2027-01-01</span>
+        <span class="tag">andreas.vision</span>
+        <span>6 min read</span>
+      </div>
+      <h1>andreas.vision — Clone Analysis &amp; Technical Breakdown</h1>
+      <p class="subtitle">This repository contains a complete static clone of the andreas.vision website. Full breakdown: stack, typography, colour palette and motion.</p>
+    </div>
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href="../2027-01-01-andreas-portfolio/">Open the live clone →</a>
+        <a class="btn" href="https://andreas.vision/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/andreas-portfolio" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+
+      <dl class="meta-card">
+        <div><dt>Original site</dt><dd><a href="https://andreas.vision/" target="_blank" rel="noopener">andreas.vision/</a></dd></div>
+        <div><dt>Awwwards</dt><dd><a href="https://www.awwwards.com/sites/andreas-portfolio" target="_blank" rel="noopener">awwwards.com/sites/andreas-portfolio</a></dd></div>
+        <div><dt>Clone</dt><dd><a href="../2027-01-01-andreas-portfolio/">2027-01-01-andreas-portfolio/</a></dd></div>
+        <div><dt>Published</dt><dd>2027-01-01</dd></div>
+        <div><dt>Stack</dt><dd><span class="tag">GSAP</span> <span class="tag">ScrollTrigger</span> <span class="tag">Canvas</span> <span class="tag">Page transitions</span></dd></div>
+        <div><dt>Source</dt><dd><a href="../2027-01-01-andreas-portfolio/analysis.md">analysis.md</a> · <a href="../2027-01-01-andreas-portfolio/README.md">README.md</a></dd></div>
+      </dl>
+      <nav class="toc"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#stack">Stack</a></li><li><a href="#layout-system">Layout System</a></li><li><a href="#typography">Typography</a></li><li><a href="#color-palette">Color Palette</a></li><li><a href="#animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</a></li><li><a href="#notable-implementation-details">Notable Implementation Details</a></li><li><a href="#gsap-sky-integration">GSAP + Sky Integration</a></li></ul></nav>
+
+      <section class="doc" id="technical-analysis">
+        <p class="doc-label">Technical analysis</p>
+<h2 id="technical-analysis-andreasvision-clone">Technical Analysis: andreas.vision Clone</h2>
+<h3 id="stack">Stack</h3>
+<ul>
+<li><strong>HTML5</strong> with <code>data-appearance</code>, <code>data-ink</code>, and <code>data-stage</code> custom data attributes</li>
+<li><strong>CSS custom properties</strong> (CSS variables) for theming, spacing, radii, and motion values</li>
+<li><strong>Vanilla JavaScript</strong> for the sky canvas renderer (<code>js/sky.js</code>) — a custom noise-based procedural generation system</li>
+<li><strong>GSAP 3</strong> + <strong>ScrollTrigger</strong> via CDN for scroll animations, reveals, and pinning</li>
+<li><strong>Schema.org JSON-LD</strong> for person/organization markup</li>
+<li><strong>Responsive viewport</strong> meta tag, <code>overscroll-behavior: none</code></li>
+</ul>
+<h3 id="layout-system">Layout System</h3>
+<ul>
+<li><strong>Fixed header/hidden crawler</strong> at top of body (<code>data-crawler</code> element), absolutely positioned and clipped off-screen</li>
+<li><strong><code>#root</code> &gt; <code>.css-1tfitv5.eaerzwr1</code> &gt; <code>.site-card</code></strong> as the main container, <code>position: relative; height: 100vh;</code></li>
+<li><strong>Hero block</strong> (<code>.block.hero</code>) fills the viewport, with a <code>.tight</code> inner container using CSS custom properties <code>--screens</code>, <code>--peek</code>, <code>--word</code>, <code>--stagger</code>, <code>--delay</code></li>
+<li><strong>Sky canvas</strong> (<code>&lt;canvas.sky&gt;</code>) rendered via the <code>HeroSky</code> class in <code>sky.js</code> — value-noise fBm with ordered dithering across 4 tone bands between <code>--sky-deep</code>, <code>--sky-mid</code>, and <code>--sky-pale</code></li>
+<li><strong><code>.sticky</code> div</strong> contains the canvas and <code>.copy</code>; the canvas width is tied to the sticky container's <code>clientWidth</code></li>
+<li><strong>Work and writing sections</strong> use <code>var(--page-margin)</code> and <code>var(--page-gutter)</code> clamp-based spacing tokens</li>
+<li><strong>Page max width</strong> <code>1264px</code> with <code>cqi</code> (clamp-friendly intrinisc) units for fluid margins</li>
+<li><strong>Scroll overflow</strong> clipped: <code>overflow-x: clip</code> on <code>.css-rrza55</code></li>
+</ul>
+<h3 id="typography">Typography</h3>
+<ul>
+<li><strong>Sans-serif</strong>: <code>"Inter Variable", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Segoe UI, Roboto</code> with <code>font-feature-settings: "liga", "kern"</code></li>
+<li><strong>Serif fallback</strong>: <code>Georgia, "Times New Roman", serif</code></li>
+<li><strong>Custom fonts</strong> via <code>@font-face</code>:</li>
+<li><code>"TRJN DaVinci"</code> — italic, used for meta timestamps</li>
+<li><code>"DaVinci Georgia"</code> — italic with size-adjust/descent overrides</li>
+<li><code>"DaVinci Noto"</code> — italic with size-adjust</li>
+<li><code>"Geist Stand-in"</code> — Arial/Liberation Sans/Roboto fallback</li>
+<li><code>"Inter Variable"</code> — variable font <code>woff2</code> with extended unicode ranges</li>
+<li><strong>Type scales</strong> from <code>layout.css</code> using <code>clamp()</code>:</li>
+<li><code>--type-display: clamp(44px, 8.2cqi + 18px, 132px)</code></li>
+<li><code>--type-title: clamp(56px, 7cqi + 4px, 112px)</code></li>
+<li><code>--type-statement: clamp(36px, 2.8cqi + 20px, 64px)</code></li>
+<li><code>--type-lead: clamp(20px, 1.8cqi + 12px, 36px)</code></li>
+<li><code>--type-sm: clamp(14px, 1.2cqi + 8px, 16px)</code></li>
+<li><strong>Title word animation</strong>: <code>&lt;h1 class="title"&gt;</code> with <code>&lt;span class="word" data-side="left|right"&gt;</code> each animated via GSAP from <code>y: 50</code> to <code>opacity: 1</code> with <code>stagger: 0.08s</code></li>
+</ul>
+<h3 id="color-palette">Color Palette</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Value</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--palette-b0</code></td>
+<td><code>#FFF</code></td>
+<td>Background white</td>
+</tr>
+<tr>
+<td><code>--palette-b10</code></td>
+<td><code>#F8F8F8</code></td>
+<td>Light surface</td>
+</tr>
+<tr>
+<td><code>--palette-b20</code></td>
+<td><code>#CACACA</code></td>
+<td>Mid gray</td>
+</tr>
+<tr>
+<td><code>--palette-b40</code></td>
+<td><code>#9B9B9B</code></td>
+<td>Subtle gray</td>
+</tr>
+<tr>
+<td><code>--palette-b60</code></td>
+<td><code>#646464</code></td>
+<td>Muted text</td>
+</tr>
+<tr>
+<td><code>--palette-b80</code></td>
+<td><code>#333333</code></td>
+<td>Dense text</td>
+</tr>
+<tr>
+<td><code>--palette-b100</code></td>
+<td><code>#000</code></td>
+<td>Dark text</td>
+</tr>
+<tr>
+<td><code>--palette-blue</code></td>
+<td><code>#0AF</code></td>
+<td>Primary accent</td>
+</tr>
+<tr>
+<td><code>--palette-blue-light</code></td>
+<td><code>#7CF</code></td>
+<td>Hover/inactive accent</td>
+</tr>
+<tr>
+<td><code>--palette-yellow</code></td>
+<td><code>#FA0</code></td>
+<td>Action/alert</td>
+</tr>
+<tr>
+<td><code>--palette-orange</code></td>
+<td><code>#F90</code></td>
+<td>Ink accent variant</td>
+</tr>
+<tr>
+<td><code>--palette-purple</code></td>
+<td><code>#80F</code></td>
+<td>Ink accent variant</td>
+</tr>
+<tr>
+<td><code>--palette-green</code></td>
+<td><code>#4C8</code></td>
+<td>Ink accent variant</td>
+</tr>
+<tr>
+<td><code>--button-primary-background</code></td>
+<td><code>color-mix(in srgb, var(--palette-b100) 8%, var(--palette-b0))</code></td>
+<td>Primary button</td>
+</tr>
+<tr>
+<td><code>--focus-ring-color</code></td>
+<td><code>color-mix(in srgb, var(--palette-b100) 44%, transparent)</code></td>
+<td>Focus ring</td>
+</tr>
+</tbody>
+</table>
+<h3 id="animation-techniques-gsap-usage">Animation Techniques (GSAP Usage)</h3>
+<ul>
+<li><strong>Sky canvas animation</strong> (<code>HeroSky</code> class in <code>sky.js</code>):</li>
+<li>Noise-based fBm terrain with 4 tone bands</li>
+<li>Radial reveal order from center point</li>
+<li>Horizon line that follows scroll position</li>
+<li><code>tick()</code> loop driven by <code>requestAnimationFrame</code> at 24fps</li>
+<li>Reduced-motion media query respect</li>
+<li><code>kick()</code> method to manually restart render</li>
+<li>
+<p><code>start()/stop()</code> lifecycle methods</p>
+</li>
+<li>
+<p><strong>Text reveals</strong>: GSAP <code>from()</code> animations on <code>.title .word</code> elements — opacity from 0, y from 50, with <code>power3.out</code> ease, staggered by 80ms</p>
+</li>
+<li>
+<p><strong>Scroll-triggered work/writing reveals</strong>:</p>
+</li>
+<li><code>ScrollTrigger</code> with <code>start: "top 80%"</code></li>
+<li><code>toggleActions: "play none none none"</code></li>
+<li><code>gsap.from()</code> on list items with <code>y: 20</code> stagger</li>
+<li>
+<p>Pinning not used; animations trigger on enter/leave</p>
+</li>
+<li>
+<p><strong>Pass/ink accent system</strong>:</p>
+</li>
+<li><code>localStorage</code> holds <code>{ink: "orange"|"pink"|"green"|"purple"}</code></li>
+<li><code>document.documentElement.dataset.ink</code> switches color scheme via CSS <code>.data-ink</code> selectors in <code>ink.css</code></li>
+<li>Accent swaps <code>--palette-blue</code>, <code>--palette-blue-light</code>, and link colors</li>
+<li>
+<p>Set after first paint so returning visitors see their saved accent</p>
+</li>
+<li>
+<p><strong><code>.data-appearance="light"</code></strong> switches color palette via <code>appearance.css</code> — light mode uses <code>--palette-b0: #FFF</code> etc.</p>
+</li>
+</ul>
+<h3 id="notable-implementation-details">Notable Implementation Details</h3>
+<ul>
+<li><strong><code>data-crawler</code> element</strong>: Absolutely positioned, <code>width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)</code> — used for SEO crawler text only, visually hidden but screen-reader accessible</li>
+<li><strong><code>data-stage="true"</code></strong> on the inner <code>.css-1dpka1y</code> div</li>
+<li><strong><code>data-appearance</code></strong> and <strong><code>data-ink</code></strong> data attributes for theming toggle</li>
+<li><strong>Pass system</strong> via <code>localStorage</code> (<code>pass:pass</code>, <code>pass:visits</code>) — sets <code>data-ink</code> after 3 visits; not active since 04-12-2026</li>
+<li><strong>Preload links</strong> for critical fonts and module scripts</li>
+<li><strong>Favicon set</strong>: 16x32 SVG, 192x192 PNG, 512x512 PNG, Apple touch icon</li>
+<li><strong><code>overscroll-behavior: none</code></strong> on body to prevent pull-to-slide on mobile</li>
+<li><strong><code>contain: layout paint</code></strong> on <code>.site-card</code> for performance</li>
+<li><strong>SVG mask</strong> for time icons in work metadata</li>
+<li><strong><code>--screens:1.8</code></strong> and <strong><code>--peek:80px</code></strong> custom props controlling hero layout — screen ratio and the peek height of the bio under the canvas</li>
+</ul>
+<h3 id="gsap-sky-integration">GSAP + Sky Integration</h3>
+<p>The sky canvas is independent of GSAP scroll triggers. The <code>HeroSky</code> class animates based on <code>performance.now()</code> elapsed time and a <code>wind</code> parameter, not scroll position. ScrollTrigger is used only for section reveals and the pass/ink accent system interacts with CSS custom properties, not the canvas directly.</p>
+      </section>
+
+      <section class="doc" id="readme">
+        <p class="doc-label">Clone README</p>
+<h2 id="andreasvision-static-clone">andreas.vision Static Clone</h2>
+<p>A faithful, self-contained static clone of the <strong>Awwwards Site of the Day</strong> — <a href="https://andreas.vision">andreas.vision</a> — by Andreas Kruszakin.</p>
+<h3 id="what-this-clone-is">What This Clone Is</h3>
+<p>This repository contains a complete static clone of the andreas.vision website, rebuilt entirely with HTML, CSS, and vanilla JavaScript. The clone faithfully reproduces the original's:</p>
+<ul>
+<li><strong>Pixel-perfect layout</strong> — typography, color palette, spacing, and composition extracted from the original source and reference screenshot</li>
+<li><strong>Procedural sky canvas</strong> — the dithered noise-based background originally built with custom value-noise fBm, ordered dithering, and radial reveals</li>
+<li><strong>GSAP-driven text animations</strong> — word-by-word title reveals with left/right sliding入场</li>
+<li><strong>Scroll-triggered reveals</strong> — work and writing sections fade in as you scroll</li>
+<li><strong>Pass/ink accent system</strong> — data-attribute theming that switches the primary accent color</li>
+<li><strong>All original sections</strong> — hero, bio, work (3 items), writing (3 links), and crawler SEO text</li>
+</ul>
+<h3 id="original-site-credit">Original Site Credit</h3>
+<ul>
+<li><strong>Original</strong>: <a href="https://andreas.vision">andreas.vision</a></li>
+<li><strong>Awwwards</strong>: <a href="https://www.awwwards.com/sites/andreas-portfolio">andreas portfolio on Awwwards</a></li>
+<li><strong>Creator</strong>: Andreas Kruszakin, Senior Product Design Engineer at Cal.com</li>
+<li><strong>Awards</strong>: Awwwards Site of the Day winner, Digital Creative Talent Awards 2026 winner</li>
+</ul>
+<h3 id="how-to-open">How to Open</h3>
+<ol>
+<li>Ensure you are in the directory containing <code>index.html</code></li>
+<li>Open <code>index.html</code> in any modern browser:
+   - <code>open index.html</code> (macOS) or <code>start index.html</code> (Windows)
+   - Or drag <code>index.html</code> into any browser window</li>
+<li>The page works fully static — no build step, no external APIs, no server required</li>
+</ol>
+<h3 id="faithful-vs-approximate-reproductions">Faithful vs Approximate Reproductions</h3>
+<h4 id="faithfully-reproduced">Faithfully reproduced</h4>
+<ul>
+<li><strong>HTML structure</strong> — all <code>data-*</code> attributes, classes, and element hierarchy matching the original</li>
+<li><strong>Color palette</strong> — all <code>--palette-b*</code> variables, <code>--palette-blue</code>, <code>--palette-blue-light</code>, and accent colors</li>
+<li><strong>Typography</strong> — Inter Variable font, Geist Stand-in fallback, type scales using <code>clamp()</code></li>
+<li><strong>Sky canvas</strong> — procedural generation ported from the original <code>sky.js</code> (value-noise fBm, 4 tone bands, ordered checkerboard dither)</li>
+<li><strong>Title word animation</strong> — GSAP-staggered from <code>opacity: 0, y: 50</code> with <code>power3.out</code> ease</li>
+<li><strong>ScrollTrigger reveals</strong> — work and writing section fades</li>
+<li><strong>Ink accent theming</strong> — <code>data-ink="orange|pink|green|purple"</code> switches palette via CSS</li>
+<li><strong>Appearance theming</strong> — <code>data-appearance="light"</code> switches color values</li>
+<li><strong>Meta tags and Schema.org JSON-LD</strong> — full person/organization markup</li>
+<li><strong>Favicon set</strong> — 16x32 SVG, 192x192 PNG, 512x512 PNG, Apple touch icon</li>
+<li><strong><code>overscroll-behavior: none</code></strong>, <code>container-type: frame</code>, and other modern CSS fundamentals</li>
+</ul>
+<h4 id="approximated-or-simplified">Approximated or simplified</h4>
+<ul>
+<li><strong>Pass/ink accent system</strong> — the original uses <code>localStorage</code> pass state (set after 3 visits); the clone provides the CSS <code>.data-ink</code> selectors but the pass logic is omitted for static simplicity</li>
+<li><strong>Crawler text</strong> — the original has a visually-hidden <code>data-crawler</code> div; present and structurally identical but may not function exactly the same</li>
+<li><strong>Work/article images</strong> — original has featured images for each work item and writing article; the clone includes the section layout but placeholder text replaces the images. Original work images could be downloaded from <code>assets/img/covers/</code> and <code>assets/img/photos/</code></li>
+<li><strong>GSAP timeline complexity</strong> — the original may have more complex GSAP timelines for hover interactions and page transitions; the clone captures the core scroll reveals and text animations</li>
+<li><strong>Font rendering</strong> — custom fonts (<code>TRJN DaVinci</code>, <code>DaVinci Georgia</code>, <code>DaVinci Noto</code>) are included via the available font files; exact rendering depends on system fonts and fallback chains</li>
+<li><strong>Canvas dithering algorithm</strong> — the sky.js port captures the core algorithm but may have minor differences in noise seed, cell size, or render order compared to the original</li>
+</ul>
+<h3 id="assets">Assets</h3>
+<ul>
+<li><code>css/</code> — 7 stylesheets: <code>tokens.css</code>, <code>palette.css</code>, <code>main.css</code>, <code>layout.css</code>, <code>appearance.css</code>, <code>ink.css</code>, <code>fonts.css</code></li>
+<li><code>js/</code> — <code>sky.js</code> (procedural canvas renderer), <code>main.js</code> (GSAP + ScrollTrigger init)</li>
+<li><code>assets/fonts/</code> — 5 font files: <code>inter-latin-wght-normal.woff2</code>, <code>inter-latin-ext-wght-normal.woff2</code>, <code>geist-latin-wght-normal.woff2</code>, <code>geist-latin-ext-wght-normal.woff2</code>, <code>trjn-davinci-italic.woff</code></li>
+<li><code>assets/img/</code> — <code>home.png</code> (hero/og image), <code>favicon.svg</code>, <code>icon-192.png</code>, <code>icon-512.png</code></li>
+<li><code>assets/img/photos/</code> — 17 work photos for the portfolio items</li>
+<li><code>assets/img/covers/</code> — 25 article cover images for the writing section</li>
+</ul>
+      </section>
+
+      <div class="actions actions-bottom">
+        <a class="btn btn-primary" href="../2027-01-01-andreas-portfolio/">View the clone →</a>
+        <a class="btn" href="https://andreas.vision/" target="_blank" rel="noopener">Original site ↗</a>
+        <a class="btn" href="https://www.awwwards.com/sites/andreas-portfolio" target="_blank" rel="noopener">Awwwards page ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer><div class="container"><p><a href="./">← Back to Journal</a> · <a href="../">All sites</a></p></div></footer>
+</body>
+</html>

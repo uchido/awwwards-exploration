@@ -1,0 +1,13 @@
+:root{
+--page-margin:clamp(20px, 6.1cqi, 88px);
+--page-max:1264px;
+--page-gutter:max(var(--page-margin), (100cqi - var(--page-max)) / 2);
+--type-display:clamp(44px, 8.2cqi + 18px, 132px);
+--type-title:clamp(56px, 7cqi + 4px, 112px);
+--type-statement:clamp(36px, 2.8cqi + 20px, 64px);
+--type-lead:clamp(20px, 1.8cqi + 12px, 36px);
+--type-sm:clamp(14px, 1.2cqi + 8px, 16px);
+--font-sans:"Inter Variable",Inter,system-ui,"Helvetica Neue",Segoe UI,Roboto,"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+--font-serif:Georgia,"Times New Roman",serif;
+--font-mono:ui-monospace,SF Mono,Menlo,Consolas,"Liberation Mono",monospace;
+}
