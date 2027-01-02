@@ -1,0 +1,195 @@
+/* Orchestrated clone — base: reset, tokens, typography, utilities
+   (@font-face lives in fonts.css — Metro Sans is embedded as data URIs
+   so it also works when the page is opened over file://) */
+
+:root {
+  --glass-bg: rgba(28, 28, 28, 0.6);
+  --glass-bg-hover: rgba(48, 48, 48, 0.6);
+  --glass-outline: rgba(255, 255, 255, 0.14);
+  --glass-outline-hover: rgba(255, 255, 255, 0.22);
+  --glass-blur: 8px;
+  --glass-alpha: 1;
+  --ui-alpha: 1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Metro Sans", sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+  overflow: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, video, svg, canvas { display: block; max-width: 100%; }
+button { font-family: inherit; }
+
+::selection { background: rgba(255, 255, 255, 0.18); color: #fff; }
+
+/* ---------- Copy type scale (from original) ---------- */
+.Copy_sizeXl__gRL3h {
+  font-weight: 500;
+  font-size: 3.125rem;
+  line-height: 120%;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.Copy_sizeL__qiLnx {
+  font-size: clamp(1.5rem, calc(1.5rem + 1 * (100vw - 30rem) / 60), 2.5rem);
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: -0.05em;
+}
+.Copy_sizeM__o6bFu {
+  font-size: clamp(1.25rem, calc(1.25rem + 0.625 * (100vw - 30rem) / 60), 1.875rem);
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: -0.05em;
+}
+.Copy_sizeS__NJFjl {
+  font-weight: 500;
+  font-size: clamp(1rem, calc(1rem + 0.25 * (100vw - 30rem) / 60), 1.25rem);
+  line-height: 120%;
+  letter-spacing: -0.05em;
+}
+.Copy_sizeXs__fSPI_ {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.Copy_sizeCta__ugj87 {
+  font-size: clamp(0.75rem, calc(0.75rem + 0.1875 * (100vw - 30rem) / 60), 0.9375rem);
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ---------- Utilities ---------- */
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 100001;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #fff;
+  color: #0a0a0a;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; outline-offset: 2px; }
+
+.Button_button__I0_Mb {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: none;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  margin: 0;
+  outline: none;
+  overflow: visible;
+  padding: 0;
+  font: inherit;
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+.Button_button__I0_Mb:hover { text-decoration: none; }
+.Button_button__I0_Mb[disabled] { cursor: default; pointer-events: none; }
+
+/* ---------- Hero canvas scene ---------- */
+.CanvasContainer_clip__HIeKy {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.CanvasContainer_canvasContainer__o7TdW {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  block-size: 100lvh;
+  position: fixed;
+  pointer-events: none;
+  background: #0a0a0a url(../assets/share.jpg) center 42% / cover no-repeat;
+  will-change: opacity;
+}
+.heroParticles {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  mix-blend-mode: screen;
+}
+.heroGlow {
+  position: absolute;
+  inset-block-start: 43.2%;
+  inset-inline-start: 50%;
+  inline-size: 46svh;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgba(255, 236, 214, 0.5), rgba(255, 214, 170, 0.12) 45%, transparent 72%);
+  opacity: 0.55;
+  will-change: opacity, transform;
+}
+
+/* content veil: covers the fixed scene as the About section takes over */
+.contentVeil {
+  position: fixed;
+  inset: 0;
+  background: #0a0a0a;
+  pointer-events: none;
+  z-index: 0;
+}
+.contentVeil[style*="display: none"] { display: none; }
+
+.pageRoot {
+  position: relative;
+}
+
+/* ---------- JS-gated initial states (avoid FOUC before GSAP intro) ---------- */
+.js .Header_bar__06oKw > * { opacity: 0; }
+.js [data-hero-words] > div { opacity: 0; }
+
+/* if GSAP failed to load, never leave content hidden */
+.no-gsap .Header_bar__06oKw > *,
+.no-gsap [data-hero-words] > div,
+.no-gsap [data-reveal],
+.no-gsap .CasesGallery_frame__V0_K6 { opacity: 1 !important; transform: none !important; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    transition-duration: 0.001s !important;
+  }
+}

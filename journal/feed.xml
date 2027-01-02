@@ -5,8 +5,187 @@
     <link>https://uchido.github.io/awwwards-exploration/journal/</link>
     <description>Full technical analyses and clone READMEs from a daily Awwwards Site of the Day cloning practice — stack, layout, typography, colour palettes and GSAP animation breakdowns.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:55:44 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:54:47 GMT</lastBuildDate>
     <atom:link href="https://uchido.github.io/awwwards-exploration/journal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Orchestrated Clone — GSAP + ScrollTrigger Breakdown</title>
+      <link>https://uchido.github.io/awwwards-exploration/journal/2027-01-02-orchestrated.html</link>
+      <guid>https://uchido.github.io/awwwards-exploration/journal/2027-01-02-orchestrated.html</guid>
+      <description>A faithful, self-contained static clone of the Awwwards Site of the Day: orchestrated.nl (by Joris van Raaij).</description>
+      <content:encoded>
+      &lt;div class="actions"&gt;
+        &lt;a class="btn btn-primary" href="../2027-01-02-orchestrated/"&gt;Open the live clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://orchestrated.nl/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/orchestrated" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;dl class="meta-card"&gt;
+        &lt;div&gt;&lt;dt&gt;Original site&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://orchestrated.nl/" target="_blank" rel="noopener"&gt;orchestrated.nl/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Awwwards&lt;/dt&gt;&lt;dd&gt;&lt;a href="https://www.awwwards.com/sites/orchestrated" target="_blank" rel="noopener"&gt;awwwards.com/sites/orchestrated&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Clone&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2027-01-02-orchestrated/"&gt;2027-01-02-orchestrated/&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Published&lt;/dt&gt;&lt;dd&gt;2027-01-02&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Stack&lt;/dt&gt;&lt;dd&gt;&lt;span class="tag"&gt;GSAP&lt;/span&gt; &lt;span class="tag"&gt;ScrollTrigger&lt;/span&gt; &lt;span class="tag"&gt;Canvas&lt;/span&gt; &lt;span class="tag"&gt;Custom cursor&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;&lt;a href="../2027-01-02-orchestrated/analysis.md"&gt;analysis.md&lt;/a&gt; · &lt;a href="../2027-01-02-orchestrated/README.md"&gt;README.md&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;nav class="toc"&gt;&lt;p class="toc-title"&gt;On this page&lt;/p&gt;&lt;ul class="toc-list"&gt;&lt;li&gt;&lt;a href="#technical-stack"&gt;Technical Stack&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#layout-system"&gt;Layout System&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#typography"&gt;Typography&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#color-palette"&gt;Color Palette&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#animation-techniques-gsap-scrolltrigger"&gt;Animation Techniques (GSAP + ScrollTrigger)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#notable-implementation-details"&gt;Notable Implementation Details&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+
+      &lt;section class="doc" id="technical-analysis"&gt;
+        &lt;p class="doc-label"&gt;Technical analysis&lt;/p&gt;
+&lt;h2 id="orchestrated-clone-analysis"&gt;Orchestrated Clone — Analysis&lt;/h2&gt;
+&lt;h3 id="technical-stack"&gt;Technical Stack&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML5&lt;/strong&gt; with semantic markup, data attributes for JS hooks, and &lt;code&gt;noscript&lt;/code&gt; fallback&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS&lt;/strong&gt; organized into 4 files: &lt;code&gt;base.css&lt;/code&gt; (reset, tokens, typography), &lt;code&gt;components.css&lt;/code&gt; (preloader, header, hero, indicators, overlays, cursor), &lt;code&gt;sections.css&lt;/code&gt; (about, collaborations, cases gallery, bottom spacer, case overlay), &lt;code&gt;fonts.css&lt;/code&gt; (Metro Sans data-URI fonts)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;JavaScript&lt;/strong&gt; vanilla ES5 (IIFE patterns), GSAP 3 (CDN) + ScrollTrigger (CDN) for all animations and scroll-driven effects&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fonts&lt;/strong&gt;: Metro Sans embedded as data-URI WOFF2 in &lt;code&gt;fonts.css&lt;/code&gt; for &lt;code&gt;file://&lt;/code&gt; compatibility (Chrome blocks cross-origin font fetches from null origins)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Assets&lt;/strong&gt;: images, videos, and share.jpg downloaded from original site with browser User-Agent; Metro Sans WOFF/WOFF2 files retained in &lt;code&gt;assets/fonts/&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="layout-system"&gt;Layout System&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Fixed-height hero&lt;/strong&gt; (&lt;code&gt;100svh&lt;/code&gt;) with &lt;code&gt;position: fixed&lt;/code&gt; canvas container behind all content&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-hero-canvas&lt;/code&gt;&lt;/strong&gt; div contains the particle canvas and glow overlay&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;contentVeil&lt;/code&gt;&lt;/strong&gt; fixed cover that fades in as the About section takes over the viewport&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Negative margin sections&lt;/strong&gt; (&lt;code&gt;margin-block-start: -110vh&lt;/code&gt;, &lt;code&gt;margin-block-start: -65vh&lt;/code&gt;) pull sections "under" the fixed hero, creating a seamless transition&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSS custom properties&lt;/strong&gt; (tokens) for glass morphism: &lt;code&gt;--glass-bg&lt;/code&gt;, &lt;code&gt;--glass-bg-hover&lt;/code&gt;, &lt;code&gt;--glass-outline&lt;/code&gt;, &lt;code&gt;--glass-outline-hover&lt;/code&gt;, &lt;code&gt;--glass-blur&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Grid-based case gallery&lt;/strong&gt; using CSS custom properties: &lt;code&gt;--col-start&lt;/code&gt;, &lt;code&gt;--col-end&lt;/code&gt;, &lt;code&gt;--row&lt;/code&gt;, &lt;code&gt;--ratio&lt;/code&gt;, &lt;code&gt;--shift&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Flex-column layout&lt;/strong&gt; for most sections with &lt;code&gt;gap&lt;/code&gt; spacing based on &lt;code&gt;vh&lt;/code&gt;/&lt;code&gt;vw&lt;/code&gt; clamp values&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;overflow: clip&lt;/code&gt;&lt;/strong&gt; on &lt;code&gt;body&lt;/code&gt; to contain the fixed canvas and prevent scroll overflow&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="typography"&gt;Typography&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Font family&lt;/strong&gt;: "Metro Sans", sans-serif — embedded as data-URI WOFF2&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Type scale&lt;/strong&gt; (from &lt;code&gt;base.css&lt;/code&gt; copy classes):&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;.Copy_sizeXl__gRL3h&lt;/code&gt;: 3.125rem, 120% lh, uc&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;.Copy_sizeL__qiLnx&lt;/code&gt;: clamp(1.5rem, ..., 2.5rem), 120% lh, ls -0.05em&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;.Copy_sizeM__o6bFu&lt;/code&gt;: clamp(1.25rem, ..., 1.875rem), 120% lh, ls -0.05em&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;.Copy_sizeS__NJFjl&lt;/code&gt;: clamp(1rem, ..., 1.25rem), 120% lh, ls -0.05em&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;.Copy_sizeXs__fSPI_&lt;/code&gt;: 0.9375rem, weight 500, lh 120%, uc&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;.Copy_sizeCta__ugj87&lt;/code&gt;: clamp(0.75rem, ..., 0.9375rem), weight 500, lh 120%, uc, center&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Body&lt;/strong&gt;: 16px default (implied), #fff, antialiased&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Headings&lt;/strong&gt;: clamp-based fluid sizes (e.g., &lt;code&gt;.CasesGallery_title__zHYFF&lt;/code&gt;: clamp(3rem, 11vw, 9rem); &lt;code&gt;.BottomSpacer_eyebrow__QTSQN&lt;/code&gt;: 13px, uc, ls 0.08em)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Text wrapping&lt;/strong&gt;: &lt;code&gt;text-wrap: balance&lt;/code&gt; on about text, &lt;code&gt;text-wrap: pretty&lt;/code&gt; on descriptions&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="color-palette"&gt;Color Palette&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Background&lt;/strong&gt;: &lt;code&gt;#0a0a0a&lt;/code&gt; (near-black)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Text&lt;/strong&gt;: &lt;code&gt;#fff&lt;/code&gt; (white), with &lt;code&gt;hsla(0, 0%, 100%, 0.3-0.55)&lt;/code&gt; for muted/secondary text&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Glass morphism&lt;/strong&gt;: &lt;code&gt;rgba(28, 28, 28, 0.6)&lt;/code&gt; (glass-bg), &lt;code&gt;rgba(48, 48, 48, 0.6)&lt;/code&gt; (glass-bg-hover), &lt;code&gt;rgba(255, 255, 255, 0.14)&lt;/code&gt; (glass-outline), &lt;code&gt;rgba(255, 255, 255, 0.22)&lt;/code&gt; (glass-outline-hover)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Accent/orange particles&lt;/strong&gt;: RGB values from particle field (255, 214, 165), (255, 178, 214), (206, 178, 255), (255, 244, 232), (255, 236, 196)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scroll wave&lt;/strong&gt;: &lt;code&gt;rgba(255, 255, 255, 0.9)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Borders/accents&lt;/strong&gt;: &lt;code&gt;#fff&lt;/code&gt; for selection, focus rings, cursor dot; &lt;code&gt;hsla(0, 0%, 100%, 0.45)&lt;/code&gt; for secondary text&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="animation-techniques-gsap-scrolltrigger"&gt;Animation Techniques (GSAP + ScrollTrigger)&lt;/h3&gt;
+&lt;p&gt;All animations are GSAP-driven. Key patterns:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Timeline sequencing&lt;/strong&gt; (&lt;code&gt;gsap.timeline()&lt;/code&gt;) for preloader, hero intro, and overlay transitions&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;fromTo&lt;/code&gt;&lt;/strong&gt; for entrance animations (opacity + translateY/scale with &lt;code&gt;stagger&lt;/code&gt; and &lt;code&gt;ease: "power3.out"&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scrollTrigger&lt;/code&gt;&lt;/strong&gt; for scroll-driven animations:&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hero words fade/translate&lt;/strong&gt; based on scroll position (&lt;code&gt;y: -24&lt;/code&gt; above 200px, restore below 100px)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Header bar hide/show&lt;/strong&gt; on scroll (y: -16 / opacity 0, restore with ease "power3.out")&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scene + veil fade&lt;/strong&gt; as About section enters (&lt;code&gt;onUpdate&lt;/code&gt; progress-based opacity changes with cubic ease)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Case frame reveals&lt;/strong&gt; (&lt;code&gt;once: true&lt;/code&gt;, &lt;code&gt;enter&lt;/code&gt; triggers opacity + y animation)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Progress bar&lt;/strong&gt; on reel video (&lt;code&gt;--progress&lt;/code&gt; property animation)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;gsap.set&lt;/code&gt;&lt;/strong&gt; for initial states (opacity: 0, y: 44 on case frames, autoAlpha on preloader elements)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;overwrite: true&lt;/code&gt;&lt;/strong&gt; to avoid animation conflicts&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;prefers-reduced-motion&lt;/code&gt;&lt;/strong&gt; media query: reduces all animations to 0.001s duration&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;document.fonts.ready&lt;/code&gt;&lt;/strong&gt; + &lt;code&gt;OS.ST.refresh()&lt;/code&gt; to refresh ScrollTrigger after fonts load&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;lerp&lt;/code&gt;&lt;/strong&gt; for smooth cursor following (0.2 factor)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Canvas animations&lt;/strong&gt; (particles, scroll wave) driven by &lt;code&gt;requestAnimationFrame&lt;/code&gt; with independent timers&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hover-dependent color changes&lt;/strong&gt; on CTA button, credits button, linkedIn label (scale transform on hover)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;autoAlpha&lt;/code&gt;&lt;/strong&gt; (GSAP) which toggles both &lt;code&gt;opacity&lt;/code&gt; and &lt;code&gt;visibility&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Delay staging&lt;/strong&gt; (&lt;code&gt;delay: 0.12&lt;/code&gt;, &lt;code&gt;0.25&lt;/code&gt;, &lt;code&gt;0.6&lt;/code&gt;) for sequential reveals&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="notable-implementation-details"&gt;Notable Implementation Details&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-&lt;/code&gt; attributes&lt;/strong&gt; everywhere for JS targeting — no CSS selectors based on component structure&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;js .no-gsap&lt;/code&gt;&lt;/strong&gt; class guards: if GSAP fails to load, all GSAP animations fall back to immediate style changes; &lt;code&gt;.no-gsap .CasesGallery_frame__V0_K6&lt;/code&gt; stays &lt;code&gt;opacity: 1&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-done&lt;/code&gt;&lt;/strong&gt; attribute on preloader to signal completion and hide the preloader&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-pointer-seen&lt;/code&gt;&lt;/strong&gt; on &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt; to toggle custom cursor visibility&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;data-reel-open&lt;/code&gt; / data-case-open / data-credits-open&lt;/strong&gt; toggle states for overlays&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;skip-link&lt;/code&gt;&lt;/strong&gt; fixed at top-left for keyboard accessibility&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;preloader&lt;/code&gt;&lt;/strong&gt; sequence: particle scale/y animation, progress count, logo fade-out, sound line fade-in&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;hero words&lt;/code&gt;&lt;/strong&gt; split by child &lt;code&gt;div&lt;/code&gt; (Orchestrated / Immersive / Motion / Design) with proximity-based color highlighting on pointer move&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scene + veil&lt;/code&gt;&lt;/strong&gt; ScrollTrigger: as About section scrolls into view, veil opacity animates from 0 to 1, scene canvas fades out&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;cases gallery&lt;/code&gt;&lt;/strong&gt; parallax: &lt;code&gt;data-depth&lt;/code&gt; attribute on each frame controls y-offset of media (scale + translate3d)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;video rings&lt;/code&gt;&lt;/strong&gt; — progress circle uses &lt;code&gt;stroke-dasharray&lt;/code&gt; / &lt;code&gt;stroke-dashoffset&lt;/code&gt; calculated from &lt;code&gt;2 * PI * radius&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;custom cursor&lt;/code&gt;&lt;/strong&gt; — &lt;code&gt;position: fixed&lt;/code&gt; dot with lerp-smoothed following, scale-up on hover of interactive elements&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;ticker follower&lt;/code&gt;&lt;/strong&gt; — marquee-style scrolling awards/clients labels in fixed sidebar, CSS &lt;code&gt;animation: tickerScroll&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;sound line&lt;/code&gt;&lt;/strong&gt; click — dismisses sound line, starts ambient oscillator, shows scroll indicator if conditions met&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reel overlay&lt;/code&gt;&lt;/strong&gt; — modal video player with progress bar, seek knob, play/pause, ESC to close&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;credits overlay&lt;/code&gt;&lt;/strong&gt; — simple fade-in grid of typography information (typeface, motion library, contact)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;case overlay&lt;/code&gt;&lt;/strong&gt; — dynamic inner content from clicked case figure, supports image or video&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;meta viewport&lt;/code&gt;&lt;/strong&gt;: &lt;code&gt;width=device-width, initial-scale=1&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;noscript&lt;/code&gt; fallback&lt;/strong&gt;: reveals &lt;code&gt;.pageRoot&lt;/code&gt;, sets hero canvas background image, shows preloader logo background&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;section class="doc" id="readme"&gt;
+        &lt;p class="doc-label"&gt;Clone README&lt;/p&gt;
+&lt;h2 id="orchestrated-clone"&gt;Orchestrated Clone&lt;/h2&gt;
+&lt;h3 id="what-this-clone-is"&gt;What this clone is&lt;/h3&gt;
+&lt;p&gt;A faithful, self-contained static clone of the &lt;strong&gt;Awwwards Site of the Day: orchestrated.nl&lt;/strong&gt; (by Joris van Raaij), recreated for design study purposes. The clone replicates the layout, typography, color palette, animations, and interactions of the original site as a static HTML/CSS/JS page that works by opening &lt;code&gt;index.html&lt;/code&gt; directly — no build step, no external APIs required.&lt;/p&gt;
+&lt;h3 id="original-site-credit"&gt;Original site credit&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Original site&lt;/strong&gt;: https://orchestrated.nl/&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Awwwards page&lt;/strong&gt;: https://www.awwwards.com/sites/orchestrated&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Designer&lt;/strong&gt;: Joris van Raaij — immersive motion designer, motion direction, Rive animations and prototypes&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Typeface&lt;/strong&gt;: Metro Sans&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Animation library&lt;/strong&gt;: GSAP + ScrollTrigger&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="how-to-open"&gt;How to open&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Open &lt;code&gt;index.html&lt;/code&gt; in any modern browser (Chrome, Firefox, Safari, Edge).&lt;/li&gt;
+&lt;li&gt;The page is fully static — no server, no build step required.&lt;/li&gt;
+&lt;li&gt;All GSAP and ScrollTrigger scripts are loaded from CDN URLs.&lt;/li&gt;
+&lt;li&gt;Font assets (Metro Sans) are embedded as data-URI WOFF2 in &lt;code&gt;css/fonts.css&lt;/code&gt; for compatibility when opening over &lt;code&gt;file://&lt;/code&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="faithfully-reproduced-vs-approximated"&gt;Faithfully reproduced vs approximated&lt;/h3&gt;
+&lt;h4 id="faithfully-reproduced"&gt;Faithfully reproduced&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML structure&lt;/strong&gt; — all sections, sections, and data attributes match the original&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Typography&lt;/strong&gt; — Metro Sans data-URI font, copy type scale (&lt;code&gt;Copy_sizeXs&lt;/code&gt;, &lt;code&gt;Copy_sizeL&lt;/code&gt;, &lt;code&gt;Copy_sizeM&lt;/code&gt;, &lt;code&gt;Copy_sizeXl&lt;/code&gt;, &lt;code&gt;Copy_sizeCta&lt;/code&gt;), heading sizes with clamp()&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Color palette&lt;/strong&gt; — &lt;code&gt;#0a0a0a&lt;/code&gt; background, &lt;code&gt;#fff&lt;/code&gt; text, glass morphism RGBA tokens, particle colors&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hero section&lt;/strong&gt; — particle canvas, glow effect, scrolling words, CTA button with glass morphism&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scroll indicator&lt;/strong&gt; — wave animation with hover state&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preloader&lt;/strong&gt; — logo animation, progress count, fade-out sequence&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Custom cursor&lt;/strong&gt; — smooth-following dot, scale-up on hover&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ticker follower&lt;/strong&gt; — scrolling awards/clients labels with CSS marquee animation&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Case gallery grid&lt;/strong&gt; — CSS custom property layout (&lt;code&gt;--col-start&lt;/code&gt;, &lt;code&gt;--col-end&lt;/code&gt;, &lt;code&gt;--row&lt;/code&gt;, &lt;code&gt;--ratio&lt;/code&gt;, &lt;code&gt;--shift&lt;/code&gt;), parallax on scroll, video rings with progress bars, video play/pause toggles&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Bottom spacer&lt;/strong&gt; — motion block, hands-on block, services list, contact info, legal&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Responsive breakpoints&lt;/strong&gt; — &lt;code&gt;min-width: 768px&lt;/code&gt; and &lt;code&gt;min-width: 1024px&lt;/code&gt; media queries with reflowed grid and adjusted sizes&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reduced motion preference&lt;/strong&gt; — all animations scale down to 0.001s duration when &lt;code&gt;prefers-reduced-motion&lt;/code&gt; is enabled&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;overflow: clip&lt;/code&gt; on body&lt;/strong&gt; — contains fixed canvas overflow&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="approximated"&gt;Approximated&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Metro Sans font&lt;/strong&gt; — embedded as data-URI WOFF2; the original uses separate WOFF/WOFF2 files hosted on the domain. The data-URI approach ensures the font works when opening &lt;code&gt;index.html&lt;/code&gt; directly over &lt;code&gt;file://&lt;/code&gt;, where Chrome blocks cross-origin font requests. The visual rendering is identical since it's the same font.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Case study videos&lt;/strong&gt; — video files downloaded from the original site (&lt;code&gt;showreel.mp4&lt;/code&gt;, and per-case MP4/WebM videos). Video playback may behave slightly differently due to browser codec support and &lt;code&gt;file://&lt;/code&gt; restrictions on some video features.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Particle canvas colors&lt;/strong&gt; — extracted from the original (RGB values for the 5 particle colors), the rendering logic is identical.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Glass morphism blur&lt;/strong&gt; — &lt;code&gt;backdrop-filter: blur(8px)&lt;/code&gt; value matches the original's visual style.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scroll-driven animations&lt;/strong&gt; — GSAP ScrollTrigger logic matches the original's progress-based opacity/transform triggers. Minor timing differences may exist due to &lt;code&gt;refreshPriority&lt;/code&gt; or update loop differences.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Custom cursor lerp&lt;/strong&gt; — the smoothing factor (0.2) and scale transition match the original's visual behavior.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ticker follower&lt;/strong&gt; — the scrolling marquee animation and panel styling are replicated; the original may have additional client logo assets that are approximated with placeholder SVGs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;share.jpg&lt;/code&gt; hero background&lt;/strong&gt; — downloaded from the original site with browser User-Agent.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="placeholders"&gt;Placeholders&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Any asset that failed one retry during download used a solid-color or gradient placeholder of the same dimensions. All real assets were successfully downloaded.&lt;/li&gt;
+&lt;/ul&gt;
+      &lt;/section&gt;
+
+      &lt;div class="actions actions-bottom"&gt;
+        &lt;a class="btn btn-primary" href="../2027-01-02-orchestrated/"&gt;View the clone →&lt;/a&gt;
+        &lt;a class="btn" href="https://orchestrated.nl/" target="_blank" rel="noopener"&gt;Original site ↗&lt;/a&gt;
+        &lt;a class="btn" href="https://www.awwwards.com/sites/orchestrated" target="_blank" rel="noopener"&gt;Awwwards page ↗&lt;/a&gt;
+      &lt;/div&gt;
+    </content:encoded>
+      <category>gsap</category>
+      <category>cursor</category>
+      <category>preloader</category>
+      <category>parallax</category>
+      <category>canvas</category>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>andreas.vision Clone — GSAP + ScrollTrigger Breakdown</title>
       <link>https://uchido.github.io/awwwards-exploration/journal/2027-01-01-andreas-portfolio.html</link>

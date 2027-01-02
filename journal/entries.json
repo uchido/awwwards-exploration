@@ -1,5 +1,32 @@
 [
   {
+    "date": "2027-01-02",
+    "slug": "2027-01-02-orchestrated",
+    "title": "Orchestrated Clone — GSAP + ScrollTrigger Breakdown",
+    "site_name": "Orchestrated",
+    "site_url": "https://orchestrated.nl/",
+    "awwwards_url": "https://www.awwwards.com/sites/orchestrated",
+    "excerpt": "A faithful, self-contained static clone of the Awwwards Site of the Day: orchestrated.nl (by Joris van Raaij).",
+    "model": "OpenCode (automated pipeline)",
+    "duration": "Automated",
+    "reading_time": "6 min",
+    "tags": [
+      "gsap",
+      "cursor",
+      "preloader",
+      "parallax",
+      "canvas"
+    ],
+    "stack": [
+      "GSAP",
+      "ScrollTrigger",
+      "Canvas",
+      "Custom cursor"
+    ],
+    "image": "https://uchido.github.io/awwwards-exploration/2027-01-02-orchestrated/screenshots/clone.png",
+    "content_path": "2027-01-02-orchestrated.html"
+  },
+  {
     "date": "2027-01-01",
     "slug": "2027-01-01-andreas-portfolio",
     "title": "andreas.vision Clone — GSAP + ScrollTrigger Breakdown",

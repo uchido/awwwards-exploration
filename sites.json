@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-02",
+    "name": "Orchestrated",
+    "dir": "2027-01-02-orchestrated"
+  },
+  {
     "date": "2027-01-01",
     "name": "Andreas Portfolio",
     "dir": "2027-01-01-andreas-portfolio"
